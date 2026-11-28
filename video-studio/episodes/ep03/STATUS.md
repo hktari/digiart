@@ -89,13 +89,13 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 3 | s03-v3 | 7 | fade |
 | 4 | s04-v3 | 6 | cut |
 | 5 | s05-return-v3 | 6 | slide |
-| 6 | s1b-6-approach-v1 | 7 | cut |
-| 7 | s1b-7-scale-v1 | 7 | cut |
-| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 (sfx 02) | 8 | cut |
+| 6 | s1b-6-approach-v2 | 7 | cut |
+| 7 | s1b-7-scale-v3 | 7 | cut |
+| 8 | s1b-8-eyes-dim-v2 → s1b-8-eyes-lit-v2 (sfx 02) | 8 | cut |
 | 9 | s1b-2-carefree-v1 (sfx 04, cut on the rustle) | 6 | cut |
 | 10 | s1b-3-rustle-v1 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
-| 12 | s1b-5-reveal-v4 | 8 | fade |
+| 12 | s1b-5-reveal-v5 | 8 | fade |
 | 13 | s3-1-temple-v1 | 7 | fade |
 | 14 | s3-2-cable-v1 | 7 | fade |
 | 15 | s3-3-window-v1 | 7 | same-framing fade to night |
@@ -126,6 +126,12 @@ The pass shot (s1b-7-pass, moved to old/) didn't work. Guardian is now three sho
 ## 2026-11-28 — leopard v4
 
 Shot 12 redone per comment: the peafowl over-the-shoulder setup turned ~60°, the leopard on a low branch staring into the camera, eyes glowing, fangs bared (no more yawn); Tac's ears droop (fixed in a second pass). v2/v3 in old/. Spend: 2 images ≈ $0.10.
+
+## 2026-11-28 — smaller guardian, leopard v5
+
+- Guardian shrunk to about twice Tac's height (Tac reaches its hips): s1b-6-approach-v2, s1b-7-scale-v3, s1b-8-eyes-dim-v2 / lit-v2.
+- Leopard v5: the peafowl setup turned 60° counter-clockwise (peafowl's tail at the right edge, leopard ahead-left); Tac no longer touches the leaves.
+- Older versions in old/. Spend: 6 images ≈ $0.30.
 
 ## Spend
 
