@@ -62,6 +62,20 @@ First look from the strips (to confirm in the reel):
 - s1b-4: the peafowl walks off into the bushes rather than shimmering in place (could work).
 - s4-2: check that the rack camera actually turns.
 
+## 2026-11-28 — clip 1 rework: the pixel as guide (keyframes, waiting for approval)
+
+Feedback: the pixel should hover in front of Tac as a guide, disappear (in the river) and reappear when he looks lost; at the river it stops above the water, he slowly reaches, it slips under just before he touches it, he is annoyed.
+
+| Shot | File | Notes |
+| --- | --- | --- |
+| 1 | `s01-v2.jpg` | Pixel hovers an arm's length ahead of Tac's face, leading him |
+| 2 start | `s02a-v1.jpg` | Pixel hovers above the water, Tac's fingertip almost touching |
+| 2 end | `s02b-v1.jpg` | Pixel gone under, ripple and sinking glow; paw mid-air, annoyed |
+| 3, 4 | unchanged | Lost: on the rail with the Mosskin; the reflection |
+| 5 | `s05-return-v2.jpg` | New: pixel pops up at Tac's nose; he perks up. v1 (wide) in `old/` read too small |
+
+Draft plan once approved: shot 1 first frame only; shot 2 first→last frame (2a→2b); shot 5 first frame. Prompts: `keyframes/prompts/clip1-rework.txt`. Spend: 5 images (~$0.25).
+
 ## Spend
 
 | Date | Model | Runs | Cost |
