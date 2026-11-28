@@ -86,11 +86,11 @@ Episode 3 now has 4 locations and 17 shots (~110 s). Master shot list (source of
 | --- | --- | --- | --- |
 | 1 | s01-v2 | 7 | fade |
 | 2 | s02a-v1 → s02b-v1 | 8 | cut |
-| 3 | s03-v2 | 7 | fade |
-| 4 | s04-v2 | 6 | cut |
-| 5 | s05-return-v2 | 6 | slide |
-| 6 | s1b-1-guardian-v1 | 7 | fade |
-| 7 | s1b-2-carefree-v1 | 7 | cut |
+| 3 | s03-v3 | 7 | fade |
+| 4 | s04-v3 | 6 | cut |
+| 5 | s05-return-v3 | 6 | slide |
+| 6 | s1b-6-approach-v1 | 7 | cut |
+| 7 | s1b-7-pass-dim-v1 → s1b-7-pass-lit-v1 | 8 | cut |
 | 8 | s1b-3-rustle-v1 | 6 | cut |
 | 9 | s1b-4-beauty-v1 | 7 | cut |
 | 10 | s1b-5-reveal-v2 | 8 | fade |
@@ -105,6 +105,12 @@ Episode 3 now has 4 locations and 17 shots (~110 s). Master shot list (source of
 Cut: s2-1…s2-5 (naga stair to poles, poles, cable, Peacock Door, wai) and s3-4 (replaced by 14). Shot 2 note: the pixel bobs playfully at Tac's eye level first, then settles into a teasing hover above the water.
 
 Next: keyframe 14, then drafts at target lengths (H3 Lite allows 6–10 s).
+
+## 2026-11-28 — guardian pass, Mosskin fix
+
+- Shots 6–7 replace s1b-1 and s1b-2. Shot 6: from behind, Tac strolls the path, the guardian in the distance. Shot 7: he passes it with a casual glance; once he is past, its eyes light up cyan; he strolls on unaware (first frame dark eyes → last frame lit).
+- Mosskin in s03/s04/s05 redrawn to the character sheet (Adult · Moss: dome head, heavy lids, flat nose, ear nubs) → v3. Sheet render: world/characters/mosskin-sheet.png.
+- Spend: 7 images ≈ $0.35 (one failed on a not-yet-pushed ref, not billed).
 
 ## Spend
 
