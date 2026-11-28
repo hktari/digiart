@@ -76,6 +76,36 @@ Feedback: the pixel should hover in front of Tac as a guide, disappear (in the r
 
 Draft plan once approved: shot 1 first frame only; shot 2 first→last frame (2a→2b); shot 5 first frame. Prompts: `keyframes/prompts/clip1-rework.txt`. Spend: 5 images (~$0.25).
 
+## 2026-11-28 — restructure (editing rules)
+
+Feedback: short shots with frequent location changes hurt the video. New editing rules in the story doc (series format): at most 3–4 locations, one per clip; 2–3+ shots and ~20–30 s per location; shots 6–8 s generated at length; reach places by moving through them; slide at most once or twice; fade through black only for a real change of place or time.
+
+Episode 3 now has 4 locations and 17 shots (~110 s). Master shot list (source of truth) is in the story doc. Mapping:
+
+| # | Keyframe | Length | Into next |
+| --- | --- | --- | --- |
+| 1 | s01-v2 | 7 | fade |
+| 2 | s02a-v1 → s02b-v1 | 8 | cut |
+| 3 | s03-v2 | 7 | fade |
+| 4 | s04-v2 | 6 | cut |
+| 5 | s05-return-v2 | 6 | slide |
+| 6 | s1b-1-guardian-v1 | 7 | fade |
+| 7 | s1b-2-carefree-v1 | 7 | cut |
+| 8 | s1b-3-rustle-v1 | 6 | cut |
+| 9 | s1b-4-beauty-v1 | 7 | cut |
+| 10 | s1b-5-reveal-v2 | 8 | fade |
+| 11 | s3-1-temple-v1 | 7 | fade |
+| 12 | s3-2-cable-v1 | 7 | fade |
+| 13 | s3-3-window-v1 | 7 | same-framing fade to night |
+| 14 | **to make:** s3-3 at night | 7 | fade through black |
+| 15 | s4-1-lane-v1 | 6 | fade |
+| 16 | s4-2-room-v3 | 8 | cut |
+| 17 | s4-3-cable-v3 | 7 | fade through black → end card |
+
+Cut: s2-1…s2-5 (naga stair to poles, poles, cable, Peacock Door, wai) and s3-4 (replaced by 14). Shot 2 note: the pixel bobs playfully at Tac's eye level first, then settles into a teasing hover above the water.
+
+Next: keyframe 14, then drafts at target lengths (H3 Lite allows 6–10 s).
+
 ## Spend
 
 | Date | Model | Runs | Cost |
