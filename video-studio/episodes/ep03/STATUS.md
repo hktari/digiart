@@ -95,7 +95,7 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 9 | s1b-2-carefree-v1 (sfx 04, cut on the rustle) | 6 | cut |
 | 10 | s1b-3-rustle-v1 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
-| 12 | s1b-5-reveal-v2 | 8 | fade |
+| 12 | s1b-5-reveal-v4 | 8 | fade |
 | 13 | s3-1-temple-v1 | 7 | fade |
 | 14 | s3-2-cable-v1 | 7 | fade |
 | 15 | s3-3-window-v1 | 7 | same-framing fade to night |
@@ -122,6 +122,10 @@ The pass shot (s1b-7-pass, moved to old/) didn't work. Guardian is now three sho
 
 - New shot 9 before the rustle: Tac strolls carefree (reuses s1b-2-carefree-v1), a sudden sound in the bushes, cut on it to the crouch (now shot 10).
 - Sound: `sound/` has the guardian-eyes cue (shot 8) and the bush rustle (shot 9), synthesized; still-frame previews in `sound/preview/`.
+
+## 2026-11-28 — leopard v4
+
+Shot 12 redone per comment: the peafowl over-the-shoulder setup turned ~60°, the leopard on a low branch staring into the camera, eyes glowing, fangs bared (no more yawn); Tac's ears droop (fixed in a second pass). v2/v3 in old/. Spend: 2 images ≈ $0.10.
 
 ## Spend
 
