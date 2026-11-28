@@ -80,7 +80,7 @@ Draft plan once approved: shot 1 first frame only; shot 2 first→last frame (2a
 
 Feedback: short shots with frequent location changes hurt the video. New editing rules in the story doc (series format): at most 3–4 locations, one per clip; 2–3+ shots and ~20–30 s per location; shots 6–8 s generated at length; reach places by moving through them; slide at most once or twice; fade through black only for a real change of place or time.
 
-Episode 3 now has 4 locations and 17 shots (~110 s). Master shot list (source of truth) is in the story doc. Mapping:
+Episode 3 now has 4 locations and 18 shots (~120 s). Master shot list (source of truth) is in the story doc. Mapping:
 
 | # | Keyframe | Length | Into next |
 | --- | --- | --- | --- |
@@ -90,17 +90,18 @@ Episode 3 now has 4 locations and 17 shots (~110 s). Master shot list (source of
 | 4 | s04-v3 | 6 | cut |
 | 5 | s05-return-v3 | 6 | slide |
 | 6 | s1b-6-approach-v1 | 7 | cut |
-| 7 | s1b-7-pass-dim-v1 → s1b-7-pass-lit-v1 | 8 | cut |
-| 8 | s1b-3-rustle-v1 | 6 | cut |
-| 9 | s1b-4-beauty-v1 | 7 | cut |
-| 10 | s1b-5-reveal-v2 | 8 | fade |
-| 11 | s3-1-temple-v1 | 7 | fade |
-| 12 | s3-2-cable-v1 | 7 | fade |
-| 13 | s3-3-window-v1 | 7 | same-framing fade to night |
-| 14 | **to make:** s3-3 at night | 7 | fade through black |
-| 15 | s4-1-lane-v1 | 6 | fade |
-| 16 | s4-2-room-v3 | 8 | cut |
-| 17 | s4-3-cable-v3 | 7 | fade through black → end card |
+| 7 | s1b-7-scale-v1 | 7 | cut |
+| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 | 8 | cut |
+| 9 | s1b-3-rustle-v1 | 6 | cut |
+| 10 | s1b-4-beauty-v1 | 7 | cut |
+| 11 | s1b-5-reveal-v2 | 8 | fade |
+| 12 | s3-1-temple-v1 | 7 | fade |
+| 13 | s3-2-cable-v1 | 7 | fade |
+| 14 | s3-3-window-v1 | 7 | same-framing fade to night |
+| 15 | **to make:** s3-3 at night | 7 | fade through black |
+| 16 | s4-1-lane-v1 | 6 | fade |
+| 17 | s4-2-room-v3 | 8 | cut |
+| 18 | s4-3-cable-v3 | 7 | fade through black → end card |
 
 Cut: s2-1…s2-5 (naga stair to poles, poles, cable, Peacock Door, wai) and s3-4 (replaced by 14). Shot 2 note: the pixel bobs playfully at Tac's eye level first, then settles into a teasing hover above the water.
 
@@ -111,6 +112,10 @@ Next: keyframe 14, then drafts at target lengths (H3 Lite allows 6–10 s).
 - Shots 6–7 replace s1b-1 and s1b-2. Shot 6: from behind, Tac strolls the path, the guardian in the distance. Shot 7: he passes it with a casual glance; once he is past, its eyes light up cyan; he strolls on unaware (first frame dark eyes → last frame lit).
 - Mosskin in s03/s04/s05 redrawn to the character sheet (Adult · Moss: dome head, heavy lids, flat nose, ear nubs) → v3. Sheet render: world/characters/mosskin-sheet.png.
 - Spend: 7 images ≈ $0.35 (one failed on a not-yet-pushed ref, not billed).
+
+## 2026-11-28 — guardian as three shots
+
+The pass shot (s1b-7-pass, moved to old/) didn't work. Guardian is now three shots: 6 approach from the distance; 7 at its feet, the statue towering, path continuing to its left; 8 Tac walks on, back to the statue, its eyes light up (dim → lit pair). Spend: 3 images ≈ $0.15.
 
 ## Spend
 
