@@ -1,0 +1,153 @@
+"""Ep 3 sound auditions — all synthesized, reusing the ep 2 building blocks.
+
+Writes WAVs to video-studio/episodes/ep03/sound/auditions/ and still-frame previews
+(keyframes + sound) to preview/, so each cue can be judged against its shot.
+
+    uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_sounds.py
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.io import wavfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "ep02" / "sound"))
+import make_ep02_sounds as e2  # noqa: E402
+from make_ep02_sounds import SR, bp, brown, env, grain, hp, insects, leaves, lp, mix, n, noise, pan, place, reverb, t  # noqa: E402
+
+e2.OUT = HERE / "auditions"
+RNG = np.random.default_rng(303)
+KF = HERE.parent / "keyframes"
+PREV = HERE / "preview"
+
+
+def fade(x, fin=0.0, fout=0.0):
+    x = x.copy()
+    if fin:
+        k = n(fin)
+        x[:k] *= np.linspace(0, 1, k)[:, None]
+    if fout:
+        k = n(fout)
+        x[-k:] *= np.linspace(1, 0, k)[:, None]
+    return x
+
+
+def jungle_bed(sec):
+    """Dusk jungle: leaves, insects, a far bird now and then."""
+    b = mix(leaves(sec, 0.9, 0.1), insects(sec, 0.5), lp(brown(sec), 300) * 0.08)
+    for at in RNG.uniform(0.5, sec - 1, max(1, int(sec / 5))):
+        place(b, pan(e2.bird(RNG.uniform(2400, 3400)), RNG.uniform(-0.8, 0.8)) * 0.12, at)
+    return b
+
+
+def eyes_ignite(sec=6.0):
+    """Dry: the dread under the guardian's eyes. Sub swell + stone grind + a cold glass tone on ignition (at 1.0 s)."""
+    x = np.zeros((n(sec), 2))
+    tt = t(sec)
+    # sub drone, two close pitches beating, swelling in
+    sub = (np.sin(2 * np.pi * 41 * tt) + 0.7 * np.sin(2 * np.pi * 43.3 * tt) + 0.25 * np.sin(2 * np.pi * 82 * tt))
+    sub *= np.clip(tt / 1.6, 0, 1) ** 1.5 * np.clip((sec - tt) / 1.8, 0, 1)
+    x += pan(sub, 0) * 0.55
+    # stone grind: slow, low, gritty (the head "wakes"), 0.2–1.6 s
+    g = lp(bp(noise(1.6), 60, 700), 500) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * t(1.6))))[:, None]
+    g *= np.sin(np.pi * t(1.6) / 1.6)[:, None] ** 2
+    place(x, g * 0.45, 0.2)
+    # ignition: short reversed-air rush into a cold inharmonic glass tone with slow vibrato
+    rush = bp(noise(0.9), 1500, 8000) * (t(0.9) / 0.9)[:, None] ** 3 * 0.25
+    place(x, rush, 0.1)
+    ig = 1.0
+    tg = t(sec - ig)
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 4.2 * tg)
+    tone = sum(a * np.sin(2 * np.pi * f * vib * tg) for f, a in [(1180, 1.0), (1693, 0.6), (2311, 0.35), (590, 0.5)])
+    tone *= np.minimum(1, tg / 0.04) * np.exp(-tg / 2.8)
+    tone = pan(tone, 0.25) + pan(np.roll(tone, n(0.011)), -0.25)
+    place(x, tone * 0.16, ig)
+    # tiny electric shimmer on the ignite (they're machines inside)
+    zz = bp(noise(0.5), 5000, 9000) * env(0.5, 0.005, 0.12)[:, None] * 0.15
+    place(x, zz, ig)
+    return fade(reverb(x, 3.0, 0.35, 3500), 0.02, 0.8)
+
+
+def guardian_shot(sec=8.0, ig=4.5):
+    """Shot 8 in context: jungle bed; insects cut out 0.4 s before the eyes light; dread; the bed creeps back faintly."""
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    a, b = n(ig - 0.4), n(ig - 0.1)
+    gate[a:b] = np.linspace(1, 0.08, b - a)
+    gate[b:] = 0.08
+    back = n(sec - 1.5)
+    gate[back:] = np.linspace(0.08, 0.3, n(sec) - back)
+    x = bed * gate[:, None]
+    place(x, eyes_ignite(sec - (ig - 1.0)) * 1.0, ig - 1.0)
+    return fade(x, 0.4, 0.4)
+
+
+def bush_rustle():
+    """Dry: a sudden close thrash in a bush, right of frame, with a twig snap. ~1.4 s."""
+    x = np.zeros((n(1.6), 2))
+    snap = mix(grain(0.012, 1500, 7000) * 1.0, lp(grain(0.03, 150, 900), 600) * 0.6)
+    place(x, pan(snap, 0.6), 0.0)
+    burst = bp(noise(1.1, 1)[:, 0], 900, 7000) * (0.3 + (RNG.random(n(1.1)) > 0.5))
+    burst = lp(burst, 6000) * env(1.1, 0.008, 0.4) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 9 * t(1.1))))
+    place(x, pan(burst, 0.55) * 0.8, 0.03)
+    for at in (0.05, 0.12, 0.22):
+        place(x, pan(lp(grain(0.05, 100, 600), 400), 0.5) * 0.5, at)
+    return reverb(x, 0.8, 0.12, 6000)
+
+
+def stroll_then_rustle(sec=6.0, at=4.6):
+    """Shot 9 in context: calm stroll in the bed, the rustle at 4.6 s, insects drop out after it (cut to shot 10 on the sound)."""
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    a = n(at + 0.05)
+    gate[a:] = np.linspace(1, 0.25, n(sec) - a)
+    x = bed * gate[:, None]
+    r = bush_rustle()
+    bed_rms = np.sqrt((bed ** 2).mean())
+    place(x, r * (24 * bed_rms / (np.abs(r).max() + 1e-9)), at)  # rustle peaks ~27 dB over the bed RMS
+    return fade(x, 0.3, 0.2)
+
+
+def preview(name, audio, frames):
+    """frames: list of (jpg, start_s, end_s, xfade_s) — still images timed to the audio."""
+    PREV.mkdir(exist_ok=True)
+    ins, filt, last = [], [], None
+    for i, (jpg, s, e, xf) in enumerate(frames):
+        ins += ["-loop", "1", "-t", f"{e - s + (xf or 0)}", "-i", str(KF / jpg)]
+        filt.append(f"[{i}:v]scale=720:1280,setsar=1,fps=30[v{i}]")
+    cur = "v0"
+    for i in range(1, len(frames)):
+        s = frames[i][1]
+        xf = frames[i][3]
+        kind = "fade" if xf else "fade"
+        dur = xf if xf else 0.04
+        filt.append(f"[{cur}][v{i}]xfade=transition={kind}:duration={dur}:offset={s - dur}[x{i}]")
+        cur = f"x{i}"
+    total = frames[-1][2]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-i", str(e2.OUT / audio),
+                    "-filter_complex", ";".join(filt), "-map", f"[{cur}]", "-map", f"{len(frames)}:a",
+                    "-t", f"{total}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    str(PREV / name)], check=True)
+    print("wrote preview/" + name)
+
+
+def main():
+    e2.save("01-guardian-eyes-dry.wav", eyes_ignite(), -18)
+    e2.save("02-guardian-eyes-shot8.wav", guardian_shot(), -18)
+    e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
+    e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
+    # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
+    preview("shot08-guardian-eyes.mp4", "02-guardian-eyes-shot8.wav",
+            [("s1b-8-eyes-dim-v1.jpg", 0, 4.5, None), ("s1b-8-eyes-lit-v1.jpg", 4.5, 8.0, 0.6)])
+    # shots 9 -> 10: stroll, cut on the rustle to the crouch
+    preview("shot09-10-rustle.mp4", "04-stroll-rustle-shot9.wav",
+            [("s1b-2-carefree-v1.jpg", 0, 4.65, None), ("s1b-3-rustle-v1.jpg", 4.65, 6.0, None)])
+
+
+if __name__ == "__main__":
+    main()

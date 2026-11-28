@@ -80,7 +80,7 @@ Draft plan once approved: shot 1 first frame only; shot 2 first→last frame (2a
 
 Feedback: short shots with frequent location changes hurt the video. New editing rules in the story doc (series format): at most 3–4 locations, one per clip; 2–3+ shots and ~20–30 s per location; shots 6–8 s generated at length; reach places by moving through them; slide at most once or twice; fade through black only for a real change of place or time.
 
-Episode 3 now has 4 locations and 18 shots (~120 s). Master shot list (source of truth) is in the story doc. Mapping:
+Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of truth) is in the story doc. Mapping:
 
 | # | Keyframe | Length | Into next |
 | --- | --- | --- | --- |
@@ -91,17 +91,18 @@ Episode 3 now has 4 locations and 18 shots (~120 s). Master shot list (source of
 | 5 | s05-return-v3 | 6 | slide |
 | 6 | s1b-6-approach-v1 | 7 | cut |
 | 7 | s1b-7-scale-v1 | 7 | cut |
-| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 | 8 | cut |
-| 9 | s1b-3-rustle-v1 | 6 | cut |
-| 10 | s1b-4-beauty-v1 | 7 | cut |
-| 11 | s1b-5-reveal-v2 | 8 | fade |
-| 12 | s3-1-temple-v1 | 7 | fade |
-| 13 | s3-2-cable-v1 | 7 | fade |
-| 14 | s3-3-window-v1 | 7 | same-framing fade to night |
-| 15 | **to make:** s3-3 at night | 7 | fade through black |
-| 16 | s4-1-lane-v1 | 6 | fade |
-| 17 | s4-2-room-v3 | 8 | cut |
-| 18 | s4-3-cable-v3 | 7 | fade through black → end card |
+| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 (sfx 02) | 8 | cut |
+| 9 | s1b-2-carefree-v1 (sfx 04, cut on the rustle) | 6 | cut |
+| 10 | s1b-3-rustle-v1 | 6 | cut |
+| 11 | s1b-4-beauty-v1 | 7 | cut |
+| 12 | s1b-5-reveal-v2 | 8 | fade |
+| 13 | s3-1-temple-v1 | 7 | fade |
+| 14 | s3-2-cable-v1 | 7 | fade |
+| 15 | s3-3-window-v1 | 7 | same-framing fade to night |
+| 16 | **to make:** s3-3 at night | 7 | fade through black |
+| 17 | s4-1-lane-v1 | 6 | fade |
+| 18 | s4-2-room-v3 | 8 | cut |
+| 19 | s4-3-cable-v3 | 7 | fade through black → end card |
 
 Cut: s2-1…s2-5 (naga stair to poles, poles, cable, Peacock Door, wai) and s3-4 (replaced by 14). Shot 2 note: the pixel bobs playfully at Tac's eye level first, then settles into a teasing hover above the water.
 
@@ -116,6 +117,11 @@ Next: keyframe 14, then drafts at target lengths (H3 Lite allows 6–10 s).
 ## 2026-11-28 — guardian as three shots
 
 The pass shot (s1b-7-pass, moved to old/) didn't work. Guardian is now three shots: 6 approach from the distance; 7 at its feet, the statue towering, path continuing to its left; 8 Tac walks on, back to the statue, its eyes light up (dim → lit pair). Spend: 3 images ≈ $0.15.
+
+## 2026-11-28 — shot 9 and first sfx
+
+- New shot 9 before the rustle: Tac strolls carefree (reuses s1b-2-carefree-v1), a sudden sound in the bushes, cut on it to the crouch (now shot 10).
+- Sound: `sound/` has the guardian-eyes cue (shot 8) and the bush rustle (shot 9), synthesized; still-frame previews in `sound/preview/`.
 
 ## Spend
 
