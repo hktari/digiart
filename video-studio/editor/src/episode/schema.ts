@@ -1,0 +1,55 @@
+import { z } from "zod";
+
+// Paths are relative to public/ (see scripts/link-media.sh):
+//   episodes/<ep>/...  -> video-studio/episodes/<ep>/...
+//   brand/...          -> brand/...
+
+export const transitionSchema = z.object({
+  // fade = crossfade, fadeblack = dip to black, slide = ep 1's card slide (chapter changes only)
+  type: z.enum(["cut", "fade", "fadeblack", "slide"]),
+  seconds: z.number().min(0).max(5),
+});
+
+export const sfxSchema = z.object({
+  file: z.string(),
+  // seconds after the shot starts on the timeline
+  at: z.number().min(0),
+  gain: z.number().min(0).max(2),
+});
+
+export const shotSchema = z.object({
+  id: z.string(),
+  video: z.string(),
+  // ambient bed under this shot; consecutive shots with the same bed play as one continuous loop
+  bed: z.string().nullable(),
+  bedGain: z.number().min(0).max(2),
+  sfx: z.array(sfxSchema),
+  // transition into the next shot (ignored on the last shot)
+  next: transitionSchema,
+});
+
+export const episodeSchema = z.object({
+  width: z.number().int(),
+  height: z.number().int(),
+  fps: z.number().int(),
+  // scales every bed (ep 2 v3: the water sat too loud under the scenes)
+  bedTrim: z.number().min(0).max(2),
+  // bed fade-in before the first shot / audio fade-out at the end, seconds
+  startFade: z.number().min(0),
+  endFade: z.number().min(0),
+  shots: z.array(shotSchema).min(1),
+});
+
+export type Transition = z.infer<typeof transitionSchema>;
+export type Shot = z.infer<typeof shotSchema>;
+export type Episode = z.infer<typeof episodeSchema>;
+
+// Filled in by calculateMetadata from the clip durations; all values in frames.
+export type Timeline = {
+  frames: number[];
+  starts: number[];
+  transitionFrames: number[];
+  total: number;
+};
+
+export type EpisodeProps = Episode & { timeline?: Timeline };
