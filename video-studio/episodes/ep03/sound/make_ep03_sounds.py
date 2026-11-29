@@ -306,6 +306,32 @@ def guardian_shot_v4(sec=10.0, ig=5.5):
     return fade(x, 0.4, 0.8)
 
 
+DRUM = HERE / "sources" / "ominous-drum-96571.wav"  # freesound_community "ominous drum" 96571, supplied by Boštjan
+DRUM_HIT = 2.047  # seconds into the file where the hit lands (measured)
+
+
+def leopard_cut(pre=3.0, shot=8.0):
+    """Shots 11 -> 12: the drum's rising swell starts under the end of the peafowl shot; the hit lands exactly on
+    the cut to the leopard; its low ring carries the stare. The jungle bed drops away on the hit and creeps back
+    faintly at the end. Timeline: 0 = `pre` s before the cut; total = pre + shot."""
+    sec = pre + shot
+    sr, d = wavfile.read(DRUM)
+    d = d.astype(float) / 32768.0
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    cut = n(pre)
+    gate[cut:] = 0.1
+    back = n(sec - 2.0)
+    gate[back:] = np.linspace(0.1, 0.35, n(sec) - back)
+    x = bed * gate[:, None] * 0.6
+    start = pre - DRUM_HIT
+    if start >= 0:
+        place(x, d * 2.2, start)
+    else:
+        place(x, d[n(-start):] * 2.2, 0.0)
+    return fade(x, 0.3, 1.2)
+
+
 def bush_rustle():
     """Dry: a sudden close thrash in a bush, right of frame, with a twig snap. ~1.4 s."""
     x = np.zeros((n(1.6), 2))
@@ -364,6 +390,7 @@ def main():
     e2.save("08-guardian-omen-bass-shot8.wav", guardian_shot_v3(), -18)
     e2.save("09-guardian-omen-ref-dry.wav", omen_ref(), -20)
     e2.save("10-guardian-omen-ref-shot8.wav", guardian_shot_v4(), -20)
+    e2.save("11-leopard-drum-shot11-12.wav", leopard_cut(), -18)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
