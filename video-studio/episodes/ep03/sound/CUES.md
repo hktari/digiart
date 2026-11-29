@@ -6,6 +6,8 @@ All synthesized in `make_ep03_sounds.py` (reuses the ep 2 building blocks); no m
 | --- | --- | --- | --- |
 | 01 | guardian-eyes-dry | 8 | The dread on its own: low sub drone swelling in (two close pitches beating), a stone grind as the head "wakes", an air rush into a cold glassy tone with a slow wobble and a faint electric fizz on the ignite. |
 | 02 | guardian-eyes-shot8 | 8 | In context: the jungle bed; the insects cut out 0.4 s before the eyes light (5.5 s, synced to draft v2 08), the tone hits on the light, the bed creeps back faintly at the end. |
+| 05 | guardian-omen-dry | 8 | **v2, more ominous** (from the ignition on): a sub boom falling from 62 to 30 Hz, a dissonant low drone (minor second + tritone, detuned left/right), two slow heart thuds, a cold detuned glass tritone, and in the tail a faint far-off big-cat growl, panned to the path ahead: the omen of the leopard. |
+| 06 | guardian-omen-shot8 | 8 → 9 | v2 in context, 9.5 s: the jungle bed; insects and leaves cut to silence 0.6 s before the eyes light; a reversed-cymbal swell into the ignition at 5.5 s (synced to draft v2 shot 8); the forest stays silent; the last 1.5 s ring under the cut into shot 9. Replaces 02. |
 | 03 | bush-rustle-dry | 9 | A sudden close thrash in a bush, right of frame, with a twig snap. |
 | 04 | stroll-rustle-shot9 | 9 → 10 | In context: calm stroll; the rustle at 4.6 s, the insects drop away; cut to shot 10 on the sound. |
 

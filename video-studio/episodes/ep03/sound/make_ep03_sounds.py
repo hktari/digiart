@@ -87,6 +87,69 @@ def guardian_shot(sec=8.0, ig=5.5):
     return fade(x, 0.4, 0.4)
 
 
+def omen(sec=4.5):
+    """Dry, v2: the guardian's eyes as an omen. Starts AT the ignition; a pre-swell is placed separately.
+    Sub boom with falling pitch, a dissonant low drone (minor second + tritone), two slow heart thuds,
+    a cold detuned glass tritone, and a faint far-off big-cat growl in the tail (the leopard ahead)."""
+    x = np.zeros((n(sec), 2))
+    tt = t(sec)
+    # sub boom: pitch falls 62 -> 30 Hz
+    f = 30 + 32 * np.exp(-tt / 0.5)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 1.8)
+    x += pan(boom, 0) * 0.9
+    thud = lp(grain(0.09, 30, 300), 200) * 1.2
+    place(x, pan(thud, 0), 0.0)
+    # dissonant drone: 55, 58.3 (minor 2nd), 77.8 (tritone), slightly detuned L/R, swelling in
+    sw = np.clip(tt / 1.2, 0, 1) ** 2 * np.clip((sec - tt) / 1.5, 0, 1)
+    def tone(fr, det):
+        ph = 2 * np.pi * fr * tt
+        return np.sin(ph) + 0.5 * np.sin(2 * ph + 0.3) + 0.25 * np.sin(3 * ph + 1.1)
+    l = tone(55, 0) + 0.8 * tone(58.3, 0) + 0.5 * tone(77.8, 0)
+    r = tone(55.4, 0) + 0.8 * tone(58.0, 0) + 0.5 * tone(78.3, 0)
+    dr = np.stack([l, r], axis=1) * sw[:, None]
+    x += lp(dr, 420) * 0.22
+    # two slow heart thuds
+    for at in (1.3, 2.25):
+        place(x, pan(lp(grain(0.12, 30, 160), 120) * 1.4, 0), at)
+        place(x, pan(lp(grain(0.09, 30, 140), 110) * 0.9, 0), at + 0.28)
+    # cold glass tritone, detuned, slow wobble
+    vib = 1 + 0.006 * np.sin(2 * np.pi * 3.3 * tt)
+    gl = (np.sin(2 * np.pi * 880 * vib * tt) + 0.7 * np.sin(2 * np.pi * 1244.5 * vib * tt + 0.4)
+          + 0.3 * np.sin(2 * np.pi * 1251 * tt))
+    gl *= np.minimum(1, tt / 0.03) * np.exp(-tt / 2.6)
+    x += (pan(gl, 0.3) + pan(np.roll(gl, n(0.013)), -0.3)) * 0.06
+    place(x, bp(noise(0.4), 5000, 9000) * env(0.4, 0.004, 0.1)[:, None] * 0.12, 0.0)
+    # far-off growl in the tail: low noise, irregular 22-28 Hz amplitude flutter, panned to the path ahead
+    gsec = 1.8
+    gt = t(gsec)
+    flutter = 0.55 + 0.45 * np.sin(2 * np.pi * (22 + 6 * np.sin(2 * np.pi * 0.7 * gt)) * gt)
+    gr = bp(noise(gsec, 1)[:, 0], 70, 320) * flutter * np.sin(np.pi * gt / gsec) ** 1.5
+    place(x, pan(gr, -0.45) * 0.55, sec - gsec - 0.2)
+    return fade(reverb(x, 3.5, 0.4, 2500), 0.0, 1.0)
+
+
+def pre_swell(sec=1.6):
+    """Reversed-cymbal style rise into the ignition."""
+    tt = t(sec)
+    sw = bp(noise(sec), 300, 6000) * (tt / sec)[:, None] ** 4
+    rise = np.sin(2 * np.pi * np.cumsum(40 + 25 * tt / sec) / SR) * (tt / sec) ** 3
+    return sw * 0.35 + pan(rise, 0) * 0.3
+
+
+def guardian_shot_v2(sec=9.5, ig=5.5):
+    """Shot 8 v2 in context (9.5 s: 8 s shot + 1.5 s tail to ring under the cut into shot 9).
+    Insects cut out 0.6 s before the eyes light; the forest stays silent after."""
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    a, b = n(ig - 0.6), n(ig - 0.35)
+    gate[a:b] = np.linspace(1, 0.0, b - a)
+    gate[b:] = 0.0
+    x = bed * gate[:, None]
+    place(x, pre_swell(1.6), ig - 1.6)
+    place(x, omen(sec - ig), ig)
+    return fade(x, 0.4, 0.6)
+
+
 def bush_rustle():
     """Dry: a sudden close thrash in a bush, right of frame, with a twig snap. ~1.4 s."""
     x = np.zeros((n(1.6), 2))
@@ -139,6 +202,8 @@ def preview(name, audio, frames):
 def main():
     e2.save("01-guardian-eyes-dry.wav", eyes_ignite(), -18)
     e2.save("02-guardian-eyes-shot8.wav", guardian_shot(), -18)
+    e2.save("05-guardian-omen-dry.wav", omen(), -18)
+    e2.save("06-guardian-omen-shot8.wav", guardian_shot_v2(), -18)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
