@@ -89,9 +89,9 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 3 | s03-v3 | 7 | fade |
 | 4 | s04-v3 | 6 | cut |
 | 5 | s05-return-v3 | 6 | slide |
-| 6 | s1b-6-approach-v2 | 7 | cut |
-| 7 | s1b-7-scale-v3 | 7 | cut |
-| 8 | s1b-8-eyes-dim-v2 → s1b-8-eyes-lit-v2 (sfx 02) | 8 | cut |
+| 6 | s1b-6-approach-v1 | 7 | cut |
+| 7 | s1b-7-scale-v2 | 7 | cut |
+| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 (sfx 02) | 8 | cut |
 | 9 | s1b-2-carefree-v1 (sfx 04, cut on the rustle) | 6 | cut |
 | 10 | s1b-3-rustle-v1 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
@@ -132,6 +132,10 @@ Shot 12 redone per comment: the peafowl over-the-shoulder setup turned ~60°, th
 - Guardian shrunk to about twice Tac's height (Tac reaches its hips): s1b-6-approach-v2, s1b-7-scale-v3, s1b-8-eyes-dim-v2 / lit-v2.
 - Leopard v5: the peafowl setup turned 60° counter-clockwise (peafowl's tail at the right edge, leopard ahead-left); Tac no longer touches the leaves.
 - Older versions in old/. Spend: 6 images ≈ $0.30.
+
+## 2026-11-29 — guardian picks
+
+Chosen: s1b-6-approach-v1 (distance), s1b-7-scale-v2 (beside it, the statue towering), s1b-8-eyes-dim-v1 / lit-v1 (eyes light up). The smaller-statue versions (approach-v2, scale-v3, eyes v2) moved to old/.
 
 ## Spend
 
