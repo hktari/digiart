@@ -237,6 +237,75 @@ def guardian_shot_v3(sec=9.5, ig=5.5):
     return fade(x, 0.4, 0.6)
 
 
+def bowed_curve(fcurve, attack=0.8, release=1.0, vib=0.003, swell=0.35, tasto=0.6, harmonics=24):
+    """Arco bass on a pitch curve (array of Hz per sample): slow swells, rough bow, sul tasto darkening. Mono."""
+    sec = len(fcurve) / SR
+    tt = t(sec)
+    v = 1 + vib * np.sin(2 * np.pi * 4.6 * tt + RNG.uniform(0, 6)) * np.clip(tt / 1.5, 0, 1)
+    ph = 2 * np.pi * np.cumsum(fcurve * v) / SR
+    x = np.zeros(len(tt))
+    for k in range(1, harmonics + 1):
+        a = (1 / k ** (1 + tasto)) * (1 + 0.2 * RNG.standard_normal())
+        x += a * np.sin(k * ph + RNG.uniform(0, 6))
+    bowpress = smooth_lfo_1d(sec, 1.2)
+    bow = bp(RNG.standard_normal(len(tt)), 500, 4000) * (0.05 + 0.08 * bowpress)
+    x = x / 2.5 * (0.85 + 0.15 * bowpress) + bow
+    envl = np.clip(tt / attack, 0, 1) ** 1.6 * np.clip((sec - tt) / release, 0, 1)
+    envl *= (1 - swell) + swell * smooth_lfo_1d(sec, 0.6)
+    return bass_body(x * envl)
+
+
+def smooth_lfo_1d(sec, rate):
+    return e2.smooth_lfo(sec, rate, 1.0)[:, 0]
+
+
+def glide(segs):
+    """segs: list of (seconds, f_start, f_end) -> pitch curve with smooth glides."""
+    parts = []
+    for d, a, b in segs:
+        k = n(d)
+        w = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, k))
+        parts.append(a + (b - a) * w)
+    return np.concatenate(parts)
+
+
+def omen_ref(sec=6.5, ig=2.0):
+    """Dry, v4, shaped on the reference (DOUBLE_BASS_PLUS_FX__CREEPY, 0:07-0:16).
+    A low E2 pedal (~80 Hz, wavering a little flat) from the start; at `ig` (the eyes) a bowed bass enters higher
+    on E3 with B3 above, faint glassy harmonics; after ~1.7 s it slides down to D3, grinding against the E pedal,
+    swells to the loudest point, then fades. Slow swells, rough bow, large room; no plucks, no booms."""
+    x = np.zeros((n(sec), 2))
+    ped = glide([(sec * 0.4, 80.5, 78.5), (sec * 0.3, 78.5, 81.0), (sec * 0.3, 81.0, 79.0)])
+    place(x, pan(bowed_curve(ped, attack=1.8, release=1.8, vib=0.002, swell=0.4, tasto=0.9), 0) * 0.32, 0.0)
+    up = sec - ig
+    hi = glide([(1.7, 164.8, 164.8), (0.6, 164.8, 146.8), (up - 2.3, 146.8, 146.0)])
+    place(x, pan(bowed_curve(hi, attack=0.35, release=1.6, vib=0.004, swell=0.3, tasto=0.4), -0.25) * 0.9, ig)
+    fifth = glide([(1.9, 246.9, 246.9), (up - 1.9, 246.9, 246.9)])
+    place(x, pan(bowed_curve(fifth, attack=0.5, release=1.0, vib=0.003, swell=0.4, tasto=0.6), 0.3) * 0.35, ig + 0.15)
+    tt = t(up)
+    hm = (np.sin(2 * np.pi * 415.3 * tt) + 0.6 * np.sin(2 * np.pi * 576 * tt + 1.0)) * np.clip(tt / 0.6, 0, 1) * np.exp(-tt / 2.0)
+    place(x, pan(hm, 0.45) * 0.05, ig)
+    gsec = 1.6
+    gt = t(gsec)
+    flutter = 0.55 + 0.45 * np.sin(2 * np.pi * (22 + 6 * np.sin(2 * np.pi * 0.7 * gt)) * gt)
+    gr = bp(noise(gsec, 1)[:, 0], 70, 320) * flutter * np.sin(np.pi * gt / gsec) ** 1.5
+    place(x, pan(gr, -0.45) * 0.25, sec - gsec - 0.3)
+    return fade(reverb(x, 4.0, 0.42, 2800), 0.3, 1.4)
+
+
+def guardian_shot_v4(sec=10.0, ig=5.5):
+    """Shot 8 v4 in context, 10 s (8 s shot + 2 s tail under the cut into shot 9). The forest drains to silence
+    as the low pedal creeps in 2 s before the eyes; the higher bass enters on the eyes."""
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    a, b = n(ig - 1.6), n(ig - 0.2)
+    gate[a:b] = np.linspace(1, 0.0, b - a) ** 2
+    gate[b:] = 0.0
+    x = bed * gate[:, None]
+    place(x, omen_ref(sec - (ig - 2.0), 2.0), ig - 2.0)
+    return fade(x, 0.4, 0.8)
+
+
 def bush_rustle():
     """Dry: a sudden close thrash in a bush, right of frame, with a twig snap. ~1.4 s."""
     x = np.zeros((n(1.6), 2))
@@ -293,6 +362,8 @@ def main():
     e2.save("06-guardian-omen-shot8.wav", guardian_shot_v2(), -18)
     e2.save("07-guardian-omen-bass-dry.wav", omen_bass(), -18)
     e2.save("08-guardian-omen-bass-shot8.wav", guardian_shot_v3(), -18)
+    e2.save("09-guardian-omen-ref-dry.wav", omen_ref(), -20)
+    e2.save("10-guardian-omen-ref-shot8.wav", guardian_shot_v4(), -20)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
