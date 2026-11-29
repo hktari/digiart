@@ -37,7 +37,8 @@ SHOTS = [
     ("08", ("cut", 0)),
     ("09", ("cut", 0)),
     ("10", ("cut", 0)),
-    ("11", ("hblur", 0.35)),  # whip blur sells the 60-degree camera turn to the leopard
+    ("11", ("cut", 0)),
+    ("11b", ("hblur", 0.35)),  # Tac's reaction; then a whip blur sells the 60-degree camera turn to the leopard
     ("12", None),
 ]
 END_FADE = 1.8
@@ -117,15 +118,23 @@ def audio(starts, total):
     place(mix, s3.feather_rattle(1.4) * 1.4, t["11"] + 0.1)
     pre12 = t["12"] + 0.17 - 3.0  # drum hit lands mid-whip
     jg2 = s3.jungle_bed(pre12 - t["11"] + 0.6)
-    g = np.linspace(0.35, 0.6, len(jg2))[:, None]
-    place(mix, fade(jg2 * g, 0.4, 0.5), t["11"])
+    g = np.linspace(0.35, 0.6, len(jg2))
+    hush = n(t["11b"] + 1.3 - t["11"])  # the forest hushes when Tac hears the growl
+    if 0 < hush < len(g):
+        k = min(n(0.4), len(g) - hush)
+        g[hush:hush + k] *= np.linspace(1, 0.25, k)
+        g[hush + k:] *= 0.25
+    place(mix, fade(jg2 * g[:, None], 0.4, 0.5), t["11"])
+    # 11b: Tac's reaction: a low, far growl from the trees is what he hears; his heartbeat starts
+    place(mix, s3.big_cat_growl(2.2, 0.55), t["11b"] + 1.2)
+    place(mix, s3.heartbeat(dur("11b") - 1.6, 70, 90, 0.4), t["11b"] + 1.8)
     for at in (0.8, 2.2, 3.4):
         place(mix, pan(e2.bird(np.random.default_rng(int(at * 10)).uniform(2600, 3400)), 0.5) * 0.15, t["11"] + at)
     # 11 -> 12: the drum (swell under the end of 11, hit mid-whip), its bed drops on the hit
     c11 = s3.leopard_cut(pre=3.0, shot=dur("12"))
     place(mix, c11 * 1.0, pre12)
     # shot 12: low growl, then the snarl-hiss, Tac's heartbeat quickening, all under the drum ring; fade to black
-    place(mix, s3.big_cat_growl(2.4, 0.9), t["12"] + 1.2)
+    place(mix, s3.big_cat_growl(2.4, 0.9), t["12"] + 1.6)
     place(mix, s3.snarl_hiss(0.9) * 0.9, t["12"] + 4.6)
     place(mix, s3.big_cat_growl(2.6, 0.7), t["12"] + 5.0)
     place(mix, s3.heartbeat(dur("12") - 1.0, 90, 130, 0.6), t["12"] + 1.0)
