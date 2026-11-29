@@ -1,0 +1,1 @@
+Reaction: Tac in wonder, hears something, eyes slide up to the trees, ears droop flat, brows pinch, freezes. (react-a -> react-b, 5 s)
