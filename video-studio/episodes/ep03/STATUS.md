@@ -158,7 +158,7 @@ From the strips and spot frames:
 - 02: the tease plays; the slip-under is soft (check in playback).
 - 03: Mosskin still, Tac settles, a few birds lift off; low motion.
 - 07: Tac walks past the statue and on.
-- 08: **fails** — a second Tac appears walking off while the first stays (the lit last frame has Tac in the same spot as the first frame); the eyes light late (~6 s). Fix: a last frame with Tac far down the path, or first frame only.
+- 08: **fails** — a second Tac appears walking off while the first stays (the lit last frame has Tac in the same spot as the first frame); the eyes light late (~6 s). Fixed: new last frame s1b-8-eyes-lit-v5 (Tac far down the path) and redraft 08 (old one kept as silent/08-a.mp4). One Tac now, walking off into the hollow; the eyes light at about 5.5 s, and as they light the head turns slightly toward the camera (reads as ominous, but it is not in the keyframe). The sound cue's ignition (4.5 s) needs re-syncing to 5.5 s. Redo spend: 1 image + 1 draft ≈ $0.15.
 - 09: strolls toward camera, startles and turns at the end.
 
 Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
