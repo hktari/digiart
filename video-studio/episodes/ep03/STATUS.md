@@ -163,6 +163,12 @@ From the strips and spot frames:
 
 Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
 
+## 2026-11-29 — rework shots 1 and 2 (keyframes, awaiting approval)
+
+- Shot 1: start s01-v2 → new end s01-end-v1 (Tac further along the log, the pixel ahead), so he really walks along the trunk.
+- Shot 2: three keyframes, drafted as two 4 s halves and joined: s02-1-surface-v1 (pixel just above the water, Tac curious) → s02-2-overhead-v1 (pixel above his head, he reaches up) → s02b-v1 (it has slipped under, paw mid-air, annoyed).
+- Spend: 3 images ≈ $0.15.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
