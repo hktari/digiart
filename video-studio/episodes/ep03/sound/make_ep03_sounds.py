@@ -307,7 +307,7 @@ def guardian_shot_v4(sec=10.0, ig=5.5):
 
 
 DRUM = HERE / "sources" / "ominous-drum-96571.wav"  # freesound_community "ominous drum" 96571, supplied by Boštjan
-DRUM_HIT = 2.047  # seconds into the file where the hit lands (measured)
+DRUM_HIT = 1.942  # seconds into the file where the hit lands (measured on the mix)
 
 
 def leopard_cut(pre=3.0, shot=8.0):
