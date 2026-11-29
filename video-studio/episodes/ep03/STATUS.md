@@ -223,6 +223,12 @@ Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
 - 09: the new draft (kept as 09-e1) lost the startle, so the reel uses the old 09 draft again (per Boštjan).
 - Spend: 6 images + 6 drafts (32 s) ≈ $0.80.
 
+## 2026-11-29 — ending, reaction leaves
+
+- Ending: the roar at 1:24 (synthesized big_cat_roar), an exponential fade to black from 1:24.35 to 1:27 on picture and sound together, the roar cut off in the dark, 1 s of silent black: the outcome stays unknown. The later growl and snarl are gone. Reel 88 s. Loudness now static (about −16 LUFS, soft limiter, −0.2 dBTP) so the fade keeps its curve.
+- 11b: new keyframes s1b-4b-react-a-v2 / -b-v2 with the two big leaves from the peafowl shot, Tac holding them apart from the front; redrafted (old draft kept as 11b-a).
+- Spend: 2 images + 1 draft ≈ $0.18.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
