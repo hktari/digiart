@@ -149,6 +149,20 @@ s1b-5-reveal-v6: the upper-half background differs from the peafowl shot (strang
 
 Per the new-angle rule: shot 8 now looks down the path ahead (bamboo grove, misty hollow): s1b-8-eyes-dim-v4 / lit-v4. Shot 10 is side-on to the bush (dark thicket, mossy boulder, roots): s1b-3-rustle-v3. Shots 7 and 9 keep their backgrounds (same direction as the shot before). Spend: 3 images ≈ $0.15.
 
+## 2026-11-29 — motion drafts v2 (clips 1 and 1b)
+
+minimax/h3-lite, 480P, at master-list lengths (6/7/8 s), first frame = current keyframe (shots 2 and 8 first → last). Prompts in drafts/v2/prompts/, ids in drafts/v2/ids.txt, silent clips in drafts/v2/silent/, strips in drafts/v2/strips/, reel drafts/v2/ep03-clips1-1b-drafts-v2.mp4 (87 s, shot numbers burnt in).
+
+From the strips and spot frames:
+- 01, 04, 05, 06, 10, 11, 12: as prompted; 04/11/12 are quiet (little motion).
+- 02: the tease plays; the slip-under is soft (check in playback).
+- 03: Mosskin still, Tac settles, a few birds lift off; low motion.
+- 07: Tac walks past the statue and on.
+- 08: **fails** — a second Tac appears walking off while the first stays (the lit last frame has Tac in the same spot as the first frame); the eyes light late (~6 s). Fix: a last frame with Tac far down the path, or first frame only.
+- 09: strolls toward camera, startles and turns at the end.
+
+Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
+
 ## Spend
 
 | Date | Model | Runs | Cost |
