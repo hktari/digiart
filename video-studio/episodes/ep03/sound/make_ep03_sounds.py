@@ -73,7 +73,7 @@ def eyes_ignite(sec=6.0):
     return fade(reverb(x, 3.0, 0.35, 3500), 0.02, 0.8)
 
 
-def guardian_shot(sec=8.0, ig=4.5):
+def guardian_shot(sec=8.0, ig=5.5):
     """Shot 8 in context: jungle bed; insects cut out 0.4 s before the eyes light; dread; the bed creeps back faintly."""
     bed = jungle_bed(sec)
     gate = np.ones(n(sec))
@@ -143,7 +143,7 @@ def main():
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
     preview("shot08-guardian-eyes.mp4", "02-guardian-eyes-shot8.wav",
-            [("s1b-8-eyes-dim-v4.jpg", 0, 4.5, None), ("s1b-8-eyes-lit-v4.jpg", 4.5, 8.0, 0.6)])
+            [("s1b-8-eyes-dim-v4.jpg", 0, 5.5, None), ("s1b-8-eyes-lit-v5.jpg", 5.5, 8.0, 0.6)])
     # shots 9 -> 10: stroll, cut on the rustle to the crouch
     preview("shot09-10-rustle.mp4", "04-stroll-rustle-shot9.wav",
             [("s1b-2-carefree-v2.jpg", 0, 4.65, None), ("s1b-3-rustle-v3.jpg", 4.65, 6.0, None)])
