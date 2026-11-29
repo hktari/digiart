@@ -1,1 +1,3 @@
 Refs for every clip-1 keyframe: plate = world/pa-khiao-refs-r2/01-still-water-v3.jpg; Tac = Canva DAHbpWLgEjM pages 1-2 (hero + turnaround). Model google/nano-banana-2.1, 2K, 9:16.
+
+Rule (28-29 Nov, from Boštjan): when several shots in one location use different camera angles, change the background and landmarks behind the subject to match where the camera points (other trees, vines, rocks, light gaps). An identical background across different angles makes the video feel strange and unnatural. Keep only what is really visible in both directions. Example: s1b-4-beauty vs s1b-5-reveal-v6.

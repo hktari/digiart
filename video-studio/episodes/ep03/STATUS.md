@@ -95,7 +95,7 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 9 | s1b-2-carefree-v2 (sfx 04, cut on the rustle) | 6 | cut |
 | 10 | s1b-3-rustle-v2 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
-| 12 | s1b-5-reveal-v5 | 8 | fade |
+| 12 | s1b-5-reveal-v6 | 8 | fade |
 | 13 | s3-1-temple-v1 | 7 | fade |
 | 14 | s3-2-cable-v1 | 7 | fade |
 | 15 | s3-3-window-v1 | 7 | same-framing fade to night |
@@ -140,6 +140,10 @@ Chosen: s1b-6-approach-v1 (distance), s1b-7-scale-v2 (beside it, the statue towe
 ## 2026-11-29 — jungle cleanup
 
 Heart-shaped elephant-ear leaves and the fallen log removed from shots 7-10: s1b-7-scale-v4, s1b-8-eyes-dim-v3 / lit-v3 (lit made from the new dim), s1b-2-carefree-v2, s1b-3-rustle-v2. Previous versions in old/. Spend: 5 images ≈ $0.25.
+
+## 2026-11-29 — leopard v6, background rule
+
+s1b-5-reveal-v6: the upper-half background differs from the peafowl shot (strangler-fig trunk, misty trunks, looping lianas) because the camera turned. New editing rule in the story doc and keyframes/prompts/_refs.txt: a new camera angle gets a new background. Spend: 1 image ≈ $0.05.
 
 ## Spend
 
