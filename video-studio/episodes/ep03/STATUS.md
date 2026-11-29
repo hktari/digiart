@@ -200,6 +200,16 @@ Causes, most important first:
 
 Fix: the sheet is now in the repo (raw GitHub URL, never expires); every keyframe with Tac passes it as a reference plus an explicit eye sentence (keyframes/prompts/_refs.txt). Drafts: add "Tac's eyes stay small, dark and almond-shaped" to the motion prompts. Shots to repair first, where the eyes are large or coloured: s02-2-overhead, s05-return-v3, s1b-3-rustle-v3, s1b-2-carefree-v2 (an eyes-only edit with the sheet as reference, about $0.05 each), then redraft those shots.
 
+## 2026-11-29 — reel 1:00+ reworked (transitions, sfx)
+
+Per Boštjan: from 1:00 the reel needed more care. Changes (sound/compile_reel.py, make_ep03_sounds.py):
+- 9: the omen plays on; the rustle moved to 5.75 s, where Tac actually startles in the draft (~6.0 s); cut to 10 on it.
+- 10: the thicket keeps stirring (5 rustle bursts on the leaf flicks, growing), a held-breath heartbeat, a thin low bed.
+- 10 → 11: the biggest rustle peaks on the cut and turns into the peafowl's feather rattle; relief: the bed and birds come back.
+- 11 → 12: a 0.35 s horizontal whip blur sells the 60° camera turn; the drum's hit lands mid-whip; the drum swell rises under the end of 11.
+- 12: a low growl, then a snarl-hiss and a second growl, Tac's heartbeat quickening (90 → 130 bpm) under the drum ring; fade to black over 1.8 s.
+Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

@@ -335,6 +335,63 @@ def guardian_into_rustle(shot8=8.0, shot9=6.0, ig=5.5, rustle_at=4.6):
     return fade(x, 0.4, 0.5)
 
 
+# ---------- 1:00+ (shots 9-12) extras ----------
+def rustle_burst(dur=0.6, level=1.0, p=0.5):
+    """A short leafy thrash: sparse crackle in leaves plus a soft low body. Stereo."""
+    b = bp(noise(dur, 1)[:, 0], 900, 7000) * (0.3 + (RNG.random(n(dur)) > 0.5))
+    b = lp(b, 6500) * env(dur, 0.01, dur / 3)
+    body = lp(grain(dur * 0.5, 80, 500), 400)
+    x = np.zeros(n(dur))
+    x += b
+    x[: len(body)] += body * 0.4
+    return pan(x, p) * level
+
+
+def rustles_in_thicket(sec=6.6, times=(0.5, 1.6, 2.4, 3.9, 5.2)):
+    """Shot 10: the bush keeps stirring; bursts timed to the leaves flicking up, getting closer and bigger."""
+    x = np.zeros((n(sec), 2))
+    for i, at in enumerate(times):
+        place(x, rustle_burst(RNG.uniform(0.35, 0.7), 0.35 + 0.15 * i, RNG.uniform(0.2, 0.6)), at)
+    return x
+
+
+def feather_rattle(dur=1.4):
+    """Peafowl train shiver: fast quill rattle (~24 Hz) with an airy whoosh as the fan opens. Stereo."""
+    tt = t(dur)
+    rate = 24 + 4 * np.sin(2 * np.pi * 1.3 * tt)
+    am = (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)) ** 3
+    q = bp(noise(dur, 1)[:, 0], 2500, 9000) * am * np.sin(np.pi * tt / dur) ** 0.7
+    whoosh = bp(noise(dur, 1)[:, 0], 400, 2500) * np.sin(np.pi * tt / dur) ** 2 * 0.3
+    return pan(q * 0.8 + whoosh, 0.15)
+
+
+def big_cat_growl(dur=2.2, level=1.0):
+    """Low growl: band-limited noise with an irregular 20-30 Hz flutter and a pitch-ish resonance, swelling. Stereo."""
+    tt = t(dur)
+    flutter = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(22 + 7 * np.sin(2 * np.pi * 0.9 * tt)) / SR)
+    g = bp(noise(dur, 1)[:, 0], 60, 380) * flutter + bp(noise(dur, 1)[:, 0], 90, 140) * 0.8 * flutter
+    g *= np.sin(np.pi * tt / dur) ** 1.2
+    return pan(g, -0.1) * level
+
+
+def snarl_hiss(dur=0.9):
+    tt = t(dur)
+    h = bp(noise(dur, 1)[:, 0], 1500, 6000) * np.clip(tt / 0.05, 0, 1) * np.exp(-tt / 0.35)
+    low = bp(noise(dur, 1)[:, 0], 70, 300) * np.exp(-tt / 0.5) * 0.8
+    return pan(h * 0.6 + low, -0.1)
+
+
+def heartbeat(sec, start_bpm=70, end_bpm=110, level=0.6):
+    x = np.zeros((n(sec), 2))
+    at = 0.0
+    while at < sec - 0.4:
+        bpm = start_bpm + (end_bpm - start_bpm) * at / sec
+        place(x, pan(lp(grain(0.10, 30, 160), 120), 0) * level, at)
+        place(x, pan(lp(grain(0.08, 30, 140), 110), 0) * level * 0.6, at + 0.22)
+        at += 60 / bpm
+    return x
+
+
 def leopard_cut(pre=3.0, shot=8.0):
     """Shots 11 -> 12: the drum's rising swell starts under the end of the peafowl shot; the hit lands exactly on
     the cut to the leopard; its low ring carries the stare. The jungle bed drops away on the hit and creeps back
