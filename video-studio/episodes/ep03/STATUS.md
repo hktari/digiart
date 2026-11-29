@@ -176,6 +176,11 @@ Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
 - Reel rebuilt (drafts/v2/ep03-clips1-1b-drafts-v2.mp4); the pair alone in drafts/v2/shots01-02-rework.mp4.
 - Spend: 1 image + 3 drafts (15 s) ≈ $0.30.
 
+## 2026-11-29 — shot 1 v3, sound updates
+
+- Shot 1: new start s01-start-v3 (Tac at the left end of the log) → new end s01-end-v4 (half out at the right edge, the pixel still in view). Draft 01 now: left to right, the pixel stays ahead the whole time. In the second half Tac drops onto all fours for a few steps. Older drafts kept as 01-a, 01-b. Spend: 3 images (one failed, rate limit) + 1 draft ≈ $0.20.
+- Sound: guardian omen v4 (shaped on Boštjan's double-bass reference) now plays on through shot 9 and dies away into the bush rustle (cue 12). Leopard: Boštjan's ominous drum (freesound_community 96571), swell under the end of shot 11, hit on the cut to 12 (cue 11).
+
 ## Spend
 
 | Date | Model | Runs | Cost |

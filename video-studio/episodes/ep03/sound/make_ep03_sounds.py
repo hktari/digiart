@@ -307,7 +307,32 @@ def guardian_shot_v4(sec=10.0, ig=5.5):
 
 
 DRUM = HERE / "sources" / "ominous-drum-96571.wav"  # freesound_community "ominous drum" 96571, supplied by Boštjan
-DRUM_HIT = 1.942  # seconds into the file where the hit lands (measured on the mix)
+DRUM_HIT = 1.995  # seconds into the file where the hit lands (two onset measurements averaged)
+
+
+def guardian_into_rustle(shot8=8.0, shot9=6.0, ig=5.5, rustle_at=4.6):
+    """Shots 8 -> 9 -> (10): the v4 omen plays on through shot 9 under the carefree stroll and is cut off by the
+    bush rustle (4.6 s into shot 9). The forest is silent after the eyes; in shot 9 a thin bed creeps back,
+    then drops away again after the rustle. Total = shot8 + shot9 + 1.5 s into shot 10."""
+    sec = shot8 + shot9 + 1.5
+    r = shot8 + rustle_at
+    bed = jungle_bed(sec)
+    gate = np.zeros(n(sec))
+    gate[: n(ig - 1.6)] = 1.0
+    a, b = n(ig - 1.6), n(ig - 0.2)
+    gate[a:b] = np.linspace(1, 0.0, b - a) ** 2
+    c, d = n(shot8), n(r)
+    gate[c:d] = np.linspace(0.0, 0.25, d - c)
+    gate[d:] = 0.12
+    x = bed * gate[:, None]
+    om = omen_ref(r - (ig - 2.0) + 0.05, 2.0)
+    k = n(0.12)
+    om[-k:] *= np.linspace(1, 0, k)[:, None]
+    place(x, om, ig - 2.0)
+    rr = bush_rustle()
+    bed_rms = np.sqrt((bed ** 2).mean())
+    place(x, rr * (24 * bed_rms / (np.abs(rr).max() + 1e-9)), r)
+    return fade(x, 0.4, 0.5)
 
 
 def leopard_cut(pre=3.0, shot=8.0):
@@ -390,6 +415,7 @@ def main():
     e2.save("08-guardian-omen-bass-shot8.wav", guardian_shot_v3(), -18)
     e2.save("09-guardian-omen-ref-dry.wav", omen_ref(), -20)
     e2.save("10-guardian-omen-ref-shot8.wav", guardian_shot_v4(), -20)
+    e2.save("12-guardian-omen-into-rustle-shots8-10.wav", guardian_into_rustle(), -20)
     e2.save("11-leopard-drum-shot11-12.wav", leopard_cut(), -18)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
