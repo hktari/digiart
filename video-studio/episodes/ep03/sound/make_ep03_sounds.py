@@ -392,6 +392,27 @@ def heartbeat(sec, start_bpm=70, end_bpm=110, level=0.6):
     return x
 
 
+def big_cat_roar(dur=2.4):
+    """A leopard-sized roar: a rough, pitched growl swelling into an open-mouthed roar and breaking off.
+    Harmonic source on a rising-then-falling pitch (90 -> 170 -> 110 Hz) with heavy jitter and 30 Hz roughness,
+    shaped by two moving formants, plus breath noise; a low chest thump at the onset. Stereo."""
+    tt = t(dur)
+    f0 = 90 + 80 * np.sin(np.pi * np.clip(tt / (dur * 0.75), 0, 1)) ** 0.8 - 20 * np.clip((tt - dur * 0.6) / (dur * 0.4), 0, 1)
+    f0 *= 1 + 0.03 * e2.smooth_lfo(dur, 12, 1.0)[:, 0]
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    src = sum((1 / k) * np.sin(k * ph + RNG.uniform(0, 6)) for k in range(1, 30))
+    rough = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * np.cumsum(28 + 6 * e2.smooth_lfo(dur, 3, 1.0)[:, 0]) / SR))
+    src = src * rough + bp(RNG.standard_normal(len(tt)), 300, 3000) * 0.6
+    open_ = np.clip(tt / (dur * 0.35), 0, 1)
+    v = bp(src, 200, 600) * (1.0 - 0.4 * open_) + bp(src, 600, 1400) * (0.3 + 0.9 * open_) + bp(src, 1400, 3200) * 0.25 * open_
+    envl = np.clip(tt / 0.12, 0, 1) ** 1.5 * np.clip((dur - tt) / 0.5, 0, 1) ** 1.2
+    envl *= 0.55 + 0.45 * np.clip(tt / (dur * 0.4), 0, 1)
+    x = pan(v * envl, -0.1)
+    thump = lp(grain(0.12, 30, 200), 160) * 1.5
+    x[: len(thump)] += pan(thump, 0)
+    return reverb(x / (np.abs(x).max() + 1e-9), 2.2, 0.3, 4000)
+
+
 def leopard_cut(pre=3.0, shot=8.0):
     """Shots 11 -> 12: the drum's rising swell starts under the end of the peafowl shot; the hit lands exactly on
     the cut to the leopard; its low ring carries the stare. The jungle bed drops away on the hit and creeps back
@@ -473,6 +494,7 @@ def main():
     e2.save("09-guardian-omen-ref-dry.wav", omen_ref(), -20)
     e2.save("10-guardian-omen-ref-shot8.wav", guardian_shot_v4(), -20)
     e2.save("12-guardian-omen-into-rustle-shots8-10.wav", guardian_into_rustle(), -20)
+    e2.save("13-leopard-roar-dry.wav", big_cat_roar(), -16)
     e2.save("11-leopard-drum-shot11-12.wav", leopard_cut(), -18)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)

@@ -41,7 +41,11 @@ SHOTS = [
     ("11b", ("hblur", 0.35)),  # Tac's reaction; then a whip blur sells the 60-degree camera turn to the leopard
     ("12", None),
 ]
-END_FADE = 1.8
+END_FADE = 1.8  # unused for the ending now (see ROAR_AT / BLACK_AT)
+ROAR_AT = 84.0     # 1:24 - the leopard roars
+FADE_START = 84.35  # exponential fade to black starts just after the roar's onset
+BLACK_AT = 87.0    # 1:27 - fully black; the roar is cut off: the outcome stays unknown
+HOLD = 1.0         # silent black after
 
 
 def dur(shot):
@@ -58,7 +62,7 @@ def timeline():
         d = dur(shot)
         overlap = tr[1] if tr and tr[0] != "cut" else 0.0
         t += d - overlap
-    total = starts[SHOTS[-1][0]] + dur(SHOTS[-1][0])
+    total = min(starts[SHOTS[-1][0]] + dur(SHOTS[-1][0]), BLACK_AT) + HOLD
     return starts, total
 
 
@@ -80,7 +84,14 @@ def video(starts, total):
             acc -= d
         acc += dur(SHOTS[i][0])
         cur = out
-    chains.append(f"[{cur}]fade=t=out:st={total - END_FADE:.3f}:d={END_FADE}[vout]")
+    # exponential fade to black: brightness = (e^(-k x) - e^(-k D)) / (1 - e^(-k D)), x = time since FADE_START
+    D, k = BLACK_AT - FADE_START, 1.7
+    F = (f"if(lt(T,{FADE_START}),1,if(gt(T,{BLACK_AT}),0,"
+         f"(exp(-{k}*(T-{FADE_START}))-exp(-{k}*{D:.3f}))/(1-exp(-{k}*{D:.3f}))))")
+    chains.append(f"[{cur}]trim=0:{BLACK_AT},setpts=PTS-STARTPTS,tpad=stop_mode=add:stop_duration={HOLD}:color=black,"
+                  f"format=yuv420p[vc]")
+    chains.append(f"color=c=black:s=480x864:r=24:d={total:.3f},format=yuv420p[bk]")
+    chains.append(f"[vc][bk]blend=all_expr='A*({F})+B*(1-({F}))',format=yuv420p[vout]")
     return ins, ";".join(chains)
 
 
@@ -133,16 +144,25 @@ def audio(starts, total):
     # 11 -> 12: the drum (swell under the end of 11, hit mid-whip), its bed drops on the hit
     c11 = s3.leopard_cut(pre=3.0, shot=dur("12"))
     place(mix, c11 * 1.0, pre12)
-    # shot 12: low growl, then the snarl-hiss, Tac's heartbeat quickening, all under the drum ring; fade to black
-    place(mix, s3.big_cat_growl(2.4, 0.9), t["12"] + 1.6)
-    place(mix, s3.snarl_hiss(0.9) * 0.9, t["12"] + 4.6)
-    place(mix, s3.big_cat_growl(2.6, 0.7), t["12"] + 5.0)
-    place(mix, s3.heartbeat(dur("12") - 1.0, 90, 130, 0.6), t["12"] + 1.0)
+    # shot 12: Tac's heartbeat quickening under the drum ring; at 1:24 the roar; exponential fade to black by 1:27,
+    # the roar cut off in the dark (outcome unknown), then a second of silence
+    hb_len = ROAR_AT - (t["12"] + 0.6)
+    if hb_len > 0.5:
+        place(mix, s3.heartbeat(hb_len, 100, 130, 0.6), t["12"] + 0.6)
+    place(mix, s3.big_cat_roar(2.8) * 4.0, ROAR_AT)
     mix = mix[: n(total)]
-    k = n(END_FADE)
-    mix[-k:] *= np.linspace(1, 0, k)[:, None]
-    peak = np.abs(mix).max()
-    mix = mix / (peak + 1e-9) * 0.89
+    D, k = BLACK_AT - FADE_START, 1.7
+    tt = np.arange(len(mix)) / SR
+    x = np.clip(tt - FADE_START, 0, None)
+    gain = np.where(tt < FADE_START, 1.0, (np.exp(-k * x) - np.exp(-k * D)) / (1 - np.exp(-k * D)))
+    gain = np.clip(gain, 0, 1)
+    gain[tt >= BLACK_AT] = 0.0
+    mix *= gain[:, None]
+    # static loudness to about -15 LUFS, then a soft limiter (tanh) so peaks stay under 0 dBFS; no dynamic
+    # processing, so the exponential fade keeps its shape
+    loud = e2.METER.integrated_loudness(mix)
+    mix = mix * 10 ** ((-15.0 - loud) / 20)
+    mix = np.tanh(mix / 0.8) * 0.8
     wavfile.write(TMP_WAV, SR, (mix * 32767).astype(np.int16))
 
 
@@ -154,7 +174,7 @@ def main():
     audio(starts, total)
     ins, graph = video(starts, total)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-i", str(TMP_WAV),
-                    "-filter_complex", graph + f";[{len(SHOTS)}:a]loudnorm=I=-16:TP=-1.5:LRA=11[aout]",
+                    "-filter_complex", graph + f";[{len(SHOTS)}:a]volume=1.0[aout]",
                     "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", str(OUT)], check=True)
     print("wrote", OUT)
