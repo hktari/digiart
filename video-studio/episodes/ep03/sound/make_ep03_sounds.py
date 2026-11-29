@@ -150,6 +150,93 @@ def guardian_shot_v2(sec=9.5, ig=5.5):
     return fade(x, 0.4, 0.6)
 
 
+# ---------- double bass (synth) ----------
+def bass_body(x):
+    """Rough double-bass body: resonances near 100, 230 and 450 Hz over a dark top end."""
+    return lp(x, 3200) * 0.5 + bp(x, 80, 130) * 1.2 + bp(x, 200, 270) * 0.9 + bp(x, 400, 520) * 0.5
+
+
+def bowed(f0, sec, attack=0.8, release=0.8, vib=0.003, trem=0.0, ponticello=0.0):
+    """Arco double bass: additive harmonics with jitter, slow vibrato, bow noise, body resonance. Mono."""
+    tt = t(sec)
+    v = 1 + vib * np.sin(2 * np.pi * 5.0 * tt + RNG.uniform(0, 6)) * np.clip(tt / 1.0, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f0 * v) / SR
+    x = np.zeros(len(tt))
+    for k in range(1, 40):
+        if f0 * k > 6000:
+            break
+        a = (1 / k) * (1 + 0.15 * RNG.standard_normal()) * (1.0 + ponticello * (k > 6) * 1.5)
+        x += a * np.sin(k * ph + RNG.uniform(0, 6))
+    bow = bp(RNG.standard_normal(len(tt)), 900 if ponticello else 400, 5000) * (0.06 + 0.25 * ponticello)
+    x = x / 4 + bow
+    envl = np.clip(tt / attack, 0, 1) ** 1.5 * np.clip((sec - tt) / release, 0, 1)
+    if trem:
+        envl *= 0.65 + 0.35 * np.sin(2 * np.pi * trem * tt) ** 2
+    return bass_body(x * envl)
+
+
+def pizz(f0, sec=2.5, bright=0.6):
+    """Plucked double bass via Karplus-Strong, processed one period at a time. Mono."""
+    N = int(SR / f0)
+    total = n(sec)
+    y = np.zeros(total + N + 1)
+    burst = RNG.uniform(-1, 1, N)
+    burst = lp(burst, 300 + 1500 * bright, order=1)
+    y[:N] = burst
+    decay = 0.996
+    i = N
+    while i < total:
+        j = min(i + N, total)
+        prev = y[i - N:j - N + 1]
+        y[i:j] = decay * 0.5 * (prev[:-1] + prev[1:])[: j - i]
+        i = j
+    out = y[:total] * np.exp(-t(sec) / (sec / 2.5))
+    thump = lp(grain(0.05, 30, 200), 150) * 0.8
+    out[: len(thump)] += thump
+    return bass_body(out)
+
+
+def omen_bass(sec=4.5):
+    """Dry, v3: the omen on double basses, from the ignition on.
+    Low pizz E1 on the ignition; two basses bowing E1 + F1 (a grinding minor second) swelling in,
+    a third on B-flat 1 in slow tremolo (the tritone); two pizz heart-beats (E1, then E-flat 1);
+    a faint fizz on the eyes; the far-off growl in the tail."""
+    x = np.zeros((n(sec), 2))
+    place(x, pan(pizz(41.2, 3.0, 0.7), 0) * 1.4, 0.0)
+    place(x, pan(bowed(41.2, sec - 0.3, attack=1.2, release=1.2, vib=0.002), -0.35) * 1.0, 0.25)
+    place(x, pan(bowed(43.65, sec - 0.5, attack=1.6, release=1.2, vib=0.0025), 0.35) * 0.9, 0.45)
+    place(x, pan(bowed(58.27, sec - 1.0, attack=1.4, release=1.0, vib=0.002, trem=3.5, ponticello=0.4), 0.0) * 0.45, 0.9)
+    place(x, pan(pizz(41.2, 1.2, 0.4), 0) * 0.9, 1.3)
+    place(x, pan(pizz(38.9, 1.2, 0.4), 0) * 0.9, 2.25)
+    place(x, bp(noise(0.4), 5000, 9000) * env(0.4, 0.004, 0.1)[:, None] * 0.08, 0.0)
+    gsec = 1.8
+    gt = t(gsec)
+    flutter = 0.55 + 0.45 * np.sin(2 * np.pi * (22 + 6 * np.sin(2 * np.pi * 0.7 * gt)) * gt)
+    gr = bp(noise(gsec, 1)[:, 0], 70, 320) * flutter * np.sin(np.pi * gt / gsec) ** 1.5
+    place(x, pan(gr, -0.45) * 0.45, sec - gsec - 0.2)
+    return fade(reverb(x, 3.0, 0.3, 3000), 0.0, 1.0)
+
+
+def bass_swell(sec=1.8):
+    """Into the ignition: a bowed bass from nothing, sul ponticello scratch rising."""
+    b = bowed(41.2, sec, attack=sec, release=0.05, vib=0.0, ponticello=1.0)
+    b *= (t(sec) / sec) ** 2
+    return pan(b, 0) * 0.9
+
+
+def guardian_shot_v3(sec=9.5, ig=5.5):
+    """Shot 8 v3 (double bass) in context, 9.5 s with a 1.5 s tail under the cut into shot 9."""
+    bed = jungle_bed(sec)
+    gate = np.ones(n(sec))
+    a, b = n(ig - 0.6), n(ig - 0.35)
+    gate[a:b] = np.linspace(1, 0.0, b - a)
+    gate[b:] = 0.0
+    x = bed * gate[:, None]
+    place(x, bass_swell(1.8), ig - 1.8)
+    place(x, omen_bass(sec - ig), ig)
+    return fade(x, 0.4, 0.6)
+
+
 def bush_rustle():
     """Dry: a sudden close thrash in a bush, right of frame, with a twig snap. ~1.4 s."""
     x = np.zeros((n(1.6), 2))
@@ -204,6 +291,8 @@ def main():
     e2.save("02-guardian-eyes-shot8.wav", guardian_shot(), -18)
     e2.save("05-guardian-omen-dry.wav", omen(), -18)
     e2.save("06-guardian-omen-shot8.wav", guardian_shot_v2(), -18)
+    e2.save("07-guardian-omen-bass-dry.wav", omen_bass(), -18)
+    e2.save("08-guardian-omen-bass-shot8.wav", guardian_shot_v3(), -18)
     e2.save("03-bush-rustle-dry.wav", bush_rustle(), -16)
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
