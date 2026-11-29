@@ -169,6 +169,13 @@ Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
 - Shot 2: three keyframes, drafted as two 4 s halves and joined: s02-1-surface-v1 (pixel just above the water, Tac curious) → s02-2-overhead-v1 (pixel above his head, he reaches up) → s02b-v1 (it has slipped under, paw mid-air, annoyed).
 - Spend: 3 images ≈ $0.15.
 
+## 2026-11-29 — shots 1 and 2 redrafted
+
+- 01: s01-v2 → s01-end-v2 (7 s). Tac follows the pixel to the right along the log and walks out at the right edge. Old draft kept as silent/01-a.mp4.
+- 02: two 4 s halves joined (02x: surface → overhead; 02y: overhead → under), 8.9 s. The pixel rises in an arc above his head, drifts down, he reaches, it darts under; annoyed. Old draft kept as silent/02-a.mp4.
+- Reel rebuilt (drafts/v2/ep03-clips1-1b-drafts-v2.mp4); the pair alone in drafts/v2/shots01-02-rework.mp4.
+- Spend: 1 image + 3 drafts (15 s) ≈ $0.30.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
