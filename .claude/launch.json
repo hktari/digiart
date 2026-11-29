@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "remotion-studio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "video-studio/editor", "exec", "remotion", "studio", "--port", "3010", "--no-open"],
+      "port": 3010
+    }
+  ]
+}
