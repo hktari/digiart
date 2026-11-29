@@ -20,19 +20,23 @@ Media stays out of git. `public/episodes` and `public/brand` are gitignored syml
 
 ```bash
 pnpm dev                        # Studio: scrub the timeline, edit cue values in the props panel
-pnpm render Ep02 out/ep02.mp4
-../episodes/ep02/final/master.sh out/ep02.mp4 out/ep02-mastered.mp4   # -14 LUFS / -1 dBTP
+pnpm render Ep02 out/ep02.mp4 --concurrency=4   # default concurrency saturates the machine
+pnpm master out/ep02.mp4 out/ep02-mastered.mp4    # -14 LUFS / -1 dBTP
 ```
 
-Cue changes in Studio's props panel update the preview live, but Studio can't save them, because the
-props come from `src/episodes/epNN.ts` rather than an inline literal in `Root.tsx`. Copy values you
-keep into the episode file (the JSON tab shows them all).
+`pnpm master` first tames the raw mix's wide loudness range with a dynamic loudnorm pass (as
+`rough_cut.py` did), then runs the episode's two-pass `final/master.sh`. Ep02 check: 112.7 s,
+-14.2 LUFS / -1.2 dBTP, against 112.6 s, -14.3 LUFS / -1.4 dBTP for the shipped v3 reference.
+
+Edits in Studio's props panel (gains, cue offsets, transitions, notes) can be saved straight back
+into `src/episodes/EpNN.tsx`. Saving only works while `defaultProps` there stays a plain inline
+literal: no helper functions, constants or imports inside it.
 
 ## How an episode is described
 
-`src/episodes/epNN.ts` holds one `Episode` (schema in `src/episode/schema.ts`):
+`src/episodes/EpNN.tsx` registers one `<Composition>` whose `defaultProps` is the `Episode` (schema in `src/episode/schema.ts`):
 
-- **shots** in order: the clip, the ambient **bed** and its gain, the **sfx** cues (`at` = seconds
+- **shots** in order: a `note` (why the shot is cut this way, not rendered), the clip, the ambient **bed** and its gain, the **sfx** cues (`at` = seconds
   after the shot starts) and the transition into the **next** shot (`cut`, `fade`, `fadeblack`,
   `slide`).
 - Shot lengths come from the clips: footage plays at native speed and is never stretched.
@@ -41,7 +45,8 @@ keep into the episode file (the JSON tab shows them all).
 - `bedTrim` scales every bed. `endFade` fades all audio out at the end.
 - `slide` is ep 1's card slide (rebuilt from frames at 0:43.0). Use it on chapter changes only.
 
-A new episode means a new `src/episodes/epNN.ts` plus an entry in `src/Root.tsx`.
+A new episode means copying `Ep02.tsx` to `EpNN.tsx`, changing the id and data, and adding it to
+`src/Root.tsx`.
 
 ## Licence
 

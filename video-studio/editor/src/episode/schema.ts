@@ -19,6 +19,8 @@ export const sfxSchema = z.object({
 
 export const shotSchema = z.object({
   id: z.string(),
+  // why the shot / transition is the way it is; shown in Studio, not rendered
+  note: z.string(),
   video: z.string(),
   // ambient bed under this shot; consecutive shots with the same bed play as one continuous loop
   bed: z.string().nullable(),
