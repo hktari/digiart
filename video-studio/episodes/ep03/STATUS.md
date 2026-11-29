@@ -90,10 +90,10 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 4 | s04-v3 | 6 | cut |
 | 5 | s05-return-v3 | 6 | slide |
 | 6 | s1b-6-approach-v1 | 7 | cut |
-| 7 | s1b-7-scale-v2 | 7 | cut |
-| 8 | s1b-8-eyes-dim-v1 → s1b-8-eyes-lit-v1 (sfx 02) | 8 | cut |
-| 9 | s1b-2-carefree-v1 (sfx 04, cut on the rustle) | 6 | cut |
-| 10 | s1b-3-rustle-v1 | 6 | cut |
+| 7 | s1b-7-scale-v4 | 7 | cut |
+| 8 | s1b-8-eyes-dim-v3 → s1b-8-eyes-lit-v3 (sfx 02) | 8 | cut |
+| 9 | s1b-2-carefree-v2 (sfx 04, cut on the rustle) | 6 | cut |
+| 10 | s1b-3-rustle-v2 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
 | 12 | s1b-5-reveal-v5 | 8 | fade |
 | 13 | s3-1-temple-v1 | 7 | fade |
@@ -136,6 +136,10 @@ Shot 12 redone per comment: the peafowl over-the-shoulder setup turned ~60°, th
 ## 2026-11-29 — guardian picks
 
 Chosen: s1b-6-approach-v1 (distance), s1b-7-scale-v2 (beside it, the statue towering), s1b-8-eyes-dim-v1 / lit-v1 (eyes light up). The smaller-statue versions (approach-v2, scale-v3, eyes v2) moved to old/.
+
+## 2026-11-29 — jungle cleanup
+
+Heart-shaped elephant-ear leaves and the fallen log removed from shots 7-10: s1b-7-scale-v4, s1b-8-eyes-dim-v3 / lit-v3 (lit made from the new dim), s1b-2-carefree-v2, s1b-3-rustle-v2. Previous versions in old/. Spend: 5 images ≈ $0.25.
 
 ## Spend
 

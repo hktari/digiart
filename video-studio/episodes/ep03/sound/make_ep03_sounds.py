@@ -143,10 +143,10 @@ def main():
     e2.save("04-stroll-rustle-shot9.wav", stroll_then_rustle(), -18)
     # shot 8: dark eyes, crossfade to lit eyes as the tone hits (4.5 s)
     preview("shot08-guardian-eyes.mp4", "02-guardian-eyes-shot8.wav",
-            [("s1b-8-eyes-dim-v1.jpg", 0, 4.5, None), ("s1b-8-eyes-lit-v1.jpg", 4.5, 8.0, 0.6)])
+            [("s1b-8-eyes-dim-v3.jpg", 0, 4.5, None), ("s1b-8-eyes-lit-v3.jpg", 4.5, 8.0, 0.6)])
     # shots 9 -> 10: stroll, cut on the rustle to the crouch
     preview("shot09-10-rustle.mp4", "04-stroll-rustle-shot9.wav",
-            [("s1b-2-carefree-v1.jpg", 0, 4.65, None), ("s1b-3-rustle-v1.jpg", 4.65, 6.0, None)])
+            [("s1b-2-carefree-v2.jpg", 0, 4.65, None), ("s1b-3-rustle-v2.jpg", 4.65, 6.0, None)])
 
 
 if __name__ == "__main__":
