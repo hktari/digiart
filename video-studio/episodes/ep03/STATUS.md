@@ -220,7 +220,7 @@ Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
 
 - Eye standard approved and applied to six keyframes: s02-1-surface-v2, s02-2-overhead-v2, s02b-v2, s05-return-v4, s1b-2-carefree-v3, s1b-3-rustle-v4 (before/after: keyframes-eye-fix-before-after.jpg). Shots 02 (both halves), 05, 09, 10 redrafted with an eye line in the prompt; previous drafts kept as *-e0.
 - New shot 11b (Tac's reaction, react-a → react-b, 5 s) between the peafowl and the leopard: the forest hushes, a low far growl, his ears drop, a heartbeat starts; then the whip blur to the leopard. Reel now 91 s.
-- Note: in the new 09 draft Tac walks right up to the camera and doesn't visibly startle at the end (the old 09-e0 did); the rustle still lands at 5.75 s.
+- 09: the new draft (kept as 09-e1) lost the startle, so the reel uses the old 09 draft again (per Boštjan).
 - Spend: 6 images + 6 drafts (32 s) ≈ $0.80.
 
 ## Spend
