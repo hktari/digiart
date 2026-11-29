@@ -44,6 +44,20 @@ literal: no helper functions, constants or imports inside it.
   transitions, so cuts don't dip the bed. Each bed run fades in and out over its edge transitions.
 - `bedTrim` scales every bed. `endFade` fades all audio out at the end.
 - `slide` is ep 1's card slide (rebuilt from frames at 0:43.0). Use it on chapter changes only.
+- `whip` is a fast horizontal whip-pan blur (ep 3: the camera turn from the peafowl to the leopard).
+- Optional ending controls (ep 3): `endAt` cuts the episode at that many seconds (null = after the last
+  shot); `endFadeVideo` fades the picture with the sound over `endFade`; `endFadeCurve` is `linear` or
+  `exponential` (steep, then a long tail); `tailBlack` holds silent black after the end.
+
+## Ep03 (clips 1 + 1b) for manual sfx edits
+
+`src/episodes/Ep03.tsx` uses the 480p silent drafts (`episodes/ep03/drafts/v2/silent`) and one stem per
+bed and sound effect from `episodes/ep03/sound/stems` (rebuild them with
+`uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/export_stems.py`).
+Each shot's `note` says what the cues are for. In Studio, select Ep03 and edit `at` / `gain` per cue,
+remove or add cues (any file under `public/episodes/...`), change `bedGain` per shot, then save the props
+back into the file. Render: `pnpm render Ep03 out/ep03.mp4 --concurrency=4`. The raw render sits around
+-20 LUFS; master it to -14 LUFS (e.g. `pnpm master`, which currently calls ep 2's `final/master.sh`).
 
 A new episode means copying `Ep02.tsx` to `EpNN.tsx`, changing the id and data, and adding it to
 `src/Root.tsx`.
