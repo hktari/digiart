@@ -91,9 +91,9 @@ Episode 3 now has 4 locations and 19 shots (~126 s). Master shot list (source of
 | 5 | s05-return-v3 | 6 | slide |
 | 6 | s1b-6-approach-v1 | 7 | cut |
 | 7 | s1b-7-scale-v4 | 7 | cut |
-| 8 | s1b-8-eyes-dim-v3 → s1b-8-eyes-lit-v3 (sfx 02) | 8 | cut |
+| 8 | s1b-8-eyes-dim-v4 → s1b-8-eyes-lit-v4 (sfx 02) | 8 | cut |
 | 9 | s1b-2-carefree-v2 (sfx 04, cut on the rustle) | 6 | cut |
-| 10 | s1b-3-rustle-v2 | 6 | cut |
+| 10 | s1b-3-rustle-v3 | 6 | cut |
 | 11 | s1b-4-beauty-v1 | 7 | cut |
 | 12 | s1b-5-reveal-v6 | 8 | fade |
 | 13 | s3-1-temple-v1 | 7 | fade |
@@ -144,6 +144,10 @@ Heart-shaped elephant-ear leaves and the fallen log removed from shots 7-10: s1b
 ## 2026-11-29 — leopard v6, background rule
 
 s1b-5-reveal-v6: the upper-half background differs from the peafowl shot (strangler-fig trunk, misty trunks, looping lianas) because the camera turned. New editing rule in the story doc and keyframes/prompts/_refs.txt: a new camera angle gets a new background. Spend: 1 image ≈ $0.05.
+
+## 2026-11-29 — backgrounds per angle (shots 8, 10)
+
+Per the new-angle rule: shot 8 now looks down the path ahead (bamboo grove, misty hollow): s1b-8-eyes-dim-v4 / lit-v4. Shot 10 is side-on to the bush (dark thicket, mossy boulder, roots): s1b-3-rustle-v3. Shots 7 and 9 keep their backgrounds (same direction as the shot before). Spend: 3 images ≈ $0.15.
 
 ## Spend
 
