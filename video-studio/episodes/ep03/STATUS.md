@@ -210,6 +210,12 @@ Per Boštjan: from 1:00 the reel needed more care. Changes (sound/compile_reel.p
 - 12: a low growl, then a snarl-hiss and a second growl, Tac's heartbeat quickening (90 → 130 bpm) under the drum ring; fade to black over 1.8 s.
 Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
 
+## 2026-11-29 — new reaction shot + eye proposal
+
+- New shot between the peafowl and the leopard (reel 1:17-1:19): Tac's reaction. s1b-4b-react-a-v1 (wonder, ears up) → s1b-4b-react-b-v1 (ears flat, brows pinched, frozen). Made with the saved Tac sheet as a reference and the eye spec. Awaiting approval; then a ~4 s draft, placed before the whip to the leopard (the first growl moves onto it).
+- Eyes: Boštjan finds the sheet's small dark dots too inexpressive. Proposal sheet world/characters/tac-expressions-v1.jpg (calm, wonder, delighted, annoyed, scared, startled): medium almond eyes, warm dark-brown iris, catchlight, white only at the extremes.
+- Spend: 3 images ≈ $0.15.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
