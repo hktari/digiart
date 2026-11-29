@@ -185,6 +185,21 @@ Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
 
 drafts/v2/ep03-clips1-1b-reel-sound.mp4, 86 s, built by sound/compile_reel.py. Transitions per the master list (fades 1→2 and 3→4, the slide 5→6 for the chapter change, cuts in the jungle, 1 s fade out). Sound: Still Water clearing bed (shots 1–5) with a plip on the pixel slipping under (2) and a flicker on the pop-up (5); jungle bed (6–7); guardian omen v4 from 8 through the rustle in 9 (cue 12); a low, rising bed through 10–11; the ominous drum, its swell under the end of 11 and the hit on the cut to the leopard (cue 11). Normalised to about −15 LUFS. Silent drafts, synthesized sound except Boštjan's drum.
 
+## 2026-11-29 — investigation: Tac's eyes are inconsistent
+
+Canonical (Tac sheet, now saved in world/characters/tac-sheet-hero.png and tac-sheet-turnaround.png): small dark almond eyes, near-black, one catchlight, lids slightly lowered.
+
+What the keyframes show: dark dots (s01-start-v3, s02-1), big round eyes with a lavender iris (s02-2-overhead), heavy angry lids (s02b), a large glossy amber-brown iris (s05-return-v3), small reddish eyes (s1b-2-carefree), a large round grey-ringed eye (s1b-3-rustle-v3). The drafts add another layer: the video model re-draws the eyes at 480p (shot 5's draft eyes are smaller and browner than its keyframe; shot 9's are reddish).
+
+Causes, most important first:
+1. No fixed Tac reference after 27 Nov. The sheet was only used as Canva export links, which expire after a few hours, and Canva's design quota ran out; it was never saved in the repo. Since then every keyframe was made by editing a previous keyframe or with other keyframes as references, so each generation re-interprets the eyes and the drift compounds (a copy of a copy).
+2. The prompts never describe the eyes. They pin the crown, ears, veins and heart, but not the eyes, so the model invents eyes to suit the moment: "wide delighted eyes" gives big cartoon eyes, "annoyed" gives heavy lids.
+3. Light colours the iris: the cyan pixel and violet dusk turn the eyes lavender (s02-2); the heart glow turns them amber (s05).
+4. Shot size: small in frame the eyes collapse to dots; in close-ups the model adds iris detail and highlights.
+5. The video model re-renders the eyes every frame at 480p, which shifts colour and size again.
+
+Fix: the sheet is now in the repo (raw GitHub URL, never expires); every keyframe with Tac passes it as a reference plus an explicit eye sentence (keyframes/prompts/_refs.txt). Drafts: add "Tac's eyes stay small, dark and almond-shaped" to the motion prompts. Shots to repair first, where the eyes are large or coloured: s02-2-overhead, s05-return-v3, s1b-3-rustle-v3, s1b-2-carefree-v2 (an eyes-only edit with the sheet as reference, about $0.05 each), then redraft those shots.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
