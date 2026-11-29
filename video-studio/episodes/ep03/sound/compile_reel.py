@@ -1,0 +1,139 @@
+"""Compile the ep 3 clips 1 + 1b draft reel with sound.
+
+Video: the silent drafts in drafts/v2/silent/, joined with the master-list transitions (fades, one slide).
+Audio: one ambience bed per location plus the cues from make_ep03_sounds.py, placed on the same timeline.
+Output: drafts/v2/ep03-clips1-1b-reel-sound.mp4 (480x864, 24 fps, AAC), loudness-normalised to about -16 LUFS.
+
+    uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/compile_reel.py
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.io import wavfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import make_ep03_sounds as s3  # noqa: E402
+from make_ep03_sounds import SR, e2, fade, n, pan, place  # noqa: E402
+
+DRAFTS = HERE.parent / "drafts" / "v2" / "silent"
+OUT = HERE.parent / "drafts" / "v2" / "ep03-clips1-1b-reel-sound.mp4"
+TMP_WAV = HERE / "preview" / "_reel_mix.wav"
+
+# shot, transition INTO the next shot (kind, seconds); kinds: cut | fade | slideleft
+SHOTS = [
+    ("01", ("fade", 0.5)),
+    ("02", ("cut", 0)),
+    ("03", ("fade", 0.5)),
+    ("04", ("cut", 0)),
+    ("05", ("slideleft", 0.6)),  # chapter change: Still Water -> jungle
+    ("06", ("cut", 0)),
+    ("07", ("cut", 0)),
+    ("08", ("cut", 0)),
+    ("09", ("cut", 0)),
+    ("10", ("cut", 0)),
+    ("11", ("cut", 0)),
+    ("12", None),
+]
+END_FADE = 1.0
+
+
+def dur(shot):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                          str(DRAFTS / f"{shot}.mp4")], capture_output=True, text=True, check=True)
+    return float(out.stdout.strip())
+
+
+def timeline():
+    """Start time of each shot on the reel (xfade overlaps shorten the reel)."""
+    starts, t = {}, 0.0
+    for i, (shot, tr) in enumerate(SHOTS):
+        starts[shot] = t
+        d = dur(shot)
+        overlap = tr[1] if tr and tr[0] != "cut" else 0.0
+        t += d - overlap
+    total = starts[SHOTS[-1][0]] + dur(SHOTS[-1][0])
+    return starts, total
+
+
+def video(starts, total):
+    ins, chains = [], []
+    for i, (shot, _) in enumerate(SHOTS):
+        ins += ["-i", str(DRAFTS / f"{shot}.mp4")]
+        chains.append(f"[{i}:v]fps=24,scale=480:864,setsar=1,format=yuv420p,settb=AVTB[v{i}]")
+    cur = "v0"
+    acc = dur(SHOTS[0][0])
+    for i in range(1, len(SHOTS)):
+        kind, d = SHOTS[i - 1][1]
+        nxt = f"v{i}"
+        out = f"x{i}"
+        if kind == "cut":
+            chains.append(f"[{cur}][{nxt}]concat=n=2:v=1:a=0,settb=AVTB[{out}]")
+        else:
+            chains.append(f"[{cur}][{nxt}]xfade=transition={kind}:duration={d}:offset={acc - d:.4f}[{out}]")
+            acc -= d
+        acc += dur(SHOTS[i][0])
+        cur = out
+    chains.append(f"[{cur}]fade=t=out:st={total - END_FADE:.3f}:d={END_FADE}[vout]")
+    return ins, ";".join(chains)
+
+
+def bed_loop(make, sec):
+    b = make()
+    reps = int(np.ceil(sec / (len(b) / SR))) + 1
+    return np.concatenate([b] * reps)[: n(sec)]
+
+
+def audio(starts, total):
+    mix = np.zeros((n(total) + SR, 2))
+    t = starts
+    # --- Still Water: shots 1-5 (river clearing bed), crossfade out across the slide
+    sw_end = t["06"] + 0.6
+    sw = bed_loop(e2.bed_clearing, sw_end) * 0.35
+    place(mix, fade(sw, 1.0, 0.8), 0.0)
+    # small touches: the pixel slipping under (shot 2, near its end), the pop-up at Tac's nose (shot 5)
+    place(mix, pan(e2.sfx_tea_drop()[:, 0] if e2.sfx_tea_drop().ndim == 2 else e2.sfx_tea_drop(), 0.1) * 0.5, t["02"] + 7.6)
+    flick = e2.sfx_pixel_flicker()
+    place(mix, (flick if flick.ndim == 2 else pan(flick, 0)) * 0.25, t["05"] + 0.4)
+    # --- jungle: shots 6-7 bed, into cue 12 (which carries its own bed) at shot 8
+    jg = s3.jungle_bed(t["08"] - t["06"] + 0.4)
+    place(mix, fade(jg * 0.6, 0.8, 0.4), t["06"])
+    c12 = s3.guardian_into_rustle(shot8=dur("08"), shot9=dur("09"))
+    place(mix, c12 * 1.0, t["08"])
+    # after the rustle: low tense bed through shot 10, rising through shot 11, into cue 11 (own bed) 3 s before 12
+    after = t["10"] + 1.5
+    pre12 = t["12"] - 3.0
+    jg2 = s3.jungle_bed(pre12 - after + 0.4)
+    g = np.linspace(0.12, 0.55, len(jg2))[:, None]
+    place(mix, fade(jg2 * g, 0.6, 0.4), after)
+    c11 = s3.leopard_cut(pre=3.0, shot=dur("12"))
+    place(mix, c11 * 1.0, pre12)
+    mix = mix[: n(total)]
+    k = n(END_FADE)
+    mix[-k:] *= np.linspace(1, 0, k)[:, None]
+    peak = np.abs(mix).max()
+    mix = mix / (peak + 1e-9) * 0.89
+    wavfile.write(TMP_WAV, SR, (mix * 32767).astype(np.int16))
+
+
+def main():
+    starts, total = timeline()
+    for shot, st in starts.items():
+        print(f"shot {shot} starts {st:6.2f} s")
+    print(f"total {total:.2f} s")
+    audio(starts, total)
+    ins, graph = video(starts, total)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-i", str(TMP_WAV),
+                    "-filter_complex", graph + f";[{len(SHOTS)}:a]loudnorm=I=-16:TP=-1.5:LRA=11[aout]",
+                    "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", str(OUT)], check=True)
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()

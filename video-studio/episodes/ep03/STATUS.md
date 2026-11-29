@@ -181,6 +181,10 @@ Spend: 12 drafts, 87 s ≈ $1.40 (estimated from the ep 2 rate per second).
 - Shot 1: new start s01-start-v3 (Tac at the left end of the log) → new end s01-end-v4 (half out at the right edge, the pixel still in view). Draft 01 now: left to right, the pixel stays ahead the whole time. In the second half Tac drops onto all fours for a few steps. Older drafts kept as 01-a, 01-b. Spend: 3 images (one failed, rate limit) + 1 draft ≈ $0.20.
 - Sound: guardian omen v4 (shaped on Boštjan's double-bass reference) now plays on through shot 9 and dies away into the bush rustle (cue 12). Leopard: Boštjan's ominous drum (freesound_community 96571), swell under the end of shot 11, hit on the cut to 12 (cue 11).
 
+## 2026-11-29 — full reel with sound (clips 1 + 1b)
+
+drafts/v2/ep03-clips1-1b-reel-sound.mp4, 86 s, built by sound/compile_reel.py. Transitions per the master list (fades 1→2 and 3→4, the slide 5→6 for the chapter change, cuts in the jungle, 1 s fade out). Sound: Still Water clearing bed (shots 1–5) with a plip on the pixel slipping under (2) and a flicker on the pop-up (5); jungle bed (6–7); guardian omen v4 from 8 through the rustle in 9 (cue 12); a low, rising bed through 10–11; the ominous drum, its swell under the end of 11 and the hit on the cut to the leopard (cue 11). Normalised to about −15 LUFS. Silent drafts, synthesized sound except Boštjan's drum.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
