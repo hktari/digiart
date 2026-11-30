@@ -1,0 +1,10 @@
+Refs for every clip-1 keyframe: plate = world/pa-khiao-refs-r2/01-still-water-v3.jpg; Tac = Canva DAHbpWLgEjM pages 1-2 (hero + turnaround). Model google/nano-banana-2.1, 2K, 9:16.
+
+Rule (28-29 Nov, from Boštjan): when several shots in one location use different camera angles, change the background and landmarks behind the subject to match where the camera points (other trees, vines, rocks, light gaps). An identical background across different angles makes the video feel strange and unnatural. Keep only what is really visible in both directions. Example: s1b-4-beauty vs s1b-5-reveal-v6.
+
+Tac's eyes (canonical, from world/characters/tac-sheet-hero.png / tac-sheet-turnaround.png, the Canva DAHbpWLgEjM export, saved 29 Nov):
+small, dark almond eyes, near-black brown, no visible white, one small catchlight, lids slightly lowered (calm). Never large round cartoon eyes, never a coloured iris (purple, amber, red). Expressions change the lids and brows, not the eye size or colour.
+Put this sentence in every keyframe prompt with Tac, and pass tac-sheet-hero.png (and the turnaround for full-body shots) as a reference image every time, not only the previous keyframe.
+
+UPDATE 29 Nov (Boštjan): the sheet's small dark dot eyes can't carry the expressions we need. Replacement, APPROVED 29 Nov, see world/characters/tac-expressions-v1.jpg:
+medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight; a thin sliver of white only when the eyes open wide (scared, startled). Emotion comes from lids, brows, ears, mouth and whiskers; the eye colour never changes (no purple, amber, red). Pass tac-sheet-hero.png and tac-expressions-v1.jpg as references.

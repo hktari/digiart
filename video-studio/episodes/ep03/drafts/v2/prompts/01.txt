@@ -1,0 +1,1 @@
+The pixel drifts out of frame right; Tac walks right along the log after it, facing right, and exits right. (s01-v2 -> s01-end-v2, 7 s)

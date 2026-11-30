@@ -1,0 +1,79 @@
+"""Export the ep 3 clips 1 + 1b sound as separate stems for manual editing in the Remotion editor
+(video-studio/editor, composition Ep03). One file per bed and per sound effect, nothing pre-mixed,
+so each can be moved, re-gained or muted in Studio's props panel.
+
+    uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/export_stems.py
+
+Writes sound/stems/*.wav (48 kHz stereo, peak-normalised to about -3 dBFS; gains are set in Ep03.tsx).
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.io import wavfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import make_ep03_sounds as s3  # noqa: E402
+from make_ep03_sounds import SR, e2, fade, n, pan  # noqa: E402
+
+OUT = HERE / "stems"
+
+
+def save(name, x, peak=0.7):
+    if x.ndim == 1:
+        x = pan(x, 0)
+    x = x / (np.abs(x).max() + 1e-9) * peak
+    OUT.mkdir(exist_ok=True)
+    wavfile.write(OUT / name, SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))
+    print(f"wrote stems/{name:32s} {len(x) / SR:5.2f} s")
+
+
+def main():
+    # beds (loop seamlessly in the editor)
+    save("bed-jungle.wav", e2.loop_seam(s3.jungle_bed(32.0), 2.0), 0.5)
+    save("bed-still-water.wav", e2.bed_clearing(), 0.5)  # ep 2's fig-clearing bed (river, leaves, insects)
+    # Still Water small touches
+    td = e2.sfx_tea_drop()
+    save("s02-pixel-plip.wav", td if td.ndim == 2 else pan(td, 0.1))
+    fl = e2.sfx_pixel_flicker()
+    save("s05-pixel-flicker.wav", fl if fl.ndim == 2 else pan(fl, 0))
+    # shot 8: the jungle drains to silence 1.6 s before the eyes light (5.5 s); the omen (double bass, shaped on
+    # the reference) starts 2 s before the eyes and plays on until the rustle in shot 9
+    drain = s3.jungle_bed(5.6)
+    g = np.ones(n(5.6))
+    a, b = n(3.9), n(5.3)
+    g[a:b] = np.linspace(1, 0, b - a) ** 2
+    g[b:] = 0
+    save("s08-jungle-drain.wav", fade(drain * g[:, None], 0.0, 0.05), 0.5)
+    omen_len = (8.0 - 3.5) + 5.75 + 0.05  # from shot 8 + 3.5 s to the rustle at shot 9 + 5.75 s
+    om = s3.omen_ref(omen_len, 2.0)
+    k = n(0.12)
+    om[-k:] *= np.linspace(1, 0, k)[:, None]
+    save("s08-omen-double-bass.wav", om)
+    # shot 9: a thin bed creeping back under the stroll; the rustle
+    creep = s3.jungle_bed(6.6) * np.linspace(0, 1, n(6.6))[:, None]
+    save("s09-jungle-creep.wav", creep, 0.3)
+    save("s09-bush-rustle.wav", s3.bush_rustle())
+    # shot 10: the thicket keeps stirring, held-breath heartbeat
+    save("s10-thicket-rustles.wav", s3.rustles_in_thicket(6.6))
+    save("s10-heartbeat.wav", s3.heartbeat(6.0, 80, 96))
+    # 10 -> 11: the biggest rustle (peaks on the cut), the peafowl's feather rattle
+    save("s10-rustle-peak.wav", s3.rustle_burst(0.7, 1.0, 0.3))
+    save("s11-feather-rattle.wav", s3.feather_rattle(1.4))
+    # 11b: the far growl Tac hears, his heartbeat starting
+    save("s11b-growl-far.wav", s3.big_cat_growl(2.2))
+    save("s11b-heartbeat.wav", s3.heartbeat(3.4, 70, 90))
+    # 11b -> 12: Boštjan's ominous drum (swell, then the hit 1.995 s in)
+    sr, d = wavfile.read(s3.DRUM)
+    save("s12-ominous-drum.wav", d.astype(float) / 32768.0, 0.8)
+    # shot 12: heartbeat quickening, the roar at 1:24
+    save("s12-heartbeat.wav", s3.heartbeat(1.6, 100, 130))
+    save("s12-roar.wav", s3.big_cat_roar(2.8), 0.9)
+
+
+if __name__ == "__main__":
+    main()

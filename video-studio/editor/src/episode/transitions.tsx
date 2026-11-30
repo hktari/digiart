@@ -57,6 +57,35 @@ const CardSlide: React.FC<TransitionPresentationComponentProps<NoProps>> = ({
   );
 };
 
+// Whip pan: both shots streak sideways with a heavy horizontal motion blur; the new shot takes over at
+// the midpoint. Reads as a fast camera turn (ep 3: from the peafowl to the leopard).
+const Whip: React.FC<TransitionPresentationComponentProps<NoProps>> = ({
+  children,
+  presentationDirection,
+  presentationProgress: p,
+}) => {
+  const exiting = presentationDirection === "exiting";
+  const shift = exiting ? 35 * p : -35 * (1 - p);
+  const blur = 22 * (exiting ? p : 1 - p);
+  const opacity = exiting ? (p < 0.5 ? 1 : 0) : p >= 0.5 ? 1 : 0;
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `translateX(${shift}%) scaleX(${1 + 0.15 * (exiting ? p : 1 - p)})`,
+        filter: `blur(${blur}px)`,
+        opacity,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+const whip = (): TransitionPresentation<NoProps> => ({
+  component: Whip,
+  props: {},
+});
+
 const fadeBlack = (): TransitionPresentation<NoProps> => ({
   component: FadeBlack,
   props: {},
@@ -72,6 +101,8 @@ export const presentationFor = (t: Transition) => {
       return fadeBlack();
     case "slide":
       return cardSlide();
+    case "whip":
+      return whip();
     default:
       // fade() has its own (optional) props; none are used here
       return fade() as unknown as TransitionPresentation<NoProps>;

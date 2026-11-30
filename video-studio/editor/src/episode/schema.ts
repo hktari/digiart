@@ -5,8 +5,9 @@ import { z } from "zod";
 //   brand/...          -> brand/...
 
 export const transitionSchema = z.object({
-  // fade = crossfade, fadeblack = dip to black, slide = ep 1's card slide (chapter changes only)
-  type: z.enum(["cut", "fade", "fadeblack", "slide"]),
+  // fade = crossfade, fadeblack = dip to black, slide = ep 1's card slide (chapter changes only),
+  // whip = fast horizontal whip-pan blur (sells a camera turn)
+  type: z.enum(["cut", "fade", "fadeblack", "slide", "whip"]),
   seconds: z.number().min(0).max(5),
 });
 
@@ -39,6 +40,13 @@ export const episodeSchema = z.object({
   // bed fade-in before the first shot / audio fade-out at the end, seconds
   startFade: z.number().min(0),
   endFade: z.number().min(0),
+  // optional ending controls (ep 3): cut the episode at endAt seconds (null = after the last shot),
+  // fade picture as well as sound to black over endFade, with a linear or exponential curve,
+  // then hold tailBlack seconds of silent black
+  endAt: z.number().min(0).nullable().optional(),
+  endFadeCurve: z.enum(["linear", "exponential"]).optional(),
+  endFadeVideo: z.boolean().optional(),
+  tailBlack: z.number().min(0).optional(),
   shots: z.array(shotSchema).min(1),
 });
 
@@ -51,6 +59,8 @@ export type Timeline = {
   frames: number[];
   starts: number[];
   transitionFrames: number[];
+  // last frame with picture/sound (endAt, or the end of the last shot); total adds tailBlack
+  contentEnd: number;
   total: number;
 };
 

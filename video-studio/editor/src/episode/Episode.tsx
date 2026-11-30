@@ -1,7 +1,7 @@
 import { Audio, Video } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
 import React from "react";
-import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { EpisodeProps, Timeline } from "./schema";
 import { presentationFor, timingFor } from "./transitions";
 
@@ -37,14 +37,34 @@ const bedRuns = (ep: EpisodeProps, tl: Timeline): BedRun[] => {
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
+// black overlay that follows the end fade (picture fades with the sound)
+const EndBlack: React.FC<{ endFade: (abs: number) => number }> = ({
+  endFade,
+}) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{ backgroundColor: "black", opacity: 1 - endFade(frame) }}
+    />
+  );
+};
+
 export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
   const tl = ep.timeline;
   if (!tl) return null;
   const { fps, shots } = ep;
   const endFadeFrames = Math.max(1, Math.round(ep.endFade * fps));
 
-  // master fade at the very end of the episode, on every audio layer
-  const endFade = (abs: number) => clamp01((tl.total - abs) / endFadeFrames);
+  // master fade at the end of the content (endAt or the last shot), on every audio layer, and on the
+  // picture when endFadeVideo is set. Exponential: steep at first, then a long tail (linear in dB).
+  const contentEnd = tl.contentEnd ?? tl.total;
+  const endFade = (abs: number) => {
+    const x = clamp01((contentEnd - abs) / endFadeFrames); // 1 before the fade, 0 at contentEnd
+    if (ep.endFadeCurve !== "exponential") return x;
+    const k = 4.5;
+    const q = 1 - x;
+    return clamp01((Math.exp(-k * q) - Math.exp(-k)) / (1 - Math.exp(-k)));
+  };
 
   // bed gain at an absolute frame: the gain of the shot on screen, crossfaded through transitions
   const bedGainAt = (run: BedRun, abs: number) => {
@@ -110,6 +130,8 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
         })}
       </TransitionSeries>
 
+      {ep.endFadeVideo ? <EndBlack endFade={endFade} /> : null}
+
       {bedRuns(ep, tl).map((run) => {
         const len = run.to - run.from;
         const inF = rampIn(run);
@@ -143,7 +165,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
       {shots.flatMap((shot, i) =>
         shot.sfx.map((s, j) => {
           const from = tl.starts[i] + Math.round(s.at * fps);
-          if (from >= tl.total) return null;
+          if (from >= contentEnd) return null;
           return (
             <Sequence
               key={`${shot.id}-sfx-${j}`}

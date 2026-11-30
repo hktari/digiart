@@ -30,8 +30,11 @@ export const buildTimeline = (ep: Episode, seconds: number[]): Timeline => {
   for (let i = 1; i < frames.length; i++) {
     starts.push(starts[i - 1] + frames[i - 1] - transitionFrames[i - 1]);
   }
-  const total = starts[starts.length - 1] + frames[frames.length - 1];
-  return { frames, starts, transitionFrames, total };
+  const shotsEnd = starts[starts.length - 1] + frames[frames.length - 1];
+  const contentEnd =
+    ep.endAt != null ? Math.min(shotsEnd, Math.round(ep.endAt * ep.fps)) : shotsEnd;
+  const total = contentEnd + Math.round((ep.tailBlack ?? 0) * ep.fps);
+  return { frames, starts, transitionFrames, contentEnd, total };
 };
 
 export const calculateEpisodeMetadata: CalculateMetadataFunction<
