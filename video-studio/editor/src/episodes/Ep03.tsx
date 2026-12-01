@@ -130,7 +130,7 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s08",
-          note: "eyes light at ~5.5 s; the jungle drains to silence first; the omen (double bass, from Bostjan's reference) enters 2 s before the eyes and plays on into shot 9",
+          note: "eyes light at ~5.5 s; the jungle drains to silence first; the omen (double bass, from Bostjan's reference) enters 2 s before the eyes and plays on into shot 9; eyes-ignite (v1 glass tone, lands 5.5 s) is a muted alternate",
           video: "episodes/ep03/drafts/v2/silent/08.mp4",
           bed: null,
           bedGain: 0,
@@ -144,6 +144,11 @@ export const Ep03: React.FC = () => (
               file: "episodes/ep03/sound/stems/s08-omen-double-bass.wav",
               at: 3.5,
               gain: 1.0
+            },
+            {
+              file: "episodes/ep03/sound/stems/s08-eyes-ignite.wav",
+              at: 4.5,
+              gain: 0
             }
           ],
           next: {
@@ -204,7 +209,7 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s11",
-          note: "the rustle was the peafowl: feather rattle, relief, birds back",
+          note: "the rustle was the peafowl: feather rattle, relief, birds back (three calls)",
           video: "episodes/ep03/drafts/v2/silent/11.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0.45,
@@ -213,6 +218,21 @@ export const Ep03: React.FC = () => (
               file: "episodes/ep03/sound/stems/s11-feather-rattle.wav",
               at: 0.1,
               gain: 0.9
+            },
+            {
+              file: "episodes/ep03/sound/stems/s11-bird-1.wav",
+              at: 0.8,
+              gain: 0.25
+            },
+            {
+              file: "episodes/ep03/sound/stems/s11-bird-2.wav",
+              at: 2.2,
+              gain: 0.25
+            },
+            {
+              file: "episodes/ep03/sound/stems/s11-bird-3.wav",
+              at: 3.4,
+              gain: 0.25
             }
           ],
           next: {
@@ -250,7 +270,7 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s12",
-          note: "the leopard's stare; roar at 1:24; exponential fade to black by 1:27 (endAt), outcome unknown",
+          note: "the leopard's stare; roar at 1:24; exponential fade to black by 1:27 (endAt), outcome unknown; snarl-hiss is a muted alternate",
           video: "episodes/ep03/drafts/v2/silent/12.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0.06,
@@ -264,6 +284,11 @@ export const Ep03: React.FC = () => (
               file: "episodes/ep03/sound/stems/s12-roar.wav",
               at: 1.12,
               gain: 1.0
+            },
+            {
+              file: "episodes/ep03/sound/stems/s12-snarl-hiss.wav",
+              at: 0.4,
+              gain: 0
             }
           ],
           next: {

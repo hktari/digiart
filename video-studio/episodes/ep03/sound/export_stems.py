@@ -73,6 +73,14 @@ def main():
     # shot 12: heartbeat quickening, the roar at 1:24
     save("s12-heartbeat.wav", s3.heartbeat(1.6, 100, 130))
     save("s12-roar.wav", s3.big_cat_roar(2.8), 0.9)
+    # appended last so the RNG draws above (and the stems they make) stay identical on a re-export
+    # shot 11: relief, birds back (compile_reel.py's three calls, same pitches)
+    for i, at in enumerate((0.8, 2.2, 3.4), 1):
+        f0 = np.random.default_rng(int(at * 10)).uniform(2600, 3400)
+        save(f"s11-bird-{i}.wav", pan(e2.bird(f0), 0.5), 0.5)
+    # alternates, muted in Ep03.tsx: the v1 guardian ignition (glass tone 1.0 s in) and the leopard's snarl-hiss
+    save("s08-eyes-ignite.wav", s3.eyes_ignite(4.0))
+    save("s12-snarl-hiss.wav", s3.snarl_hiss())
 
 
 if __name__ == "__main__":
