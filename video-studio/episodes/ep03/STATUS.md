@@ -236,6 +236,21 @@ Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
 - Before/after: keyframes-clip3-4-pass2.jpg. Prompts in keyframes/prompts/s14-, s16-, s19-*.txt; ids in gen-log.jsonl.
 - Spend: 3 images ≈ $0.15.
 
+## 2026-12-01 — motion drafts v2, clips 3-4 (shots 13-19, waiting for review)
+
+minimax/h3-lite, 480P, at master-list lengths (13-16 and 19: 7 s, 17: 6 s, 18: 8 s), first frame = current keyframe (14: s3-2-cable-v2, 16: s3-3-window-night-v1, 19: s4-3-cable-v4). Prompts drafts/v2/prompts/13-19.txt (shared head + motion line + eye line), ids in drafts/v2/ids.txt, silent clips drafts/v2/silent/, strips drafts/v2/strips/, review reel drafts/v2/ep03-clips3-4-drafts-v2.mp4 (51 s, shot numbers burnt in, hard cuts).
+
+From the strips and spot frames:
+- 13: Tac climbs the stair toward the temple; mist moves. As prompted.
+- 14: climbs the cable and turns to look up at the camera; it turns toward him.
+- 15, 16: quiet (Tac still on the sill); 16 has the cyan pixels on the cables and the blinking spire tips. The pair should hold the same-framing fade to night.
+- 17: walks down the lane toward the glowing doorway.
+- 18: **little motion**: the rack camera does not visibly swivel, which is the point of the shot. Candidate for a redraft (stronger camera-turn prompt, or first -> last frame with the camera turned).
+- 19: the pixel runs up the neck cable in the first ~2 s, a small flare on the helmet ~3.5 s, Tac's eyes and head follow it up. Works; the pixel is quick.
+
+Media is no longer in git (backed up to Drive by the nightly restic job), so the drafts, strips and reel exist only on disk and in the backup.
+Spend: 7 drafts, 49 s ≈ $0.80.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
