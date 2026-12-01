@@ -107,6 +107,9 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
               key={shot.id}
               durationInFrames={tl.frames[i]}
               name={shot.id}
+              style={{
+                scale: 0.972
+              }}
             >
               <Video
                 src={staticFile(shot.video)}
