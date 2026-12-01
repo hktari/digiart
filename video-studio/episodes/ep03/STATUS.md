@@ -229,6 +229,13 @@ Excerpt from 0:56: drafts/v2/ep03-reel-from-0056.mp4.
 - 11b: new keyframes s1b-4b-react-a-v2 / -b-v2 with the two big leaves from the peafowl shot, Tac holding them apart from the front; redrafted (old draft kept as 11b-a).
 - Spend: 2 images + 1 draft ≈ $0.18.
 
+## 2026-12-01 — clips 3-4: night window, eye standard (waiting for approval)
+
+- Shot 16 (new): s3-3-window-night-v1, an edit of s3-3-window-v1 at the same framing so 15 -> 16 can be a same-framing fade to night. Deep night; the spire tips blink cyan; pixels stream down the cables into the faintly glowing town in the valley.
+- Eye standard (tac-expressions-v1) applied where Tac's face shows: s3-2-cable-v2 (shot 14, wary glance up at the camera) and s4-3-cable-v4 (shot 19, warm brown almond eyes following the pixel). Shots 13, 15, 17 and 18 show him from behind and are unchanged.
+- Before/after: keyframes-clip3-4-pass2.jpg. Prompts in keyframes/prompts/s14-, s16-, s19-*.txt; ids in gen-log.jsonl.
+- Spend: 3 images ≈ $0.15.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
