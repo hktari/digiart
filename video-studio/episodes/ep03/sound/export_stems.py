@@ -9,6 +9,7 @@ Writes sound/stems/*.wav (48 kHz stereo, peak-normalised to about -3 dBFS; gains
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,6 +22,14 @@ import make_ep03_sounds as s3  # noqa: E402
 from make_ep03_sounds import SR, e2, fade, n, pan  # noqa: E402
 
 OUT = HERE / "stems"
+ROAR_SRC = HERE / "sources" / "leopard-growls-roars-18702.mp3"
+
+
+def load_source(path, a, b):
+    """Decode [a, b] s of a recording to SR stereo float."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(a), "-to", str(b), "-i", str(path),
+                          "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).reshape(-1, 2).astype(float) / 32768.0
 
 
 def save(name, x, peak=0.7):
@@ -81,6 +90,10 @@ def main():
     # alternates, muted in Ep03.tsx: the v1 guardian ignition (glass tone 1.0 s in) and the leopard's snarl-hiss
     save("s08-eyes-ignite.wav", s3.eyes_ignite(4.0))
     save("s12-snarl-hiss.wav", s3.snarl_hiss())
+    # shot 12: Boštjan's leopard recording (Digiffects "Leopard, growls and roars", sources/), replaces the
+    # synthesized roar. Main = the biggest roar (51.00-54.05 s, attack 0.10 s in); alt = an earlier one (23.40-25.15 s)
+    for name, a, b in (("s12-leopard-roar.wav", 51.00, 54.05), ("s12-leopard-roar-alt.wav", 23.40, 25.15)):
+        save(name, fade(load_source(ROAR_SRC, a, b), 0.01, 0.08), 0.9)
 
 
 if __name__ == "__main__":

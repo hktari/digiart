@@ -270,7 +270,7 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s12",
-          note: "the leopard's stare; roar at 1:24; exponential fade to black by 1:27 (endAt), outcome unknown; snarl-hiss is a muted alternate",
+          note: "the leopard's stare; roar at 1:24 (the recorded leopard; its attack is 0.1 s into the file); exponential fade to black by 1:27 (endAt), outcome unknown; muted alternates: the earlier recorded roar, the synthesized roar, the snarl-hiss",
           video: "episodes/ep03/drafts/v2/silent/12.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0.06,
@@ -281,9 +281,19 @@ export const Ep03: React.FC = () => (
               gain: 0.7
             },
             {
+              file: "episodes/ep03/sound/stems/s12-leopard-roar.wav",
+              at: 1.02,
+              gain: 1.0
+            },
+            {
+              file: "episodes/ep03/sound/stems/s12-leopard-roar-alt.wav",
+              at: 0.88,
+              gain: 0
+            },
+            {
               file: "episodes/ep03/sound/stems/s12-roar.wav",
               at: 1.12,
-              gain: 1.0
+              gain: 0
             },
             {
               file: "episodes/ep03/sound/stems/s12-snarl-hiss.wav",
