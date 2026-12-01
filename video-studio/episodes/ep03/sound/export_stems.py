@@ -68,7 +68,14 @@ def main():
     save("s09-jungle-creep.wav", creep, 0.3)
     save("s09-bush-rustle.wav", s3.bush_rustle())
     # shot 10: the thicket keeps stirring, held-breath heartbeat
-    save("s10-thicket-rustles.wav", s3.rustles_in_thicket(6.6))
+    th = s3.rustles_in_thicket(6.6)
+    save("s10-thicket-rustles.wav", th)
+    # the same five bursts as separate stems (one per leaf flick) so each can be synced to the picture in Studio;
+    # cut from the block above (bursts start at 0.5, 1.6, 2.4, 3.9, 5.2 s, each <= 0.7 s), levels kept relative
+    th_peak = np.abs(th).max() + 1e-9
+    for i, (a, b) in enumerate(((0.5, 1.3), (1.6, 2.35), (2.4, 3.2), (3.9, 4.7), (5.2, 6.0)), 1):
+        seg = th[n(a):n(b)]
+        save(f"s10-rustle-{i}.wav", seg, 0.7 * np.abs(seg).max() / th_peak)
     save("s10-heartbeat.wav", s3.heartbeat(6.0, 80, 96))
     # 10 -> 11: the biggest rustle (peaks on the cut), the peafowl's feather rattle
     save("s10-rustle-peak.wav", s3.rustle_burst(0.7, 1.0, 0.3))

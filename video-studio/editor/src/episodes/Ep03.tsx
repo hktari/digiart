@@ -181,14 +181,34 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s10",
-          note: "the thicket keeps stirring, held-breath heartbeat; the biggest rustle peaks on the cut",
+          note: "the thicket keeps stirring (rustle-1..5, one per leaf flick: sync each to the picture), held-breath heartbeat; the biggest rustle peaks on the cut",
           video: "episodes/ep03/drafts/v2/silent/10.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0.12,
           sfx: [
             {
-              file: "episodes/ep03/sound/stems/s10-thicket-rustles.wav",
-              at: 0,
+              file: "episodes/ep03/sound/stems/s10-rustle-1.wav",
+              at: 0.5,
+              gain: 0.9
+            },
+            {
+              file: "episodes/ep03/sound/stems/s10-rustle-2.wav",
+              at: 1.6,
+              gain: 0.9
+            },
+            {
+              file: "episodes/ep03/sound/stems/s10-rustle-3.wav",
+              at: 2.4,
+              gain: 0.9
+            },
+            {
+              file: "episodes/ep03/sound/stems/s10-rustle-4.wav",
+              at: 3.9,
+              gain: 0.9
+            },
+            {
+              file: "episodes/ep03/sound/stems/s10-rustle-5.wav",
+              at: 5.2,
               gain: 0.9
             },
             {
