@@ -149,7 +149,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s18",
-          note: "the Dreamers' room, scary with a tragic undertone: the room bed (hum, fans and the Dreamers breathing in near unison, shared with 18b and 18c), a low cello lament D3 -> C#3 grinding on the drone (rings into 19), the rack camera's servo + beep (~5 s, re-sync after the redraft), a sub swell into the cut",
+          note: "the Dreamers' room, scary with a tragic undertone: the room bed (hum, fans and the Dreamers breathing in near unison, shared with 18b and 18c), a low cello lament D3 -> C#3 grinding on the drone (rings into 19), the rack camera's servo + beep (draft 18 v2: it swivels 2.2-3.5 s, the click on the lock-on, the beep after), a sub swell into the cut",
           video: "episodes/ep03/drafts/v2/silent/18.mp4",
           bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
           bedGain: 0.5,
@@ -161,7 +161,7 @@ export const Ep03Clips34: React.FC = () => (
             },
             {
               file: "episodes/ep03/sound/stems/s18-camera-servo.wav",
-              at: 5.0,
+              at: 2.2,
               gain: 0.5,
             },
             {
