@@ -1,9 +1,11 @@
 Concept art for an animated series set in Pa Khiao. Keep the exact style, palette and room of the FIRST image (the Dreamers' room: bevelled grey-mauve metal panels, GPU tower racks, fig roots, broken skylight, faint magenta panels): flat painterly 2D storybook illustration, flat colour shapes, no outlines, no black, soft cool light. The SECOND image is the Dreamers' character sheet (follow it for their design), the THIRD Tac's character sheet and the FOURTH Tac's expression sheet (follow them exactly).
 
-New camera angle inside the same room, so a new background: a close side view at seat height, the camera low beside a reclined seat, dead screens and a hanging root curtain behind, a thin shaft of skylight. Vertical 9:16.
+New camera angle inside the same room, so a new background: a side view at seat height facing a different wall: a wall of large dead dark screens with a curtain of hanging fig roots in front of it and a thin shaft of skylight; no GPU racks in view. Vertical 9:16.
 
 A half-and-half Dreamer sits reclined and completely still: round white helmet, dark visor glowing faintly with a dreamy pixel face smiling at nothing, a cyan light line along its graft seams, one robot arm, one thin human hand resting palm-up on the armrest, dust and moss on the arm, rust at the joints. It is completely detached from the room.
 
-Tac has climbed onto the armrest beside it and, curious and gentle, reaches out with one paw to touch the Dreamer's open hand, leaning in to look up at the glowing visor as if expecting it to notice him. Ears forward, brows up, hopeful. Tac's eyes: medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight; the eye colour never changes: no purple, amber or red. His tall crown stays rigid and upright.
+Tac stands on the floor beside the seat (he does not climb on it) and, curious and gentle, reaches out with one paw to touch the Dreamer's open human hand on the armrest at about his chest height, leaning in to look up at the glowing visor as if expecting it to notice him. Ears forward, brows up, hopeful. Tac's eyes: medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight; the eye colour never changes: no purple, amber or red. His tall crown stays rigid and upright.
+
+Size hierarchy, strictly: the Dreamer is adult human size; Tac is child height (standing, his head reaches the shoulder of the seated Dreamer); the Mosskin is smaller than Tac, about as tall as Tac's chest.
 
 Serious, quiet, neglected. Avoid: horror, gore, blood, skulls, warm light, orange lamps, legible text, logos, black outlines, photoreal or 3D render style.

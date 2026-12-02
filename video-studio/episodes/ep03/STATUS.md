@@ -260,6 +260,15 @@ Per Boštjan: the room needs another beat before the pixel (19): Mosskin taking 
 | 18b | s4-2b-caretaker-v1 | A Mosskin on the armrest wipes a slumped Dreamer's visor and straightens its cable; dust, moss, rust, a fern through the limp hand, untouched bowls of tea and food; Tac peeks out from behind a toppled rack. Issues: the Mosskin came out lime instead of jade, and the background is nearly shot 18's view (needs a new angle per the background rule). |
 | 18c | s4-2c-touch-a-v1 -> s4-2c-touch-b-v1 | Tac on the armrest reaches out, hopeful, to a Dreamer smiling at nothing on its visor -> gives up, ears flat, looking up at the visor that never noticed him. His paw lands on the robot arm rather than the human hand (minor). Draft plan: first -> last frame. |
 
+**v2, same day: size hierarchy.** Boštjan: Dreamer > Tac > Mosskin; Tac is child height (standing, his head reaches a seated Dreamer's shoulder), Mosskin about up to his chest. Rule added to keyframes/prompts/_refs.txt. v1 had Tac mouse-sized (18b) and cat-sized on an armrest (18c).
+
+| Shot | File | Notes |
+| --- | --- | --- |
+| 18b | s4-2b-caretaker-v2 | New angle: back toward the portal doorway, rain beyond it. Mosskin on the armrest wipes the visor; fern through the hand, untouched bowls, cobwebs; Tac stands behind the toppled rack, peeking. Still off: the Mosskin is light green rather than jade (#5F9283) and its head rounder than the sheet's pear shape. |
+| 18c | s4-2c-touch-a-v2 -> s4-2c-touch-b-v2 | New angle: dead screen wall behind a curtain of fig roots. Tac stands beside the seat and reaches up to the Dreamer's (robot) hand, hopeful -> same framing, ears flat, paw resting on the motionless hand, looking up at the smile. A small Mosskin sits in the background, so the hierarchy reads in one frame. Tac's head reaches about the Dreamer's elbow, a touch small. |
+
+Sheet: keyframes-room-18b-18c-v2.jpg. Spend: 3 more images ≈ $0.15.
+
 Order in the room: 18 (threshold, the rack camera turns) -> 18b (caretaker) -> 18c (Tac tries to reach them) -> 19 (the pixel into the helmet).
 Spend: 3 images ≈ $0.15.
 

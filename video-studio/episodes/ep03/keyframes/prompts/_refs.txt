@@ -10,3 +10,5 @@ UPDATE 29 Nov (Boštjan): the sheet's small dark dot eyes can't carry the expres
 medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight; a thin sliver of white only when the eyes open wide (scared, startled). Emotion comes from lids, brows, ears, mouth and whiskers; the eye colour never changes (no purple, amber, red). Pass tac-sheet-hero.png and tac-expressions-v1.jpg as references.
 
 Drafts, 2 Dec: leave the eye line OUT of motion prompts when Tac is seen from behind. In draft 18 (v2) the eye line made the model turn his head into profile mid-shot to show a large glossy eye, redrawing his ear and crown. For back views say instead that his head stays facing away and his face and eyes stay hidden.
+
+Size hierarchy (Boštjan, 2 Dec): Dreamer > Tac > Mosskin. Dreamers are adult human size. Tac is child height: standing, his head reaches the shoulder of a seated Dreamer (about the chest of a standing adult). Mosskin are smaller than Tac, reaching about his chest. Put this sentence in every prompt where two of them share a frame. (s4-2b-caretaker-v1 had Tac mouse-sized, s4-2c-touch-*-v1 cat-sized on an armrest: both wrong.)
