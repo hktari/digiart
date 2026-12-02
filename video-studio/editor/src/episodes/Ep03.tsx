@@ -34,11 +34,17 @@ export const Ep03: React.FC = () => (
       shots: [
         {
           id: "s01",
-          note: "the pixel leads Tac left to right along the log",
+          note: "the pixel leads Tac left to right along the log; the series theme's opening (Starlight Whiskers 0:00-0:11) under it, fading out as the tease starts",
           video: "episodes/ep03/drafts/v2/silent/01.mp4",
           bed: "episodes/ep03/sound/stems/bed-still-water.wav",
           bedGain: 0.35,
-          sfx: [],
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s01-theme-intro.wav",
+              at: 0,
+              gain: 0.6,
+            },
+          ],
           next: {
             type: "fade",
             seconds: 0.5,
