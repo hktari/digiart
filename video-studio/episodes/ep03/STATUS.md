@@ -286,6 +286,11 @@ Spend: 3 drafts, 22 s ≈ $0.36.
 Per Boštjan, the window shots each last about twice as long. H3 Lite stops at 10 s and the editor never slows footage, so each draft got a 7 s continuation drafted from its own last frame (drafts/v2/lastframes/, prompts 15b/16b, ids in ids.txt), joined with a 0.75 s dissolve to hide the model re-drawing the frame at the seam: silent/15-long.mp4, 16-long.mp4 (13.9 s each; the seam now changes no more than the shots' own motion). The 15 -> 16 fade is 3 s. The theme window (Starlight Whiskers) now runs 0:00-0:25, fading out into the black before the lane.
 Spend: 2 drafts, 14 s ≈ $0.23.
 
+## 2026-12-03 — shot 1: eyes and the pixel's lead
+
+Per Boštjan: Tac's eyes in shot 1 did not match the character design, and the pixel left the frame after him. New keyframes: s01-start-v4 (eye standard; the pixel about a third of the frame ahead over the water), s01-end-v5 (the pixel already gone off the right edge) -> s01-end-v6 (the edge eye fixed: v5 came out large, round and amber). Redraft 01 first -> last frame, 7 s; old draft kept as silent/01-c.mp4. The pixel now leads from a distance and leaves the frame at ~4.5 s; Tac reaches the edge at the end; his eyes stay dark-brown almond through the walk.
+Spend: 3 images + 1 draft ≈ $0.27.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

@@ -1,0 +1,4 @@
+Edit this image. Keep the camera, the river, the trees, the log, the light and Tac's position and pose at the left end of the log exactly the same. Two changes only:
+1. Move the small glowing cyan pixel much further ahead of Tac: it now floats above the water about a third of the frame width to the right of his face, at the same height, clearly leading him from a distance. Remove it from its old spot near his face.
+2. Tac's eyes: medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight, no visible white; curious and calm. Match the eyes in Tac's character sheet and expression sheet exactly (the second and third reference images); never large round cartoon eyes, never a coloured iris (no purple, amber, red).
+Same flat painterly 2D style, same colours. Vertical 9:16.
