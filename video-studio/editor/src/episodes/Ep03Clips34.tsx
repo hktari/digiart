@@ -72,7 +72,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s15",
-          note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:25) over 15 -> 16, fading into the black; dusk turns to night in a slow 3 s fade. Shots 15 and 16 are doubled (~13.9 s each): each draft plus a continuation from its last frame, joined with a 0.75 s dissolve; melody B and its drone kept muted",
+          note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:23.5, ending on its own wind-down before the next section) over 15 -> 16; dusk turns to night in a slow 3 s fade. Shots 15 and 16 are doubled (~13.9 s each): each draft plus a continuation from its last frame, joined with a 0.75 s dissolve; melody B and its drone kept muted",
           video: "episodes/ep03/drafts/v2/silent/15-long.mp4",
           bed: "episodes/ep03/sound/stems/bed-temple-dusk.wav",
           bedGain: 0.25,
