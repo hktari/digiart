@@ -2,7 +2,8 @@
  * Sticker scene kits — artist pitch videos (Threads + kits landing), three angles:
  *   StickerKitsCreate  "Your world, as a product": you draw → we make the kit → fans build it → your name on the box
  *   StickerKitsPaid    "Paid on every copy": every copy pays you 15% → the deal → fans build your world
- *   StickerKitsRest    "One scene, we do the rest": draw → approve the proof → we print/pack/ship → fans build → copies pay
+ *   StickerKitsTime    "A creative way for your audience to spend time with your art": a second in the feed →
+ *                      an evening building your world, piece by piece
  * Offer wording follows the artist pitch deck (draft terms: 15% of net + 10% via own link,
  * non-exclusive kit licence, name on the box, artist approves the proof).
  *
@@ -399,14 +400,16 @@ type TableProps = {
   /** "APPROVED" proof stamp [in, out] */
   stamp?: [number, number];
   headlines: HeadlineSpec[];
+  /** print is already in place (continues from the previous shot): no rise */
+  still?: boolean;
 };
 
-const TableScene: React.FC<TableProps> = ({ len, drawOn, sheetIn, liftOff, lands, sweepAt, stamp, headlines }) => {
+const TableScene: React.FC<TableProps> = ({ len, drawOn, sheetIn, liftOff, lands, sweepAt, stamp, headlines, still }) => {
   const frame = useCurrentFrame();
 
-  const rise = interpolate(frame, [0, 16], [0, 1], { ...clamp, easing: OVERSHOOT });
+  const rise = still ? 1 : interpolate(frame, [0, 16], [0, 1], { ...clamp, easing: OVERSHOOT });
   const printY = PRINT_Y + (1 - rise) * 260;
-  const settle = interpolate(frame, [12, 30], [1, 0], { ...clamp, easing: INOUT });
+  const settle = still ? 0 : interpolate(frame, [12, 30], [1, 0], { ...clamp, easing: INOUT });
   const cam = interpolate(frame, [0, len], [1.0, 1.045], { ...clamp, easing: INOUT });
   const ink = drawOn ? interpolate(frame, [4, 30], [0, 1], { ...clamp, easing: INOUT }) : 1;
   const fill = drawOn ? interpolate(frame, [24, 40], [0, 1], clamp) : 1;
@@ -816,7 +819,7 @@ const TermsScene: React.FC<{ len: number; title: HeadlineSpec; items: string[]; 
 };
 
 // ---------------------------------------------------------------- end card
-const Lockup: React.FC<{ kicker: string; title: string; cta: string }> = ({ kicker, title, cta }) => {
+const Lockup: React.FC<{ kicker: string; title: string; cta: string; titleSize?: number }> = ({ kicker, title, cta, titleSize = 116 }) => {
   const frame = useCurrentFrame();
   const t = frame / 132;
   const collapse = interpolate(t, [0.02, 0.28], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -852,7 +855,7 @@ const Lockup: React.FC<{ kicker: string; title: string; cta: string }> = ({ kick
       >
         {kicker}
       </div>
-      <Headline from={Math.round(0.48 * 132)} to={10_000} y={650} size={116} words={w(title)} />
+      <Headline from={Math.round(0.48 * 132)} to={10_000} y={650} size={titleSize} words={w(title)} />
       <div
         style={{
           position: "absolute",
@@ -926,7 +929,13 @@ const layout = (scenes: Scene[]) => {
 /** frames from the start of a scene to its n-th beat */
 const bt = (n: number) => beat(n) - beat(0);
 
-const Pitch: React.FC<{ props: PitchProps; scenes: Scene[]; kicker: string; title: string }> = ({ props, scenes, kicker, title }) => {
+const Pitch: React.FC<{ props: PitchProps; scenes: Scene[]; kicker: string; title: string; titleSize?: number }> = ({
+  props,
+  scenes,
+  kicker,
+  title,
+  titleSize,
+}) => {
   const { placed, lockupFrom, duration } = layout(scenes);
   return (
     <Film bgm={props.bgm} duration={duration}>
@@ -936,9 +945,63 @@ const Pitch: React.FC<{ props: PitchProps; scenes: Scene[]; kicker: string; titl
         </Sequence>
       ))}
       <Sequence from={lockupFrom}>
-        <Lockup kicker={kicker} title={title} cta={props.cta} />
+        <Lockup kicker={kicker} title={title} cta={props.cta} titleSize={titleSize} />
       </Sequence>
     </Film>
+  );
+};
+
+// ---------------------------------------------------------------- the feed: a second of attention
+/** A fast feed scroll that brakes on the artist's piece, landing exactly where the table's print sits. */
+const FeedScene: React.FC<{ len: number; headline: HeadlineSpec }> = ({ len, headline }) => {
+  const frame = useCurrentFrame();
+  const STEP = 820;
+  const TARGET = 6;
+  const STOP = 72;
+  const travel = (f: number) => STEP * 5.5 * (1 - interpolate(f, [0, STOP], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const offset = travel(frame);
+  const speed = travel(frame) - travel(frame + 1);
+  const blur = Math.min(10, speed * 0.12);
+  const out = interpolate(frame, [len - 3, len], [1, 0], clamp);
+  const tones = ["#2A3A63", "#3B2F4F", "#24434A", "#4A3A30", "#2F3550", "#3E2A3A"];
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      <Backdrop />
+      <AbsoluteFill
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 430px, black 600px)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 430px, black 600px)",
+          filter: `blur(${blur}px)`,
+        }}
+      >
+        {Array.from({ length: TARGET + 3 }, (_, k) => {
+          const y = PRINT_Y + (k - TARGET) * STEP + offset;
+          if (y > H + 50 || y + PRINT_H < -50) return null;
+          const style: React.CSSProperties = { position: "absolute", left: PRINT_X, top: y, width: PRINT_W, height: PRINT_H };
+          if (k === TARGET)
+            return (
+              <div key={k} style={{ ...style, boxShadow: "-18px 34px 50px rgba(5,8,20,0.55)" }}>
+                <FinishedPrint uid="feed" />
+              </div>
+            );
+          const tone = tones[k % tones.length];
+          return (
+            <div key={k} style={{ ...style, background: "#1B2442", borderRadius: 22, padding: 26, boxSizing: "border-box" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 22 }}>
+                <div style={{ width: 54, height: 54, borderRadius: 27, background: tone }} />
+                <div style={{ width: 200, height: 18, borderRadius: 9, background: "#2C365A" }} />
+              </div>
+              <div style={{ height: 480, borderRadius: 14, background: `linear-gradient(150deg, ${tone}, #151C36)` }} />
+              <div style={{ width: 420, height: 18, borderRadius: 9, background: "#2C365A", marginTop: 28 }} />
+              <div style={{ width: 300, height: 18, borderRadius: 9, background: "#2C365A", marginTop: 16 }} />
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+      <Headline {...headline} />
+      <Cue at={0} src={SFX.slide} volume={0.7} />
+      <Cue at={STOP - 16} src={SFX.tap} volume={0.8} />
+    </AbsoluteFill>
   );
 };
 
@@ -1005,35 +1068,24 @@ const paidScenes = (): Scene[] => [
   },
 ];
 
-// ---------------------------------------------------------------- angle C: one scene, we do the rest
-const restScenes = (): Scene[] => [
+// ---------------------------------------------------------------- angle C: time with your art
+const timeScenes = (): Scene[] => [
+  { beats: 8, render: (len) => <FeedScene len={len} headline={{ from: 0, to: len, words: w("Your fans see your art / for a *second.*"), size: 96 }} /> },
   {
-    beats: 28,
+    beats: 20,
     render: (len) => (
       <TableScene
         len={len}
-        drawOn
-        stamp={[bt(8) + 6, bt(13)]}
-        sheetIn={bt(14)}
-        liftOff={bt(15)}
-        lands={[bt(20), bt(22), bt(24), bt(26)]}
+        still
+        sheetIn={0}
+        liftOff={bt(1)}
+        lands={[bt(8), bt(10), bt(12), bt(14)]}
+        sweepAt={bt(15)}
         headlines={[
-          { from: 0, to: bt(8), words: w("Draw one *scene.*"), sub: "a stage + its pieces" },
-          { from: bt(8), to: bt(14), words: w("You approve / the *proof.*") },
-          { from: bt(14), to: bt(19), words: w("We *print,* pack / and ship it.") },
-          { from: bt(19), to: len, words: w("Your fans spend / an evening in your *world.*"), size: 94 },
+          { from: 0, to: bt(6), words: w("What if they spent / an *evening* with it?"), size: 96 },
+          { from: bt(6), to: bt(16), words: w("Piece by piece, / inside your *world.*") },
+          { from: bt(16), to: len, words: w("Not a glance. / An *evening.*") },
         ]}
-      />
-    ),
-  },
-  {
-    beats: 9,
-    render: (len) => (
-      <CopiesScene
-        len={len}
-        payAt={bt(3)}
-        fine="Draft terms: 15% of net sales per kit, final terms agreed with our first artists"
-        headlines={[{ from: 0, to: len, words: w("Every copy / pays *you.*"), sub: "15% of net sales on every kit" }]}
       />
     ),
   },
@@ -1049,8 +1101,14 @@ const CreateFilm: React.FC<PitchProps> = (p) => (
 const PaidFilm: React.FC<PitchProps> = (p) => (
   <Pitch props={p} scenes={paidScenes()} kicker="For visual artists" title="Credited. / Paid on every *copy.*" />
 );
-const RestFilm: React.FC<PitchProps> = (p) => (
-  <Pitch props={p} scenes={restScenes()} kicker="For visual artists" title="One scene. / We do the *rest.*" />
+const TimeFilm: React.FC<PitchProps> = (p) => (
+  <Pitch
+    props={p}
+    scenes={timeScenes()}
+    kicker="For visual artists"
+    title="A creative way / for your audience / to spend time / with your *art.*"
+    titleSize={92}
+  />
 );
 
 export const StickerKits: React.FC = () => (
@@ -1076,9 +1134,9 @@ export const StickerKits: React.FC = () => (
       defaultProps={{ bgm: true, cta: "DM @_bk_art29 on Threads", name: "Your Name" }}
     />
     <Composition
-      id="StickerKitsRest"
-      component={RestFilm}
-      durationInFrames={dur(restScenes())}
+      id="StickerKitsTime"
+      component={TimeFilm}
+      durationInFrames={dur(timeScenes())}
       fps={FPS}
       width={W}
       height={H}
