@@ -281,6 +281,11 @@ minimax/h3-lite, 480P. 18 (8 s) with the new prompt (head stays facing away, no 
 In the editor (Ep03Clips34): 18b and 18c inserted between 18 and 19 (cuts); the room tone and breathing are now one looping bed (bed-dreamers-room) under 18, 18b, 18c and 19.
 Spend: 3 drafts, 22 s ≈ $0.36.
 
+## 2026-12-02 — shots 15 and 16 doubled
+
+Per Boštjan, the window shots each last about twice as long. H3 Lite stops at 10 s and the editor never slows footage, so each draft got a 7 s continuation drafted from its own last frame (drafts/v2/lastframes/, prompts 15b/16b, ids in ids.txt), joined with a 0.75 s dissolve to hide the model re-drawing the frame at the seam: silent/15-long.mp4, 16-long.mp4 (13.9 s each; the seam now changes no more than the shots' own motion). The 15 -> 16 fade is 3 s. The theme window (Starlight Whiskers) now runs 0:00-0:25, fading out into the black before the lane.
+Spend: 2 drafts, 14 s ≈ $0.23.
+
 ## Spend
 
 | Date | Model | Runs | Cost |
