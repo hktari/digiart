@@ -365,9 +365,10 @@ if __name__ == "__main__":
     ap.add_argument("what", nargs="?", default="all", choices=["all", "endcard"])
     ap.add_argument("--line", default=DEFAULT_LINE, help="doctrine line for the end card")
     ap.add_argument("--out", default="endcard.mp4", help="file name inside brand/mascot/graphics/")
+    ap.add_argument("--seconds", type=float, default=4.0, help="end card length (ep 3: 7 s, a longer hold)")
     args = ap.parse_args()
     if args.what == "endcard":
-        make_endcard(args.line, args.out)
+        make_endcard(args.line, args.out, args.seconds)
     else:
         make_palette()
         make_safe_zones()

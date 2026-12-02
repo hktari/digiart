@@ -100,16 +100,11 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s16",
-          note: "same framing at night: a shooting star crosses the sky at 6 s with a soft glassy shimmer; the theme plays on (melody B's night half kept muted)",
+          note: "same framing at night: a shooting star crosses the sky at 6 s (silent); the theme plays on (melody B's night half kept muted)",
           video: "episodes/ep03/drafts/v2/silent/16-long.mp4",
           bed: null,
           bedGain: 0,
           sfx: [
-            {
-              file: "episodes/ep03/sound/stems/s16-shooting-star.wav",
-              at: 6.0,
-              gain: 0.4,
-            },
             {
               file: "episodes/ep03/sound/stems/s16-melody-night.wav",
               at: 0,
@@ -240,7 +235,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "endcard",
-          note: "the Ep 3 end card: \"Lost is a place too. Look around, the path will find you.\" (make_cards.py endcard --line ... --out ep03-endcard.mp4). Plays muted under the theme's outro",
+          note: 'the Ep 3 end card: "Lost is a place too. Look around, the path will find you." (make_cards.py endcard --line ... --out ep03-endcard.mp4 --seconds 7: a ~5 s hold). Plays muted under the theme\'s outro',
           video: "brand/mascot/graphics/ep03-endcard.mp4",
           bed: null,
           bedGain: 0,
