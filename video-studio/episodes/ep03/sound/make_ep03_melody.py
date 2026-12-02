@@ -79,6 +79,8 @@ def chime_tube(f, vel=1.0, dur=4.0):
 
 RNG = np.random.default_rng(7)
 CHIME_NOTES = [D6, E6, Fs5 * 2, A5 * 2, B5 * 2]  # the melody's scale, an octave up: blends instead of clashing
+# the series theme (make_ep03_theme.py) is in C# major: the chime stem is tuned a semitone down to C# pentatonic
+THEME_SHIFT = 2 ** (-1 / 12)
 
 
 def wind_chimes(sec, gusts):
@@ -155,6 +157,8 @@ def stems():
         place(night, pixel_ticks(f) * 0.5, at + 0.45)
     save("s16-melody-night.wav", reverb(night, 3.2, 0.35, 5000))
     save("s15-drone.wav", fade(drone(TOTAL + 2.0), 2.0, 2.5))
+    global CHIME_NOTES
+    CHIME_NOTES = [f * THEME_SHIFT for f in CHIME_NOTES]  # C# pentatonic, to sit with the theme over shot 15
     save("s13-wind-chimes.wav", fade(wind_chimes(21.0, [(0.5, 0.6), (6.0, 0.3), (10.5, 0.8), (16.0, 0.4)]), 0.0, 2.0))
 
 

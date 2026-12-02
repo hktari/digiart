@@ -65,20 +65,25 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s15",
-          note: "the tower window at dusk: melody B (glass) starts, the drone under 15-16",
+          note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:14.5) over 15 -> 16, fading into the black; melody B and its drone kept muted",
           video: "episodes/ep03/drafts/v2/silent/15.mp4",
           bed: null,
           bedGain: 0,
           sfx: [
             {
+              file: "episodes/ep03/sound/stems/s15-theme-window.wav",
+              at: 0,
+              gain: 0.6,
+            },
+            {
               file: "episodes/ep03/sound/stems/s15-melody-dusk.wav",
               at: 0,
-              gain: 0.5,
+              gain: 0,
             },
             {
               file: "episodes/ep03/sound/stems/s15-drone.wav",
               at: 0,
-              gain: 0.15,
+              gain: 0,
             },
           ],
           next: {
@@ -88,7 +93,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s16",
-          note: "same framing at night: the motif an octave up, the pixels answer down the cables",
+          note: "same framing at night: the theme plays on (melody B's night half kept muted)",
           video: "episodes/ep03/drafts/v2/silent/16.mp4",
           bed: null,
           bedGain: 0,
@@ -96,7 +101,7 @@ export const Ep03Clips34: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s16-melody-night.wav",
               at: 0,
-              gain: 0.5,
+              gain: 0,
             },
           ],
           next: {
@@ -184,11 +189,17 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s18c",
-          note: "Tac tries to reach a Dreamer: touches its hand, waits, ears droop; it never notices. Only the room bed (poignant quiet)",
+          note: "Tac tries to reach a Dreamer: touches its hand, waits, ears droop; it never notices. The theme's outro (2:37 on) starts at 3.1 s as he gives up, alone with his thoughts; its last hit lands as the end card comes out of the black",
           video: "episodes/ep03/drafts/v2/silent/18c.mp4",
           bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
           bedGain: 0.5,
-          sfx: [],
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s19-theme-outro.wav",
+              at: 3.1,
+              gain: 0.6,
+            },
+          ],
           next: {
             type: "cut",
             seconds: 0,
@@ -200,6 +211,18 @@ export const Ep03Clips34: React.FC = () => (
           video: "episodes/ep03/drafts/v2/silent/19.mp4",
           bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
           bedGain: 0.5,
+          sfx: [],
+          next: {
+            type: "fadeblack",
+            seconds: 1,
+          },
+        },
+        {
+          id: "endcard",
+          note: "placeholder: the generic brand end card (brand/mascot/graphics/endcard.mp4); ep 3 needs its own doctrine line (make_cards.py endcard --line ...). Plays muted under the theme's outro",
+          video: "brand/mascot/graphics/endcard.mp4",
+          bed: null,
+          bedGain: 0,
           sfx: [],
           next: {
             type: "cut",
