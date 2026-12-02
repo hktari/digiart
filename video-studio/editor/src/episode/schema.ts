@@ -18,6 +18,16 @@ export const sfxSchema = z.object({
   gain: z.number().min(0).max(2),
 });
 
+// small drawn effects over a shot's picture (ep 3: a shooting star in shot 16). Positions are fractions of
+// the frame (0..1, from the top left); `at` / `seconds` are relative to the shot's start.
+export const fxSchema = z.object({
+  type: z.enum(["shootingStar"]),
+  at: z.number().min(0),
+  seconds: z.number().min(0.1).max(5),
+  from: z.tuple([z.number(), z.number()]),
+  to: z.tuple([z.number(), z.number()]),
+});
+
 export const shotSchema = z.object({
   id: z.string(),
   // why the shot / transition is the way it is; shown in Studio, not rendered
@@ -29,6 +39,7 @@ export const shotSchema = z.object({
   sfx: z.array(sfxSchema),
   // transition into the next shot (ignored on the last shot)
   next: transitionSchema,
+  fx: z.array(fxSchema).optional(),
 });
 
 export const episodeSchema = z.object({
@@ -56,6 +67,7 @@ export const episodeSchema = z.object({
 
 export type Transition = z.infer<typeof transitionSchema>;
 export type Shot = z.infer<typeof shotSchema>;
+export type Fx = z.infer<typeof fxSchema>;
 export type Episode = z.infer<typeof episodeSchema>;
 
 // Filled in by calculateMetadata from the clip durations; all values in frames.

@@ -36,10 +36,10 @@ export const Ep03Clips34: React.FC = () => (
       shots: [
         {
           id: "s13",
-          note: "Tac climbs the naga stair to the Sleeping Temple; wind chimes from here through 15",
+          note: "Tac climbs the naga stair to the Sleeping Temple; wind, a thin dusk jungle and far birds (bed-temple-dusk) under 13-15, wind chimes from here through 15",
           video: "episodes/ep03/drafts/v2/silent/13.mp4",
-          bed: null,
-          bedGain: 0,
+          bed: "episodes/ep03/sound/stems/bed-temple-dusk.wav",
+          bedGain: 0.5,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s13-wind-chimes.wav",
@@ -54,11 +54,17 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s14",
-          note: "climbs the cable; the camera turns to him",
+          note: "climbs the cable; wind on the tower; the camera swivels to follow him (3.4 s) and again when he pauses and glances up (4.8 s), then its lens focuses on him",
           video: "episodes/ep03/drafts/v2/silent/14.mp4",
-          bed: null,
-          bedGain: 0,
-          sfx: [],
+          bed: "episodes/ep03/sound/stems/bed-temple-dusk.wav",
+          bedGain: 0.5,
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s14-camera-servo.wav",
+              at: 3.4,
+              gain: 0.5,
+            },
+          ],
           next: {
             type: "fade",
             seconds: 0.5,
@@ -68,8 +74,8 @@ export const Ep03Clips34: React.FC = () => (
           id: "s15",
           note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:25) over 15 -> 16, fading into the black; dusk turns to night in a slow 3 s fade. Shots 15 and 16 are doubled (~13.9 s each): each draft plus a continuation from its last frame, joined with a 0.75 s dissolve; melody B and its drone kept muted",
           video: "episodes/ep03/drafts/v2/silent/15-long.mp4",
-          bed: null,
-          bedGain: 0,
+          bed: "episodes/ep03/sound/stems/bed-temple-dusk.wav",
+          bedGain: 0.25,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s15-theme-window.wav",
@@ -94,11 +100,16 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s16",
-          note: "same framing at night: the theme plays on (melody B's night half kept muted)",
+          note: "same framing at night: a shooting star crosses the sky at 6 s with a soft glassy shimmer; the theme plays on (melody B's night half kept muted)",
           video: "episodes/ep03/drafts/v2/silent/16-long.mp4",
           bed: null,
           bedGain: 0,
           sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s16-shooting-star.wav",
+              at: 6.0,
+              gain: 0.4,
+            },
             {
               file: "episodes/ep03/sound/stems/s16-melody-night.wav",
               at: 0,
@@ -109,6 +120,15 @@ export const Ep03Clips34: React.FC = () => (
             type: "fadeblack",
             seconds: 1.0,
           },
+          fx: [
+            {
+              type: "shootingStar",
+              at: 6.0,
+              seconds: 0.9,
+              from: [0.27, 0.08],
+              to: [0.6, 0.19],
+            },
+          ],
         },
         {
           id: "s17",

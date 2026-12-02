@@ -4,6 +4,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { EpisodeProps, Timeline } from "./schema";
 import { presentationFor, timingFor } from "./transitions";
+import { ShotFx } from "./fx";
 
 type BedRun = {
   file: string;
@@ -126,6 +127,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
                 objectFit="cover"
                 style={{ width: "100%", height: "100%" }}
               />
+              {shot.fx?.length ? <ShotFx fx={shot.fx} fps={fps} /> : null}
             </TransitionSeries.Sequence>,
           ];
           const t = tl.transitionFrames[i];

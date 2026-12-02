@@ -76,6 +76,59 @@ def mosskin_grunt():
     return pan((voice + grit) * envl, 0.25)
 
 
+def servo_whir(dur, f_lo=850, f_hi=1300, seed=0):
+    """A small motor turning: a whine rising and settling, with gear grit."""
+    rng = np.random.default_rng(seed)
+    tt = np.arange(n(dur)) / SR
+    f = f_lo + (f_hi - f_lo) * np.sin(np.pi * np.clip(tt / dur, 0, 1)) ** 0.7
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / dur) ** 0.5
+    grit = e2.bp(rng.standard_normal(len(tt)), 2000, 6000) * (0.5 + 0.5 * (rng.random(len(tt)) > 0.7)) * np.sin(np.pi * tt / dur)
+    return whine * 0.25 + grit * 0.15
+
+
+def camera14():
+    """Shot 14: the mossy camera on the bracket swivels to follow Tac (3.4-4.0 s), then again when he pauses and
+    glances up (4.8-5.1 s), and its lens focuses on him: whir, short whir, focus click. 0 = the first turn."""
+    x = np.zeros((n(2.6), 2))
+    s3.place(x, pan(servo_whir(0.6, seed=14), 0.45), 0.0)
+    s3.place(x, pan(servo_whir(0.35, 1000, 1500, seed=15), 0.45), 1.4)
+    click = s3.lp(s3.grain(0.012, 1500, 7000), 6000)
+    s3.place(x, pan(click * 0.6, 0.45), 1.78)
+    s3.place(x, pan(click * 0.35, 0.45), 1.86)  # the focus ring settling
+    return e2.reverb(x, 1.2, 0.2, 6000)
+
+
+def bed_temple_dusk(sec=34.0):
+    """Shots 13-15 (temple stair, tower, window at dusk): wind over the stone and through the canopy in slow
+    gusts, a thinner jungle (fewer insects than bed-jungle), a far bird now and then. Seamless loop."""
+    rng = np.random.default_rng(1315)
+    tt = np.arange(n(sec)) / SR
+    gust = e2.smooth_lfo(sec, 0.08, 1.0) ** 1.5
+    wind = e2.lp(e2.brown(sec), 700) * (0.25 + 0.75 * gust) * 0.5
+    whistle = e2.bp(e2.noise(sec), 900, 1600) * (gust ** 3) * 0.05
+    x = wind + whistle + e2.leaves(sec, 0.7, 0.1) + e2.insects(sec, 0.18)
+    for at in rng.uniform(1.0, sec - 2.0, 5):
+        s3.place(x, pan(e2.bird(rng.uniform(2300, 3300)), rng.uniform(-0.8, 0.8)) * 0.08, at)
+    return e2.loop_seam(x[: n(sec)], 2.0)
+
+
+def shooting_star():
+    """Shot 16: a soft glassy shimmer for the shooting star, a quick falling run of tiny glass tones in the
+    theme's C# pentatonic (C#7 A#6 G#6 F6 D#6) over a faint air streak, panned left to right with it."""
+    x = np.zeros((n(2.0), 2))
+    notes = [2217.5, 1864.7, 1661.2, 1396.9, 1244.5]
+    for k, f in enumerate(notes):
+        tt = np.arange(n(1.2)) / SR
+        tone = sum(a * np.sin(2 * np.pi * f * r * tt) for r, a in ((1, 1.0), (2.76, 0.3))) * np.exp(-tt / 0.35) * np.clip(tt / 0.004, 0, 1)
+        s3.place(x, pan(tone * (0.9 ** k), -0.5 + 0.25 * k), 0.07 * k)
+    d = 0.9
+    tt = np.arange(n(d)) / SR
+    air = e2.bp(np.random.default_rng(16).standard_normal(len(tt)), 3000, 9000) * np.sin(np.pi * tt / d) ** 2 * 0.15
+    p = -0.6 + 1.2 * tt / d
+    x[: len(air)] += np.stack([air * np.sqrt((1 - p) / 2), air * np.sqrt((1 + p) / 2)], axis=1)
+    return e2.reverb(x, 2.0, 0.35, 8000)
+
+
 def main():
     # beds (loop seamlessly in the editor)
     save("bed-jungle.wav", e2.loop_seam(s3.jungle_bed(32.0), 2.0), 0.5)
@@ -141,6 +194,10 @@ def main():
     save("s03-mosskin-grunt.wav", e2.reverb(mosskin_grunt(), 0.6, 0.12, 4000))
     # shot 12, 1.5 s longer stare before the roar (Boštjan, 3 Dec): the heartbeat quickening all the way to it
     save("s12-heartbeat-long.wav", s3.heartbeat(3.1, 100, 140))
+    # clips 3-4 (Boštjan, 3 Dec): the camera in 14, wind + jungle under 13-15, the shooting star in 16
+    save("s14-camera-servo.wav", camera14())
+    save("bed-temple-dusk.wav", bed_temple_dusk(), 0.5)
+    save("s16-shooting-star.wav", shooting_star())
 
 
 if __name__ == "__main__":
