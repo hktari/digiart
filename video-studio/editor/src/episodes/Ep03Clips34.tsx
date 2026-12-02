@@ -240,8 +240,8 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "endcard",
-          note: "placeholder: the generic brand end card (brand/mascot/graphics/endcard.mp4); ep 3 needs its own doctrine line (make_cards.py endcard --line ...). Plays muted under the theme's outro",
-          video: "brand/mascot/graphics/endcard.mp4",
+          note: "the Ep 3 end card: \"Lost is a place too. Look around, the path will find you.\" (make_cards.py endcard --line ... --out ep03-endcard.mp4). Plays muted under the theme's outro",
+          video: "brand/mascot/graphics/ep03-endcard.mp4",
           bed: null,
           bedGain: 0,
           sfx: [],
