@@ -308,29 +308,29 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s12",
-          note: "the leopard's stare; the stare held 1.5 s longer (3 Dec), roar at 1:25.5 (the recorded leopard; its attack is 0.1 s into the file); exponential fade to black by 1:28.5 (endAt), outcome unknown; muted alternates: the earlier recorded roar, the synthesized roar, the snarl-hiss",
+          note: "the leopard's stare: the roar on the open jaw (attack 0.4 s, as the whip clears; the mouth closes by ~1.5-2.3 s), then the held stare with the mouth shut, the drum ringing and a quickening heartbeat; exponential fade to black by 1:28.5 (endAt), outcome unknown; muted alternates: the earlier recorded roar, the synthesized roar, the snarl-hiss",
           video: "episodes/ep03/drafts/v2/silent/12.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0.04,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s12-heartbeat-long.wav",
-              at: 0.6,
+              at: 1.7,
               gain: 0.7,
             },
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar.wav",
-              at: 2.52,
+              at: 0.3,
               gain: 1.0,
             },
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar-alt.wav",
-              at: 2.38,
+              at: 0.16,
               gain: 0,
             },
             {
               file: "episodes/ep03/sound/stems/s12-roar.wav",
-              at: 2.62,
+              at: 0.4,
               gain: 0,
             },
             {
