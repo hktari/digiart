@@ -9,3 +9,6 @@ out
 # media symlinks made by scripts/link-media.sh
 public/episodes
 public/brand
+
+build
+public/sticker-kits

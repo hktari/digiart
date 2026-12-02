@@ -1,0 +1,13 @@
+{
+  "note": "Sampled from the mascot hero reference and rooftop keyframe (Nov 2026). Use these hex values in prompts, captions and graphics.",
+  "colors": {
+    "night_indigo": "#312E51",
+    "deep_indigo": "#1F1834",
+    "ink": "#120E1C",
+    "heart_amber": "#FB9E58",
+    "whisker_gold": "#C9AA6A",
+    "ear_peach": "#E3A589",
+    "fog_blue": "#5A6882",
+    "paper_cream": "#F4ECE1"
+  }
+}

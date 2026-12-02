@@ -10,7 +10,7 @@ Zernio profile: `6a4765d0568c787a4ccd94c5` (holds both accounts below).
 | Platform | Username | Account ID | Followers (2026-07-30) |
 | --- | --- | --- | --- |
 | facebook | PrintFeed | `6a4673619d9472faae553503` | 0 |
-| threads | `_bk_art29` | `6a4411809d9472faae33a942` | 13 |
+| threads | `_bk_art29` | `6b0849bf5f67991f6379239d` (reconnected; old `6a4411809d9472faae33a942` gone by 2026-12-02) | 13 |
 
 Follower history, weekly, July 2026: PrintFeed `0 → 0`; `_bk_art29` `10 → 13`.
 

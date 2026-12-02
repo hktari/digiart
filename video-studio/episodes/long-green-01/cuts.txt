@@ -1,0 +1,5 @@
+# Long Green 01 — see README.md for why these points
+# name                      in    out   vfade_in afade_in
+ep1_clip1_arrival           0.4   14.5  0        0.15
+ep1_clip2_resident          21.1  43.2  0.2      0.08
+ep1_clip3_not_a_stranger    43.6  end   0.25     0.3
