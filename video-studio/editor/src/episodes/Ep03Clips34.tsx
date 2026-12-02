@@ -106,11 +106,37 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s17",
-          note: "the lane into the Sleeping Town",
+          note: "the lane into the Sleeping Town, foreboding leading into the room: crickets fall silent one by one, a low bowed D pedal (the lament's drone note) creeps in from the black, the doorway's buzz rises, the Dreamers' breathing heard through the door from 2.5 s, a reversed swell ending on the fade into 18",
           video: "episodes/ep03/drafts/v2/silent/17.mp4",
           bed: null,
           bedGain: 0,
-          sfx: [],
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s17-crickets-drain.wav",
+              at: 0,
+              gain: 0.35,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s17-foreboding-pedal.wav",
+              at: 0,
+              gain: 0.55,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s17-door-hum.wav",
+              at: 0,
+              gain: 0.3,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s17-breath-far.wav",
+              at: 2.5,
+              gain: 0.35,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s17-reverse-swell.wav",
+              at: 4.48,
+              gain: 0.5,
+            },
+          ],
           next: {
             type: "fade",
             seconds: 0.5,

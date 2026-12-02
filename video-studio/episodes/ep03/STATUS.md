@@ -251,6 +251,18 @@ From the strips and spot frames:
 Media is no longer in git (backed up to Drive by the nightly restic job), so the drafts, strips and reel exist only on disk and in the backup.
 Spend: 7 drafts, 49 s ≈ $0.80.
 
+## 2026-12-02 — Dreamers' room: two new shots (keyframes, waiting for approval)
+
+Per Boštjan: the room needs another beat before the pixel (19): Mosskin taking care of the Dreamers, Tac trying to reach them, not understanding that they are completely detached from the physical world. Keywords: shocking, serious, neglected (kept within the world rule "never horror": the shock is in the detail and the quiet).
+
+| Shot | File | Notes |
+| --- | --- | --- |
+| 18b | s4-2b-caretaker-v1 | A Mosskin on the armrest wipes a slumped Dreamer's visor and straightens its cable; dust, moss, rust, a fern through the limp hand, untouched bowls of tea and food; Tac peeks out from behind a toppled rack. Issues: the Mosskin came out lime instead of jade, and the background is nearly shot 18's view (needs a new angle per the background rule). |
+| 18c | s4-2c-touch-a-v1 -> s4-2c-touch-b-v1 | Tac on the armrest reaches out, hopeful, to a Dreamer smiling at nothing on its visor -> gives up, ears flat, looking up at the visor that never noticed him. His paw lands on the robot arm rather than the human hand (minor). Draft plan: first -> last frame. |
+
+Order in the room: 18 (threshold, the rack camera turns) -> 18b (caretaker) -> 18c (Tac tries to reach them) -> 19 (the pixel into the helmet).
+Spend: 3 images ≈ $0.15.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

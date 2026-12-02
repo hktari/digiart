@@ -8,6 +8,13 @@ Stillness that is slightly wrong, and something human inside the machines:
   s18-camera-servo   the rack camera turning to Tac: servo whine, a click, one soft beep (timed to draft 18, ~5 s)
   s18-sub-swell      a slow low swell under the cut to 19
 
+Shot 17 (the lane), foreboding leading into the room (Boštjan, 2 Dec):
+  s17-crickets-drain    the night crickets fall silent one by one as Tac nears the doorway
+  s17-foreboding-pedal  a low bowed D (the lament's drone note) creeping in from the black, tremolo quickening
+  s17-door-hum          the cyan doorway's electrical buzz and crackle, rising as he walks up to it
+  s17-breath-far        the Dreamers' breathing heard through the doorway before we see them
+  s17-reverse-swell     a reversed swell ending on the fade into 18
+
     uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_room.py
 
 Writes the stems to stems/ (peak-normalised like export_stems.py; levels and timings live in the editor
@@ -106,6 +113,60 @@ def sub_swell(sec=3.0):
     return fade(pan(x, 0), 0.0, 0.25)
 
 
+# ---------- shot 17: the lane into the Sleeping Town, foreboding leading into the room ----------
+LANE = 6.58
+
+
+def crickets_drain(sec=LANE + 0.5):
+    """Night crickets that fall silent one by one as Tac nears the doorway (from 1.5 s, gone by 5 s)."""
+    c = pan(e2.cricket(sec, 4300, 1.1) * 0.6, -0.6) + pan(e2.cricket(sec, 3900, 1.6, 0.4) * 0.45, 0.55)
+    c += pan(e2.cricket(sec, 4700, 0.9, 0.2) * 0.35, 0.1)
+    tt = t(sec)
+    g = np.clip(1 - (tt - 1.5) / 3.5, 0, 1) ** 1.5
+    return fade(c * g[:, None], 0.8, 0.1)
+
+
+def door_hum(sec=LANE + 0.6):
+    """The cyan doorway's electrical hum: 120 Hz buzz with harmonics and a nervous flicker crackle, rising
+    from barely there to close as he walks up to it."""
+    tt = t(sec)
+    buzz = sum(a * np.sign(np.sin(2 * np.pi * 120 * k * tt)) for k, a in ((1, 1.0), (2, 0.3), (3, 0.12)))
+    buzz = lp(buzz, 1800)
+    flick = (RNG.random(len(tt)) > 0.9985).astype(float)
+    crack = bp(np.convolve(flick, np.exp(-np.arange(n(0.01)) / n(0.002)), "same"), 2000, 8000)
+    rise = (tt / sec) ** 2.2
+    return fade(pan(buzz * 0.4 + crack * 0.6, 0.05) * rise[:, None], 0.0, 0.3)
+
+
+def foreboding_pedal(sec=LANE + 2.0):
+    """A low bowed D pedal (the note the room's lament grinds against) creeping in from the black, a slow
+    bow tremolo that gets faster and closer to the bridge as it swells into the room."""
+    curve = glide([(sec, 73.4, 73.4)])
+    x = bowed_curve(curve, attack=3.5, release=1.0, vib=0.002, swell=0.15, tasto=0.6)
+    tt = t(sec)
+    rate = 3 + 6 * (tt / sec) ** 2
+    trem = 0.65 + 0.35 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    rise = 0.25 + 0.75 * (tt / sec) ** 1.8
+    return reverb(pan(x * trem * rise, -0.1), 3.5, 0.4, 2500)
+
+
+def breath_far(sec=LANE - 2.0):
+    """The Dreamers' breathing heard through the doorway before we see them: far, muffled, barely there."""
+    x = dreamers_breath(sec + 1.0)
+    return fade(lp(x, 600), 1.5, 0.5)
+
+
+def reverse_swell(sec=1.6):
+    """A reversed, reverberant air-and-metal swell that peaks exactly at its end (place it to end on the fade into 18)."""
+    hit = np.zeros((n(sec), 2))
+    tt = t(0.4)
+    m = sum(a * np.sin(2 * np.pi * f * tt) for f, a in ((310, 1.0), (856, 0.5), (1675, 0.3))) * np.exp(-tt / 0.12)
+    place(hit, pan(m * 0.4, 0) + bp(noise(0.4, 2), 800, 6000) * np.exp(-tt / 0.08)[:, None] * 0.5, 0.0)
+    wet = reverb(hit, sec, 0.9, 5000)
+    rev = wet[::-1].copy()
+    return fade(rev, 0.2, 0.02)
+
+
 def main():
     stems = {
         "s18-room-tone.wav": room_tone(),
@@ -126,6 +187,35 @@ def main():
     mix = mix * 10 ** ((-20.0 - loud) / 20)
     wavfile.write(HERE / "auditions" / "16-dreamers-room.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
     print("wrote auditions/16-dreamers-room.wav")
+
+    # shot 17 (generated after shot 18's stems, so those stay identical on a re-run)
+    lane = {
+        "s17-crickets-drain.wav": crickets_drain(),
+        "s17-door-hum.wav": door_hum(),
+        "s17-foreboding-pedal.wav": foreboding_pedal(),
+        "s17-breath-far.wav": breath_far(),
+        "s17-reverse-swell.wav": reverse_swell(),
+    }
+    for name, x in lane.items():
+        save(name, x)
+    mix = np.zeros((n(LANE + 4.0), 2))
+    for name, at, g in LANE_CUES:
+        x = lane[name] / (np.abs(lane[name]).max() + 1e-9) * 0.7
+        place(mix, x * g, at)
+    loud = e2.METER.integrated_loudness(mix)
+    mix = mix * 10 ** ((-22.0 - loud) / 20)
+    wavfile.write(HERE / "auditions" / "17-lane-foreboding.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
+    print("wrote auditions/17-lane-foreboding.wav")
+
+
+# shot 17 cue sheet (same values as Ep03Clips34): file, seconds after shot 17 starts, gain
+LANE_CUES = (
+    ("s17-crickets-drain.wav", 0.0, 0.35),
+    ("s17-foreboding-pedal.wav", 0.0, 0.55),
+    ("s17-door-hum.wav", 0.0, 0.3),
+    ("s17-breath-far.wav", 2.5, 0.35),
+    ("s17-reverse-swell.wav", 4.48, 0.5),  # ends on the start of the fade into 18 (6.08 s)
+)
 
 
 if __name__ == "__main__":
