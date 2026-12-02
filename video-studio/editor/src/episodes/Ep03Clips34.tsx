@@ -144,21 +144,11 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s18",
-          note: "the Dreamers' room, scary with a tragic undertone: room tone (hum, fans), the Dreamers breathing in near unison, a low cello lament D3 -> C#3 grinding on the drone (rings into 19), the rack camera's servo + beep (~5 s, re-sync after the redraft), a sub swell into the cut",
+          note: "the Dreamers' room, scary with a tragic undertone: the room bed (hum, fans and the Dreamers breathing in near unison, shared with 18b and 18c), a low cello lament D3 -> C#3 grinding on the drone (rings into 19), the rack camera's servo + beep (~5 s, re-sync after the redraft), a sub swell into the cut",
           video: "episodes/ep03/drafts/v2/silent/18.mp4",
-          bed: null,
-          bedGain: 0,
+          bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
+          bedGain: 0.5,
           sfx: [
-            {
-              file: "episodes/ep03/sound/stems/s18-room-tone.wav",
-              at: 0,
-              gain: 0.5,
-            },
-            {
-              file: "episodes/ep03/sound/stems/s18-dreamers-breath.wav",
-              at: 0.4,
-              gain: 0.45,
-            },
             {
               file: "episodes/ep03/sound/stems/s18-lament.wav",
               at: 0,
@@ -181,11 +171,35 @@ export const Ep03Clips34: React.FC = () => (
           },
         },
         {
+          id: "s18b",
+          note: "the caretaker (shocking, serious, neglected): a Mosskin wipes a slumped Dreamer's visor and straightens its cable; Tac frozen behind the toppled rack. The lament from 18 rings on under it",
+          video: "episodes/ep03/drafts/v2/silent/18b.mp4",
+          bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
+          bedGain: 0.5,
+          sfx: [],
+          next: {
+            type: "cut",
+            seconds: 0,
+          },
+        },
+        {
+          id: "s18c",
+          note: "Tac tries to reach a Dreamer: touches its hand, waits, ears droop; it never notices. Only the room bed (poignant quiet)",
+          video: "episodes/ep03/drafts/v2/silent/18c.mp4",
+          bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
+          bedGain: 0.5,
+          sfx: [],
+          next: {
+            type: "cut",
+            seconds: 0,
+          },
+        },
+        {
           id: "s19",
           note: "the pixel races into the Dreamer's helmet; fade to black (end card to come)",
           video: "episodes/ep03/drafts/v2/silent/19.mp4",
-          bed: null,
-          bedGain: 0,
+          bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
+          bedGain: 0.5,
           sfx: [],
           next: {
             type: "cut",

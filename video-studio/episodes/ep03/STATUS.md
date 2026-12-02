@@ -272,6 +272,15 @@ Sheet: keyframes-room-18b-18c-v2.jpg. Spend: 3 more images ≈ $0.15.
 Order in the room: 18 (threshold, the rack camera turns) -> 18b (caretaker) -> 18c (Tac tries to reach them) -> 19 (the pixel into the helmet).
 Spend: 3 images ≈ $0.15.
 
+## 2026-12-02 — room drafts: 18 redrafted, 18b, 18c
+
+minimax/h3-lite, 480P. 18 (8 s) with the new prompt (head stays facing away, no eye line); old draft kept as silent/18-a.mp4. 18b (7 s) from s4-2b-caretaker-v2. 18c (7 s) first -> last frame, s4-2c-touch-a-v2 -> s4-2c-touch-b-v2. Prompts drafts/v2/prompts/18*.txt, ids in ids.txt.
+- 18: Tac's head now stays away the whole shot (fixed). The rack camera still barely turns; a prompt alone does not move it. Next try: first -> last frame with the camera turned in an edited last keyframe (~$0.18).
+- 18b: the Mosskin wipes the visor and works the cable; Tac frozen behind the rack. Works.
+- 18c: Tac touches the hand, waits, ears droop as he gives up. Works.
+In the editor (Ep03Clips34): 18b and 18c inserted between 18 and 19 (cuts); the room tone and breathing are now one looping bed (bed-dreamers-room) under 18, 18b, 18c and 19.
+Spend: 3 drafts, 22 s ≈ $0.36.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

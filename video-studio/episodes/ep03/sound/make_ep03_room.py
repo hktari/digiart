@@ -15,6 +15,8 @@ Shot 17 (the lane), foreboding leading into the room (Boštjan, 2 Dec):
   s17-breath-far        the Dreamers' breathing heard through the doorway before we see them
   s17-reverse-swell     a reversed swell ending on the fade into 18
 
+bed-dreamers-room: room tone + the breathing as one seamless loop, the bed under 18, 18b and 18c.
+
     uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_room.py
 
 Writes the stems to stems/ (peak-normalised like export_stems.py; levels and timings live in the editor
@@ -206,6 +208,14 @@ def main():
     mix = mix * 10 ** ((-22.0 - loud) / 20)
     wavfile.write(HERE / "auditions" / "17-lane-foreboding.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
     print("wrote auditions/17-lane-foreboding.wav")
+
+    # the room as a seamless looping bed under 18, 18b and 18c: room tone + the Dreamers breathing
+    # (generated last so every stem above stays identical on a re-run)
+    rt = room_tone(34.0)[n(1.0): n(33.0)]
+    br = dreamers_breath(34.0)[n(2.0): n(34.0)]
+    br = br / (np.abs(br).max() + 1e-9) * (np.abs(rt).max() + 1e-9)
+    bed = rt + br * 0.9
+    save("bed-dreamers-room.wav", e2.loop_seam(bed[: n(32.0)], 2.0), 0.5)
 
 
 # shot 17 cue sheet (same values as Ep03Clips34): file, seconds after shot 17 starts, gain
