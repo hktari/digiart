@@ -41,6 +41,41 @@ def save(name, x, peak=0.7):
     print(f"wrote stems/{name:32s} {len(x) / SR:5.2f} s")
 
 
+def wing_flaps(dur=0.9, rate=13.0, pan_from=-0.4, pan_to=0.5):
+    """A small bird taking off: fast wingbeats (filtered air puffs at ~13 Hz, slowing and fading as it climbs
+    away), panned from the branch out over the lake."""
+    tt = np.arange(n(dur)) / SR
+    phase = np.cumsum(rate * (1 - 0.35 * tt / dur)) / SR
+    beats = np.clip(np.sin(2 * np.pi * phase), 0, None) ** 3
+    air = e2.bp(np.random.default_rng(int(rate * 100)).standard_normal(len(tt)), 400, 3200) * beats
+    air *= np.exp(-tt / (dur * 0.45)) * np.clip(tt / 0.02, 0, 1)
+    p = pan_from + (pan_to - pan_from) * tt / dur
+    return np.stack([air * np.sqrt((1 - p) / 2), air * np.sqrt((1 + p) / 2)], axis=1)
+
+
+def birds_takeoff():
+    """Shot 3: the small birds lift off the fig one after another (three, staggered), one short chirp."""
+    x = np.zeros((n(2.2), 2))
+    for i, (at, rate, pf, pt) in enumerate(((0.0, 13.0, -0.5, 0.3), (0.25, 14.5, -0.3, 0.6), (0.6, 12.0, -0.6, 0.2))):
+        s3.place(x, wing_flaps(0.9, rate, pf, pt) * (1.0 - 0.15 * i), at)
+    s3.place(x, pan(e2.bird(3300), -0.2) * 0.25, 0.15)
+    return e2.reverb(x, 0.9, 0.15, 7000)
+
+
+def mosskin_grunt():
+    """A Mosskin's low content "hm": a voiced, closed-mouth hum ~92 Hz falling slightly, nasal formant,
+    a little stony grit. Calm, never sad."""
+    dur = 0.55
+    tt = np.arange(n(dur)) / SR
+    f0 = 92 * (1 - 0.08 * tt / dur)
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    src = sum((1 / k) * np.sin(k * ph) for k in range(1, 18))
+    voice = e2.bp(src, 120, 900) + 0.4 * e2.bp(src, 230, 300)
+    grit = e2.bp(np.random.default_rng(92).standard_normal(len(tt)), 300, 2000) * 0.06
+    envl = np.clip(tt / 0.06, 0, 1) * np.clip((dur - tt) / 0.22, 0, 1)
+    return pan((voice + grit) * envl, 0.25)
+
+
 def main():
     # beds (loop seamlessly in the editor)
     save("bed-jungle.wav", e2.loop_seam(s3.jungle_bed(32.0), 2.0), 0.5)
@@ -101,6 +136,11 @@ def main():
     # synthesized roar. Main = the biggest roar (51.00-54.05 s, attack 0.10 s in); alt = an earlier one (23.40-25.15 s)
     for name, a, b in (("s12-leopard-roar.wav", 51.00, 54.05), ("s12-leopard-roar-alt.wav", 23.40, 25.15)):
         save(name, fade(load_source(ROAR_SRC, a, b), 0.01, 0.08), 0.9)
+    # shot 3 (Boštjan, 3 Dec): the birds flying off the fig, a Mosskin's "hm" as Tac settles beside them
+    save("s03-birds-takeoff.wav", birds_takeoff())
+    save("s03-mosskin-grunt.wav", e2.reverb(mosskin_grunt(), 0.6, 0.12, 4000))
+    # shot 12, 1.5 s longer stare before the roar (Boštjan, 3 Dec): the heartbeat quickening all the way to it
+    save("s12-heartbeat-long.wav", s3.heartbeat(3.1, 100, 140))
 
 
 if __name__ == "__main__":

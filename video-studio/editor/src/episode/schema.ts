@@ -47,6 +47,10 @@ export const episodeSchema = z.object({
   endFadeCurve: z.enum(["linear", "exponential"]).optional(),
   endFadeVideo: z.boolean().optional(),
   tailBlack: z.number().min(0).optional(),
+  // optional (ep 3): bed level changes at cuts and bed runs starting/stopping glide over at least this many
+  // seconds instead of jumping (unset = the original behaviour: cuts switch the bed gain instantly and a
+  // bed run ramps over 0.15 s)
+  bedCrossfade: z.number().min(0).max(5).optional(),
   shots: z.array(shotSchema).min(1),
 });
 

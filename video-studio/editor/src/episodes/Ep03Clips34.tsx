@@ -32,6 +32,7 @@ export const Ep03Clips34: React.FC = () => (
       endFadeCurve: "exponential",
       endFadeVideo: true,
       tailBlack: 1.0,
+      bedCrossfade: 1.0,
       shots: [
         {
           id: "s13",

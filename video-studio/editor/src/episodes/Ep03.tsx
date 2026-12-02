@@ -27,10 +27,11 @@ export const Ep03: React.FC = () => (
       bedTrim: 1,
       startFade: 0.6,
       endFade: 2.65,
-      endAt: 87.0,
+      endAt: 88.5,
       endFadeCurve: "exponential",
       endFadeVideo: true,
       tailBlack: 1.0,
+      bedCrossfade: 1.0,
       shots: [
         {
           id: "s01",
@@ -70,11 +71,22 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s03",
-          note: "lost on the rail with the Mosskin, birds lift off",
+          note: 'lost on the rail with the Mosskin, birds lift off; a Mosskin grunts a content "hm" as Tac settles (1.2 s), the birds take off (1.55 s)',
           video: "episodes/ep03/drafts/v2/silent/03.mp4",
           bed: "episodes/ep03/sound/stems/bed-still-water.wav",
           bedGain: 0.35,
-          sfx: [],
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s03-mosskin-grunt.wav",
+              at: 1.2,
+              gain: 0.5,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s03-birds-takeoff.wav",
+              at: 1.55,
+              gain: 0.45,
+            },
+          ],
           next: {
             type: "fade",
             seconds: 0.5,
@@ -115,7 +127,7 @@ export const Ep03: React.FC = () => (
           note: "the guardian in the distance",
           video: "episodes/ep03/drafts/v2/silent/06.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.6,
+          bedGain: 0.36,
           sfx: [],
           next: {
             type: "cut",
@@ -127,7 +139,7 @@ export const Ep03: React.FC = () => (
           note: "beside the guardian, it towers over him",
           video: "episodes/ep03/drafts/v2/silent/07.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.6,
+          bedGain: 0.36,
           sfx: [],
           next: {
             type: "cut",
@@ -138,13 +150,13 @@ export const Ep03: React.FC = () => (
           id: "s08",
           note: "eyes light at ~5.5 s; the jungle drains to silence first; the omen (double bass, from Bostjan's reference) enters 2 s before the eyes and plays on into shot 9; eyes-ignite (v1 glass tone, lands 5.5 s) is a muted alternate",
           video: "episodes/ep03/drafts/v2/silent/08.mp4",
-          bed: null,
+          bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s08-jungle-drain.wav",
               at: 0,
-              gain: 0.8,
+              gain: 0.5,
             },
             {
               file: "episodes/ep03/sound/stems/s08-omen-double-bass.wav",
@@ -166,13 +178,13 @@ export const Ep03: React.FC = () => (
           id: "s09",
           note: "carefree stroll under the omen; the rustle at 5.75 s, Tac startles ~6.0 s; cut on it",
           video: "episodes/ep03/drafts/v2/silent/09.mp4",
-          bed: null,
+          bed: "episodes/ep03/sound/stems/bed-jungle.wav",
           bedGain: 0,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s09-jungle-creep.wav",
               at: 0,
-              gain: 0.6,
+              gain: 0.4,
             },
             {
               file: "episodes/ep03/sound/stems/s09-bush-rustle.wav",
@@ -190,7 +202,7 @@ export const Ep03: React.FC = () => (
           note: "the thicket keeps stirring (rustle-1..5, one per leaf flick: sync each to the picture), held-breath heartbeat; the biggest rustle peaks on the cut",
           video: "episodes/ep03/drafts/v2/silent/10.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.12,
+          bedGain: 0.07,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s10-rustle-3.wav",
@@ -238,7 +250,7 @@ export const Ep03: React.FC = () => (
           note: "the rustle was the peafowl: feather rattle, relief, birds back (three calls)",
           video: "episodes/ep03/drafts/v2/silent/11.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.45,
+          bedGain: 0.27,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s11-feather-rattle.wav",
@@ -271,7 +283,7 @@ export const Ep03: React.FC = () => (
           note: "Tac's reaction: the forest hushes, a far growl, ears drop; the drum's swell starts here, its hit lands mid-whip",
           video: "episodes/ep03/drafts/v2/silent/11b.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.15,
+          bedGain: 0.09,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s11b-growl-far.wav",
@@ -296,29 +308,29 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s12",
-          note: "the leopard's stare; roar at 1:24 (the recorded leopard; its attack is 0.1 s into the file); exponential fade to black by 1:27 (endAt), outcome unknown; muted alternates: the earlier recorded roar, the synthesized roar, the snarl-hiss",
+          note: "the leopard's stare; the stare held 1.5 s longer (3 Dec), roar at 1:25.5 (the recorded leopard; its attack is 0.1 s into the file); exponential fade to black by 1:28.5 (endAt), outcome unknown; muted alternates: the earlier recorded roar, the synthesized roar, the snarl-hiss",
           video: "episodes/ep03/drafts/v2/silent/12.mp4",
           bed: "episodes/ep03/sound/stems/bed-jungle.wav",
-          bedGain: 0.06,
+          bedGain: 0.04,
           sfx: [
             {
-              file: "episodes/ep03/sound/stems/s12-heartbeat.wav",
+              file: "episodes/ep03/sound/stems/s12-heartbeat-long.wav",
               at: 0.6,
               gain: 0.7,
             },
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar.wav",
-              at: 1.02,
+              at: 2.52,
               gain: 1.0,
             },
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar-alt.wav",
-              at: 0.88,
+              at: 2.38,
               gain: 0,
             },
             {
               file: "episodes/ep03/sound/stems/s12-roar.wav",
-              at: 1.12,
+              at: 2.62,
               gain: 0,
             },
             {

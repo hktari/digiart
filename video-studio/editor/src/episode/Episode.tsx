@@ -66,23 +66,32 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
     return clamp01((Math.exp(-k * q) - Math.exp(-k)) / (1 - Math.exp(-k)));
   };
 
-  // bed gain at an absolute frame: the gain of the shot on screen, crossfaded through transitions
+  // optional smoothing (ep 3): bed changes glide over at least this many frames
+  const xf = Math.round((ep.bedCrossfade ?? 0) * fps);
+
+  // bed gain at an absolute frame: the gain of the shot on screen, crossfaded through transitions.
+  // With bedCrossfade, a boundary shorter than xf (e.g. a cut) crossfades over xf frames centred on it.
   const bedGainAt = (run: BedRun, abs: number) => {
-    for (let i = run.first; i <= run.last; i++) {
+    for (let i = run.first; i < run.last; i++) {
       const end = tl.starts[i] + tl.frames[i];
-      if (abs < end) {
-        const nextStart = i < run.last ? tl.starts[i + 1] : Infinity;
-        if (abs >= nextStart) {
-          const k = (abs - nextStart) / Math.max(1, end - nextStart);
-          return shots[i].bedGain * (1 - k) + shots[i + 1].bedGain * k;
-        }
-        return shots[i].bedGain;
+      const nextStart = tl.starts[i + 1];
+      let a = nextStart;
+      let b = end;
+      if (b - a < xf) {
+        const c = (a + b) / 2;
+        a = c - xf / 2;
+        b = c + xf / 2;
+      }
+      if (abs < a) return shots[i].bedGain;
+      if (abs < b) {
+        const k = (abs - a) / Math.max(1, b - a);
+        return shots[i].bedGain * (1 - k) + shots[i + 1].bedGain * k;
       }
     }
     return shots[run.last].bedGain;
   };
 
-  const minRamp = Math.round(0.15 * fps);
+  const minRamp = Math.max(Math.round(0.15 * fps), xf);
   const rampIn = (run: BedRun) =>
     Math.max(
       minRamp,
@@ -108,7 +117,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
               durationInFrames={tl.frames[i]}
               name={shot.id}
               style={{
-                scale: 0.972
+                scale: 0.972,
               }}
             >
               <Video
