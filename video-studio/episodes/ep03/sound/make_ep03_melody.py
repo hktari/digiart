@@ -8,7 +8,7 @@ running down the cables answer with its notes as falling glassy ticks. Two audit
     uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_melody.py
 
 Wind chimes (tuned to the same scale) ring under the dusk half; auditions/15-wind-chimes.wav has them alone\nacross shots 13-15.\n\nWrites auditions/13-melody-a.wav, 14-melody-b.wav (about -18 LUFS, for auditioning) and
-preview/shots15-16-melody-{a,b}.mp4 (the drafts joined with a 1 s fade, the melody under them).
+preview/shots15-16-melody-{a,b}.mp4 (the drafts joined with a 1 s fade, the melody under them).\nWith --stems: melody B (dusk, night), the drone and the chimes as editor stems in stems/.
 """
 
 from __future__ import annotations
@@ -140,7 +140,28 @@ def chimes_audition():
     print("wrote auditions/15-wind-chimes.wav")
 
 
+def stems():
+    """Melody B and the chimes as separate stems for the editor (composition Ep03Clips34), peak-normalised like
+    export_stems.py; levels are set in the composition. Night stem 0 = the start of shot 16 (after the fade)."""
+    from export_stems import save
+
+    dusk = np.zeros((n(NIGHT + 4.0), 2))
+    for at, f, v in DUSK:
+        place(dusk, pan(glass(f, v), -0.1 + 0.2 * (f > D5)) * 0.35, at)
+    save("s15-melody-dusk.wav", reverb(dusk, 3.2, 0.35, 5000))
+    night = np.zeros((n(7.29 + 3.0), 2))
+    for at, f, v in NIGHT_MOTIF:
+        place(night, pan(glass(f, v), 0.15) * 0.25, at)
+        place(night, pixel_ticks(f) * 0.5, at + 0.45)
+    save("s16-melody-night.wav", reverb(night, 3.2, 0.35, 5000))
+    save("s15-drone.wav", fade(drone(TOTAL + 2.0), 2.0, 2.5))
+    save("s13-wind-chimes.wav", fade(wind_chimes(21.0, [(0.5, 0.6), (6.0, 0.3), (10.5, 0.8), (16.0, 0.4)]), 0.0, 2.0))
+
+
 def main():
+    if "--stems" in sys.argv:
+        stems()
+        return
     chimes_audition()
     for kind, name in (("a", "13-melody-a"), ("b", "14-melody-b")):
         x = build(kind)

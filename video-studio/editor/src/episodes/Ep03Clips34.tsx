@@ -1,0 +1,146 @@
+import { Composition } from "remotion";
+import { EpisodeComp } from "../episode/Episode";
+import { episodeSchema } from "../episode/schema";
+import { calculateEpisodeMetadata } from "../episode/timeline";
+
+// Ep 3, clips 3 + 4 (shots 13-19: the Sleeping Temple, the tower window, the Sleeping Town, the Dreamers' room).
+// Kept apart from Ep03 (clips 1 + 1b) while that one is being edited in Studio. Video = the 480p silent drafts
+// (drafts/v2/silent), scaled up. Sound so far: wind chimes (13-15) and melody B over the window (15 -> 16), each
+// a stem from episodes/ep03/sound/make_ep03_melody.py --stems; beds and the other cues are still to come
+// (plan in episodes/ep03/sound/CUES.md).
+//
+// defaultProps stays a plain inline literal so Remotion Studio can save edits from the props panel
+// back into this file. Don't replace it with helpers or imports.
+export const Ep03Clips34: React.FC = () => (
+  <Composition
+    id="Ep03Clips34"
+    component={EpisodeComp}
+    schema={episodeSchema}
+    calculateMetadata={calculateEpisodeMetadata}
+    durationInFrames={1}
+    fps={24}
+    width={1080}
+    height={1920}
+    defaultProps={{
+      width: 1080,
+      height: 1920,
+      fps: 24,
+      bedTrim: 1,
+      startFade: 0.6,
+      endFade: 1.5,
+      endAt: null,
+      endFadeCurve: "exponential",
+      endFadeVideo: true,
+      tailBlack: 1.0,
+      shots: [
+        {
+          id: "s13",
+          note: "Tac climbs the naga stair to the Sleeping Temple; wind chimes from here through 15",
+          video: "episodes/ep03/drafts/v2/silent/13.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s13-wind-chimes.wav",
+              at: 0.5,
+              gain: 0.25,
+            },
+          ],
+          next: {
+            type: "fade",
+            seconds: 0.5,
+          },
+        },
+        {
+          id: "s14",
+          note: "climbs the cable; the camera turns to him",
+          video: "episodes/ep03/drafts/v2/silent/14.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [],
+          next: {
+            type: "fade",
+            seconds: 0.5,
+          },
+        },
+        {
+          id: "s15",
+          note: "the tower window at dusk: melody B (glass) starts, the drone under 15-16",
+          video: "episodes/ep03/drafts/v2/silent/15.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s15-melody-dusk.wav",
+              at: 0,
+              gain: 0.5,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s15-drone.wav",
+              at: 0,
+              gain: 0.15,
+            },
+          ],
+          next: {
+            type: "fade",
+            seconds: 1.0,
+          },
+        },
+        {
+          id: "s16",
+          note: "same framing at night: the motif an octave up, the pixels answer down the cables",
+          video: "episodes/ep03/drafts/v2/silent/16.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s16-melody-night.wav",
+              at: 0,
+              gain: 0.5,
+            },
+          ],
+          next: {
+            type: "fadeblack",
+            seconds: 1.0,
+          },
+        },
+        {
+          id: "s17",
+          note: "the lane into the Sleeping Town",
+          video: "episodes/ep03/drafts/v2/silent/17.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [],
+          next: {
+            type: "fade",
+            seconds: 0.5,
+          },
+        },
+        {
+          id: "s18",
+          note: "the Dreamers' room; only the rack camera moves (redraft pending)",
+          video: "episodes/ep03/drafts/v2/silent/18.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [],
+          next: {
+            type: "cut",
+            seconds: 0,
+          },
+        },
+        {
+          id: "s19",
+          note: "the pixel races into the Dreamer's helmet; fade to black (end card to come)",
+          video: "episodes/ep03/drafts/v2/silent/19.mp4",
+          bed: null,
+          bedGain: 0,
+          sfx: [],
+          next: {
+            type: "cut",
+            seconds: 0,
+          },
+        },
+      ],
+    }}
+  />
+);
