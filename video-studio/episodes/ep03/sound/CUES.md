@@ -18,3 +18,15 @@ All synthesized in `make_ep03_sounds.py` (reuses the ep 2 building blocks); no m
 | 04 | stroll-rustle-shot9 | 9 → 10 | In context: calm stroll; the rustle at 4.6 s, the insects drop away; cut to shot 10 on the sound. |
 
 Timings follow the 8 s / 6 s shot lengths; they get re-synced to the motion drafts once those exist.
+
+## Clips 3-4 (shots 13-19) — plan, 2 Dec
+
+Beds per place: 13-15 thinner, airier jungle at dusk (wind on stone, far birds; stone room tone in the window) with **wind chimes** (serene temple places); 16 crickets through the fade, a faint glassy shimmer from the pixels; 17 night crickets, drips, the cyan doorway's hum growing as Tac nears it; 18-19 near silence in the Dreamers' room (server hum, slow fans, a drip).
+Cues: 13 paw steps on stone; 14 cable creak, the camera's servo turn and focus click on his glance; 15 a tiny tone on each spire blink; 16 the pixel stream as falling glass ticks; 17 steps on wet flagstones; 18 the rack camera's servo and blink beep (needs the redraft), held breath; 19 a rising zip up the cable, a soft electric bloom + low thump on the flare; end card: Tac's chime (brand/mascot/sound/chime.wav). Open: the ending's mood (eerie vs wonder).
+**Melody in 15 -> 16** (the one quiet stretch, ~14 s with the fade): the "signal" motif over the dusk window, answered after the fade to night by the pixels as falling glass ticks on its notes. `make_ep03_melody.py`.
+
+| # | File | Shot | What |
+| --- | --- | --- | --- |
+| 13 | melody-a | 15 -> 16 | **A, wooden**: ranat-like wooden xylophone, D major pentatonic, a slow open question at dusk; at night the motif an octave up in glass, each note answered by falling pixel ticks; a very quiet D/A drone swelling at night; tuned wind chimes under the dusk half. Preview: preview/shots15-16-melody-a.mp4. |
+| 14 | melody-b | 15 -> 16 | **B, glass**: the same, the dusk motif in cold celesta-like glass too. Preview: preview/shots15-16-melody-b.mp4. |
+| 15 | wind-chimes | 13-15 | Temple wind chimes alone, ~21 s: four gusts of 3-7 strikes on metal tubes tuned to the melody's scale (an octave up), spread across the stereo field. |

@@ -8,3 +8,5 @@ Put this sentence in every keyframe prompt with Tac, and pass tac-sheet-hero.png
 
 UPDATE 29 Nov (Boštjan): the sheet's small dark dot eyes can't carry the expressions we need. Replacement, APPROVED 29 Nov, see world/characters/tac-expressions-v1.jpg:
 medium-sized almond eyes, a warm dark-brown iris with a large dark pupil, one bright catchlight; a thin sliver of white only when the eyes open wide (scared, startled). Emotion comes from lids, brows, ears, mouth and whiskers; the eye colour never changes (no purple, amber, red). Pass tac-sheet-hero.png and tac-expressions-v1.jpg as references.
+
+Drafts, 2 Dec: leave the eye line OUT of motion prompts when Tac is seen from behind. In draft 18 (v2) the eye line made the model turn his head into profile mid-shot to show a large glossy eye, redrawing his ear and crown. For back views say instead that his head stays facing away and his face and eyes stay hidden.
