@@ -10,8 +10,8 @@ Sections: 0:00-0:23 soft pad intro (melody, no bass or drums); 0:23-0:56 melody 
 Expects the source at sources/starlight-whiskers-glitch-warp-edit.wav (media is not in git; it is in the
 Drive backup). Writes stems/ (peak-normalised like export_stems.py; levels live in Ep03Clips34):
   s01-theme-intro.wav   0:00-0:11, faded out over the last 3 s: the episode's opening, shot 1 into the tease
-  s15-theme-window.wav  0:00-0:14.5, the soft opening, faded out over the last 1.5 s: shots 15 -> 16
-  s19-theme-outro.wav   2:37.0 to the end; its last hit (10.98 s in) lands on the end card
+  s15-theme-window.wav  0:00-0:11, the soft opening, faded out over the last 2 s: shots 15 -> 16 (3 s fade), into the black
+  s19-theme-outro.wav   2:37.0 to the end, a slow 5 s fade-in; its last hit (10.98 s in) lands on the end card
 """
 
 from __future__ import annotations
@@ -31,8 +31,8 @@ OUTRO_HIT = 167.98 - OUTRO_START  # 10.98 s into the outro stem
 
 def main():
     save("s01-theme-intro.wav", fade(load_source(THEME, 0.0, 11.0), 0.05, 3.0), 0.8)
-    save("s15-theme-window.wav", fade(load_source(THEME, 0.0, 14.5), 0.05, 1.5), 0.8)
-    save("s19-theme-outro.wav", fade(load_source(THEME, OUTRO_START, 174.47), 0.3, 0.5), 0.8)
+    save("s15-theme-window.wav", fade(load_source(THEME, 0.0, 11.0), 0.05, 2.0), 0.8)
+    save("s19-theme-outro.wav", fade(load_source(THEME, OUTRO_START, 174.47), 5.0, 0.5), 0.8)
 
 
 if __name__ == "__main__":

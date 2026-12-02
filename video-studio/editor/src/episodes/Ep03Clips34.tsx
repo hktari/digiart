@@ -65,7 +65,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s15",
-          note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:14.5) over 15 -> 16, fading into the black; melody B and its drone kept muted",
+          note: "the tower window at dusk: the series theme's soft opening (Starlight Whiskers 0:00-0:11) over 15 -> 16, fading into the black; dusk turns to night in a slow 3 s fade; melody B and its drone kept muted",
           video: "episodes/ep03/drafts/v2/silent/15.mp4",
           bed: null,
           bedGain: 0,
@@ -88,7 +88,7 @@ export const Ep03Clips34: React.FC = () => (
           ],
           next: {
             type: "fade",
-            seconds: 1.0,
+            seconds: 3,
           },
         },
         {
@@ -189,7 +189,7 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s18c",
-          note: "Tac tries to reach a Dreamer: touches its hand, waits, ears droop; it never notices. The theme's outro (2:37 on) starts at 3.1 s as he gives up, alone with his thoughts; its last hit lands as the end card comes out of the black",
+          note: "Tac tries to reach a Dreamer: touches its hand, waits, ears droop; it never notices. The theme's outro (2:37 on) creeps in from 3.1 s (5 s fade-in, low) as he gives up, alone with his thoughts; its last hit lands as the end card comes out of the black",
           video: "episodes/ep03/drafts/v2/silent/18c.mp4",
           bed: "episodes/ep03/sound/stems/bed-dreamers-room.wav",
           bedGain: 0.5,
@@ -197,7 +197,7 @@ export const Ep03Clips34: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s19-theme-outro.wav",
               at: 3.1,
-              gain: 0.6,
+              gain: 0.35,
             },
           ],
           next: {

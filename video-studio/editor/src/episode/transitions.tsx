@@ -11,6 +11,9 @@ import type { Transition } from "./schema";
 type NoProps = Record<string, never>;
 
 // Dip to black: the old shot fades out over the first half, the new one in over the second.
+// No black background of its own: TransitionSeries keeps a shot wrapped in its exit presentation for
+// the shot's whole length, so an opaque layer here covered the PREVIOUS shot during a fade into this
+// one (15 -> 16 went black, 2 Dec). The episode root is already black, which is what shows through.
 const FadeBlack: React.FC<TransitionPresentationComponentProps<NoProps>> = ({
   children,
   presentationDirection,
@@ -20,11 +23,7 @@ const FadeBlack: React.FC<TransitionPresentationComponentProps<NoProps>> = ({
     presentationDirection === "exiting"
       ? Math.max(0, 1 - 2 * p)
       : Math.max(0, 2 * p - 1);
-  return (
-    <AbsoluteFill style={{ backgroundColor: "black" }}>
-      <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>
-    </AbsoluteFill>
-  );
+  return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
 };
 
 // Ep 1's slide (frames at 0:43.0): the next shot rises from the bottom as a card rotated ~3 deg
