@@ -118,11 +118,37 @@ export const Ep03Clips34: React.FC = () => (
         },
         {
           id: "s18",
-          note: "the Dreamers' room; only the rack camera moves (redraft pending)",
+          note: "the Dreamers' room, scary with a tragic undertone: room tone (hum, fans), the Dreamers breathing in near unison, a low cello lament D3 -> C#3 grinding on the drone (rings into 19), the rack camera's servo + beep (~5 s, re-sync after the redraft), a sub swell into the cut",
           video: "episodes/ep03/drafts/v2/silent/18.mp4",
           bed: null,
           bedGain: 0,
-          sfx: [],
+          sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s18-room-tone.wav",
+              at: 0,
+              gain: 0.5,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s18-dreamers-breath.wav",
+              at: 0.4,
+              gain: 0.45,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s18-lament.wav",
+              at: 0,
+              gain: 0.6,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s18-camera-servo.wav",
+              at: 5.0,
+              gain: 0.5,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s18-sub-swell.wav",
+              at: 5.2,
+              gain: 0.6,
+            },
+          ],
           next: {
             type: "cut",
             seconds: 0,

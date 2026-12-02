@@ -30,3 +30,9 @@ Cues: 13 paw steps on stone; 14 cable creak, the camera's servo turn and focus c
 | 13 | melody-a | 15 -> 16 | **A, wooden**: ranat-like wooden xylophone, D major pentatonic, a slow open question at dusk; at night the motif an octave up in glass, each note answered by falling pixel ticks; a very quiet D/A drone swelling at night; tuned wind chimes under the dusk half. Preview: preview/shots15-16-melody-a.mp4. |
 | 14 | melody-b | 15 -> 16 | **B, glass**: the same, the dusk motif in cold celesta-like glass too. Preview: preview/shots15-16-melody-b.mp4. |
 | 15 | wind-chimes | 13-15 | Temple wind chimes alone, ~21 s: four gusts of 3-7 strikes on metal tubes tuned to the melody's scale (an octave up), spread across the stereo field. |
+
+**Shot 18, the Dreamers' room** (scary, with a serious, tragic undertone; Boštjan 2 Dec): stillness that is slightly wrong, something human inside the machines. `make_ep03_room.py`, stems s18-*, cues in Ep03Clips34.
+
+| # | File | Shot | What |
+| --- | --- | --- | --- |
+| 16 | dreamers-room | 18 (-> 19) | Rough mix of the five stems: room tone (60 Hz hum and harmonics, slow fans, a thin whine); three Dreamers breathing through their helmets in near unison, a little out of step; a low bowed cello entering on D3 at 1 s and sliding down to C#3 against a D drone so they grind, ringing on into 19; the rack camera's servo whine, click and one soft beep (~5 s, re-sync after the redraft); a slow sub swell into the cut. |

@@ -1,0 +1,132 @@
+"""Ep 3 shot 18 (the Dreamers' room): scary, with a serious, tragic undertone.
+
+Stillness that is slightly wrong, and something human inside the machines:
+  s18-room-tone      server hum and slow fans, the only things running (the doorway hum of 17 is gone)
+  s18-dreamers-breath three Dreamers breathing through their helmets, slow, near unison, a little out of step
+  s18-lament         a low bowed cello: D3, sliding down to C#3 against the drone's D, so the two grind; it rings
+                     on into shot 19
+  s18-camera-servo   the rack camera turning to Tac: servo whine, a click, one soft beep (timed to draft 18, ~5 s)
+  s18-sub-swell      a slow low swell under the cut to 19
+
+    uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_room.py
+
+Writes the stems to stems/ (peak-normalised like export_stems.py; levels and timings live in the editor
+composition Ep03Clips34) and auditions/16-dreamers-room.wav, a rough mix of all five for listening alone.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.io import wavfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from export_stems import save  # noqa: E402
+from make_ep03_sounds import SR, bowed_curve, bp, e2, fade, glide, grain, lp, n, noise, pan, place, reverb, t  # noqa: E402
+
+RNG = np.random.default_rng(18)
+SHOT = 8.0
+
+
+def room_tone(sec=SHOT + 1.0):
+    """Mains hum (60 Hz and harmonics, slightly unsteady), a fan's broadband whoosh with slow blade beating,
+    a thin electrical whine. Low, close, constant."""
+    tt = t(sec)
+    wob = 1 + 0.002 * np.sin(2 * np.pi * 0.3 * tt)
+    hum = sum(a * np.sin(2 * np.pi * 60 * k * wob * tt) for k, a in ((1, 1.0), (2, 0.5), (3, 0.25), (5, 0.1)))
+    fan = lp(noise(sec, 2), 900) * (0.75 + 0.25 * np.sin(2 * np.pi * 7.3 * tt))[:, None]
+    whine = np.sin(2 * np.pi * 7400 * tt) * 0.02
+    x = pan(hum * 0.25 + whine, 0) + fan * 0.5
+    return fade(reverb(x, 1.2, 0.15, 3000), 0.6, 0.8)
+
+
+def breath(sec, period=5.2, offset=0.0):
+    """One helmeted breath cycle repeated: a filtered inhale hiss (2 s), a slower exhale (2.6 s) with a faint
+    valve tick, muffled as if behind a visor."""
+    x = np.zeros(n(sec))
+    at = offset
+    while at < sec:
+        for d, lo, hi, lvl, shape in ((2.0, 400, 2200, 1.0, 1.2), (2.6, 250, 1500, 0.8, 0.8)):
+            k = n(d)
+            seg = bp(RNG.standard_normal(k), lo, hi) * np.sin(np.pi * np.linspace(0, 1, k)) ** shape * lvl
+            if at < sec:
+                place(x, seg, at)
+            at += d
+        if at - 0.05 < sec:
+            place(x, lp(grain(0.02, 800, 3000), 2500) * 0.15, at - 0.05)  # valve tick
+        at += period - 4.6
+    return lp(x, 1800)
+
+
+def dreamers_breath(sec=SHOT + 4.0):
+    """Three Dreamers in near unison, each a little out of step and in its own place in the room."""
+    x = np.zeros((n(sec), 2))
+    for off, p, lvl in ((0.3, -0.5, 1.0), (0.55, 0.35, 0.8), (0.9, 0.0, 0.6)):
+        place(x, pan(breath(sec, 5.2 + RNG.uniform(-0.1, 0.1), off), p) * lvl, 0.0)
+    return fade(reverb(x, 1.8, 0.3, 2500), 1.0, 1.5)
+
+
+def lament(sec=SHOT + 6.0):
+    """Low bowed cello in a big room: enters on D3 at 1 s, slides down to C#3 (against the D in the drone),
+    swells, then holds and fades into shot 19."""
+    body = sec - 1.0
+    curve = glide([(2.6, 146.8, 146.8), (1.4, 146.8, 138.6), (body - 4.0, 138.6, 138.0)])
+    vc = bowed_curve(curve, attack=1.6, release=3.0, vib=0.004, swell=0.3, tasto=0.5)
+    drone = bowed_curve(glide([(body, 73.4, 73.2)]), attack=2.5, release=3.0, vib=0.002, swell=0.2, tasto=0.9)
+    x = np.zeros((n(sec), 2))
+    place(x, pan(vc, -0.2) * 0.8, 1.0)
+    place(x, pan(drone, 0.2) * 0.35, 0.6)
+    return reverb(x, 4.5, 0.45, 2500)
+
+
+def camera_servo():
+    """A small motor turning (whine rising then settling, gear grit), a mechanical click as it locks on,
+    then one soft, slightly detuned beep."""
+    d = 1.3
+    tt = t(d)
+    f = 900 + 500 * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 0.7
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 0.5
+    grit = bp(RNG.standard_normal(len(tt)), 2000, 6000) * (0.5 + 0.5 * (RNG.random(len(tt)) > 0.7)) * np.sin(np.pi * tt / d)
+    x = np.zeros((n(3.0), 2))
+    place(x, pan(whine * 0.25 + grit * 0.15, 0.55), 0.0)
+    place(x, pan(lp(grain(0.012, 1500, 7000), 6000) * 0.8, 0.55), d)  # click
+    bt = t(0.35)
+    beep = (np.sin(2 * np.pi * 1760 * bt) + 0.4 * np.sin(2 * np.pi * 1767 * bt)) * np.clip(bt / 0.01, 0, 1) * np.exp(-bt / 0.12)
+    place(x, pan(beep * 0.35, 0.55), d + 0.6)
+    return reverb(x, 1.5, 0.25, 6000)
+
+
+def sub_swell(sec=3.0):
+    """A slow low swell (~38 Hz with a little movement) peaking on the cut to 19."""
+    tt = t(sec)
+    x = np.sin(2 * np.pi * (36 + 4 * tt / sec) * tt) * (tt / sec) ** 2.5
+    return fade(pan(x, 0), 0.0, 0.25)
+
+
+def main():
+    stems = {
+        "s18-room-tone.wav": room_tone(),
+        "s18-dreamers-breath.wav": dreamers_breath(),
+        "s18-lament.wav": lament(),
+        "s18-camera-servo.wav": camera_servo(),
+        "s18-sub-swell.wav": sub_swell(),
+    }
+    for name, x in stems.items():
+        save(name, x)
+    # rough audition mix on the shot's own clock (gains as in Ep03Clips34)
+    mix = np.zeros((n(SHOT + 6.0), 2))
+    for name, at, g in (("s18-room-tone.wav", 0.0, 0.5), ("s18-dreamers-breath.wav", 0.4, 0.45),
+                        ("s18-lament.wav", 0.0, 0.6), ("s18-camera-servo.wav", 5.0, 0.5), ("s18-sub-swell.wav", 5.2, 0.6)):
+        x = stems[name] / (np.abs(stems[name]).max() + 1e-9) * 0.7
+        place(mix, x * g, at)
+    loud = e2.METER.integrated_loudness(mix)
+    mix = mix * 10 ** ((-20.0 - loud) / 20)
+    wavfile.write(HERE / "auditions" / "16-dreamers-room.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
+    print("wrote auditions/16-dreamers-room.wav")
+
+
+if __name__ == "__main__":
+    main()
