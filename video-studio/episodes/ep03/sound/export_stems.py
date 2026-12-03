@@ -129,6 +129,68 @@ def shooting_star():
     return e2.reverb(x, 2.0, 0.35, 8000)
 
 
+# ---------- shot 2: the pixel playing in front of Tac (Boštjan, 3 Dec) ----------
+# Tuned to the theme (C# major); same voice as ep 2's pixel flicker: soft bit-crushed squares, airy reverb.
+CS = {"C#5": 554.37, "D#5": 622.25, "F5": 698.46, "G#5": 830.61, "A#5": 932.33,
+      "C#6": 1108.73, "D#6": 1244.51, "F6": 1396.91, "G#6": 1661.22}
+
+
+def pixel_blip(f, d, f_end=None, level=1.0):
+    """One pixel 'bip': a soft bit-crushed square (optionally gliding f -> f_end) with a sine under it."""
+    tt = np.arange(n(d)) / SR
+    fr = np.full(len(tt), float(f)) if f_end is None else f * (f_end / f) ** (tt / d)
+    ph = 2 * np.pi * np.cumsum(fr) / SR
+    sq = np.round(np.sign(np.sin(ph)) * 0.35 * 6) / 6 + np.sin(ph) * 0.5
+    e = np.minimum(1, tt / 0.004) * np.exp(-tt / (d * 0.55))
+    return e2.lp(sq * e, 5500) * level
+
+
+def _pixel_cue(notes, sec, pans, wet=0.45):
+    """notes = [(at, f, d, f_end, level)], pans = (from, to) across the cue; returns reverberant stereo."""
+    x = np.zeros((n(sec), 2))
+    for at, f, d, f_end, lv in notes:
+        p = pans[0] + (pans[1] - pans[0]) * at / sec
+        e2.place(x, pan(pixel_blip(f, d, f_end, lv), p), at)
+    return e2.reverb(x, 1.6, wet, 6000)
+
+
+def pixel_rise():
+    """1.85 s: it pops off the water and climbs to his face, a quick rising glide + three climbing bips."""
+    return _pixel_cue([(0.0, CS["C#5"], 0.35, CS["G#6"], 0.8),
+                       (0.42, CS["F5"], 0.07, None, 0.55), (0.56, CS["G#5"], 0.07, None, 0.55),
+                       (0.70, CS["C#6"], 0.10, None, 0.6)], 1.4, (-0.05, -0.3))
+
+
+def pixel_swoop():
+    """3.0 s: the swoop across his face (left -> right), a fast run up the scale ending on a little flourish."""
+    run = ["C#5", "D#5", "F5", "G#5", "A#5", "C#6", "D#6", "F6"]
+    notes = [(0.05 + i * 0.045, CS[k], 0.06, None, 0.45 + 0.04 * i) for i, k in enumerate(run)]
+    notes += [(0.45, CS["G#6"], 0.12, CS["C#6"], 0.6)]
+    return _pixel_cue(notes, 1.1, (-0.35, 0.35))
+
+
+def pixel_hover():
+    """3.75 s: hanging in front of his nose, a curious chatter (bip-bip ... bi-dip?) with a faint shimmer under it."""
+    x = _pixel_cue([(0.0, CS["G#5"], 0.06, None, 0.5), (0.14, CS["G#5"], 0.06, None, 0.45),
+                    (0.55, CS["C#6"], 0.05, None, 0.5), (0.63, CS["D#6"], 0.05, None, 0.5),
+                    (0.71, CS["F6"], 0.16, CS["G#6"], 0.55)], 1.5, (0.2, 0.2), wet=0.4)
+    tt = np.arange(len(x)) / SR
+    sh = np.sin(2 * np.pi * CS["C#6"] * 2 * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * tt))
+    sh *= np.sin(np.pi * np.minimum(1, tt / 1.2)) ** 2 * 0.05
+    return x + pan(e2.lp(sh, 4000), 0.2)
+
+
+def pixel_descend():
+    """4.9 s: it drifts down past his paw toward the water, a slowing fall down the scale (hands over to the plip)."""
+    fall = ["C#6", "A#5", "G#5", "F5", "D#5", "C#5"]
+    notes, at = [], 0.0
+    for i, k in enumerate(fall):
+        notes.append((at, CS[k], 0.08 + 0.02 * i, None, 0.55 - 0.05 * i))
+        at += 0.22 + 0.06 * i
+    notes.append((at + 0.05, CS["C#5"], 0.45, CS["C#5"] / 2, 0.3))
+    return _pixel_cue(notes, at + 1.2, (0.15, 0.0))
+
+
 def main():
     # beds (loop seamlessly in the editor)
     save("bed-jungle.wav", e2.loop_seam(s3.jungle_bed(32.0), 2.0), 0.5)
@@ -198,6 +260,11 @@ def main():
     save("s14-camera-servo.wav", camera14())
     save("bed-temple-dusk.wav", bed_temple_dusk(), 0.5)
     save("s16-shooting-star.wav", shooting_star())
+    # shot 2 (Boštjan, 3 Dec): the pixel playing in front of Tac, one cue per move (tracked from the draft)
+    save("s02-pixel-rise.wav", pixel_rise(), 0.6)
+    save("s02-pixel-swoop.wav", pixel_swoop(), 0.6)
+    save("s02-pixel-hover.wav", pixel_hover(), 0.6)
+    save("s02-pixel-descend.wav", pixel_descend(), 0.6)
 
 
 if __name__ == "__main__":

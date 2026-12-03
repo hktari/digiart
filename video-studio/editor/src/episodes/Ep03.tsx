@@ -53,11 +53,31 @@ export const Ep03: React.FC = () => (
         },
         {
           id: "s02",
-          note: "the tease: surface -> overhead -> under (two joined halves); plip as it slips under",
+          note: "the tease: surface -> overhead -> under (two joined halves); the pixel's moves each get a cue (tracked from the draft): pops up 1.85, swoops across his face 3.0, hovers at his nose 3.75, drifts down 4.9; plip as it slips under",
           video: "episodes/ep03/drafts/v2/silent/02.mp4",
           bed: "episodes/ep03/sound/stems/bed-still-water.wav",
           bedGain: 0.35,
           sfx: [
+            {
+              file: "episodes/ep03/sound/stems/s02-pixel-rise.wav",
+              at: 1.85,
+              gain: 0.35,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s02-pixel-swoop.wav",
+              at: 3.0,
+              gain: 0.35,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s02-pixel-hover.wav",
+              at: 3.75,
+              gain: 0.3,
+            },
+            {
+              file: "episodes/ep03/sound/stems/s02-pixel-descend.wav",
+              at: 4.9,
+              gain: 0.3,
+            },
             {
               file: "episodes/ep03/sound/stems/s02-pixel-plip.wav",
               at: 7.6,
