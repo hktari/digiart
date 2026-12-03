@@ -8,7 +8,7 @@ Sections: 0:00-0:23 soft pad intro (melody, no bass or drums); 0:23-0:56 melody 
     uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_theme.py
 
 Expects the source at sources/starlight-whiskers-glitch-warp-edit.wav (media is not in git; it is in the
-Drive backup). Writes stems/ (peak-normalised like export_stems.py; levels live in Ep03Clips34):
+Drive backup). Writes stems/ (peak-normalised like export_stems.py; levels live in Ep03):
   s01-theme-intro.wav   0:00-0:11, faded out over the last 3 s: the episode's opening, shot 1 into the tease
   s15-theme-window.wav  0:00-0:23.5, the soft opening, ending on its own wind-down (3 s fade) before the glitch section enters at 0:23.75: shots 15 -> 16, before the black
   s19-theme-outro.wav   2:37.0 to the end, a slow 5 s fade-in; its last hit (10.98 s in) lands on the end card

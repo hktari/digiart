@@ -15,12 +15,18 @@ type BedRun = {
 };
 
 // Consecutive shots with the same bed play as one continuous loop, so cuts don't dip the bed.
+// A fadeout transition always ends the run (the bed fades with the chapter).
 const bedRuns = (ep: EpisodeProps, tl: Timeline): BedRun[] => {
   const runs: BedRun[] = [];
   ep.shots.forEach((shot, i) => {
     const prev = runs[runs.length - 1];
     if (!shot.bed) return;
-    if (prev && prev.file === shot.bed && prev.last === i - 1) {
+    if (
+      prev &&
+      prev.file === shot.bed &&
+      prev.last === i - 1 &&
+      ep.shots[i - 1].next.type !== "fadeout"
+    ) {
       prev.last = i;
       prev.to = tl.starts[i] + tl.frames[i];
     } else {
@@ -37,6 +43,41 @@ const bedRuns = (ep: EpisodeProps, tl: Timeline): BedRun[] => {
 };
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+// exponential fade shape: x = 1 before the fade .. 0 at its end; steep at first, then a long tail (linear in dB)
+const expCurve = (x: number) => {
+  const k = 4.5;
+  const q = 1 - clamp01(x);
+  return clamp01((Math.exp(-k * q) - Math.exp(-k)) / (1 - Math.exp(-k)));
+};
+
+// a fadeout transition after shot i: fade over [from, end), silent black until next, picture fades in to next + fadeIn
+type ChapterFade = {
+  i: number;
+  from: number;
+  end: number;
+  next: number;
+  fadeIn: number;
+};
+
+// black overlay for chapter fades inside the episode
+const ChapterBlack: React.FC<{ fades: ChapterFade[] }> = ({ fades }) => {
+  const frame = useCurrentFrame();
+  let o = 0;
+  for (const c of fades) {
+    if (frame >= c.from && frame < c.end)
+      o = Math.max(
+        o,
+        1 - expCurve((c.end - frame) / Math.max(1, c.end - c.from)),
+      );
+    else if (frame >= c.end && frame < c.next) o = 1;
+    else if (frame >= c.next && frame < c.next + c.fadeIn)
+      o = Math.max(o, 1 - (frame - c.next) / c.fadeIn);
+  }
+  return o > 0 ? (
+    <AbsoluteFill style={{ backgroundColor: "black", opacity: o }} />
+  ) : null;
+};
 
 // black overlay that follows the end fade (picture fades with the sound)
 const EndBlack: React.FC<{ endFade: (abs: number) => number }> = ({
@@ -61,11 +102,36 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
   const contentEnd = tl.contentEnd ?? tl.total;
   const endFade = (abs: number) => {
     const x = clamp01((contentEnd - abs) / endFadeFrames); // 1 before the fade, 0 at contentEnd
-    if (ep.endFadeCurve !== "exponential") return x;
-    const k = 4.5;
-    const q = 1 - x;
-    return clamp01((Math.exp(-k * q) - Math.exp(-k)) / (1 - Math.exp(-k)));
+    return ep.endFadeCurve === "exponential" ? expCurve(x) : x;
   };
+
+  // chapter fades (fadeout transitions): every sound of shot i or earlier fades with the picture and stays silent
+  const chapters: ChapterFade[] = shots.flatMap((shot, i) => {
+    if (i >= shots.length - 1 || shot.next.type !== "fadeout") return [];
+    const end = tl.starts[i] + tl.frames[i];
+    return [
+      {
+        i,
+        from:
+          end -
+          Math.min(
+            tl.frames[i],
+            Math.max(1, Math.round(shot.next.seconds * fps)),
+          ),
+        end,
+        next: tl.starts[i + 1],
+        fadeIn: Math.max(1, Math.round((shot.next.fadeIn ?? 0) * fps)),
+      },
+    ];
+  });
+  const chapterGain = (shotIndex: number, abs: number) =>
+    chapters.reduce(
+      (g, c) =>
+        c.i < shotIndex
+          ? g
+          : g * expCurve((c.end - abs) / Math.max(1, c.end - c.from)),
+      1,
+    );
 
   // optional smoothing (ep 3): bed changes glide over at least this many frames
   const xf = Math.round((ep.bedCrossfade ?? 0) * fps);
@@ -105,7 +171,9 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
       minRamp,
       run.last === shots.length - 1
         ? endFadeFrames
-        : tl.transitionFrames[run.last],
+        : shots[run.last].next.type === "fadeout"
+          ? Math.round(shots[run.last].next.seconds * fps)
+          : tl.transitionFrames[run.last],
     );
 
   return (
@@ -130,6 +198,18 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
               {shot.fx?.length ? <ShotFx fx={shot.fx} fps={fps} /> : null}
             </TransitionSeries.Sequence>,
           ];
+          const gap = tl.gapFrames?.[i] ?? 0;
+          if (gap > 0) {
+            items.push(
+              <TransitionSeries.Sequence
+                key={`${shot.id}-hold`}
+                durationInFrames={gap}
+                name={`${shot.id} hold`}
+              >
+                <AbsoluteFill style={{ backgroundColor: "black" }} />
+              </TransitionSeries.Sequence>,
+            );
+          }
           const t = tl.transitionFrames[i];
           if (i < shots.length - 1 && t > 0) {
             items.push(
@@ -144,6 +224,7 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
         })}
       </TransitionSeries>
 
+      {chapters.length ? <ChapterBlack fades={chapters} /> : null}
       {ep.endFadeVideo ? <EndBlack endFade={endFade} /> : null}
 
       {bedRuns(ep, tl).map((run) => {
@@ -168,7 +249,8 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
                   clamp01(ramp) *
                   bedGainAt(run, abs) *
                   ep.bedTrim *
-                  endFade(abs)
+                  endFade(abs) *
+                  chapterGain(run.last, abs)
                 );
               }}
             />
@@ -189,7 +271,9 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
             >
               <Audio
                 src={staticFile(s.file)}
-                volume={(f) => s.gain * endFade(from + f)}
+                volume={(f) =>
+                  s.gain * endFade(from + f) * chapterGain(i, from + f)
+                }
               />
             </Sequence>
           );

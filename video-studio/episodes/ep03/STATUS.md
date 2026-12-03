@@ -291,6 +291,12 @@ Spend: 2 drafts, 14 s ≈ $0.23.
 Per Boštjan: Tac's eyes in shot 1 did not match the character design, and the pixel left the frame after him. New keyframes: s01-start-v4 (eye standard; the pixel about a third of the frame ahead over the water), s01-end-v5 (the pixel already gone off the right edge) -> s01-end-v6 (the edge eye fixed: v5 came out large, round and amber). Redraft 01 first -> last frame, 7 s; old draft kept as silent/01-c.mp4. The pixel now leads from a distance and leaves the frame at ~4.5 s; Tac reaches the edge at the end; his eyes stay dark-brown almond through the walk.
 Spend: 3 images + 1 draft ≈ $0.27.
 
+## 2026-12-03 — shot 2 pixel sounds; one composition for the whole episode
+
+Shot 2: four new cues for the pixel playing in front of Tac (rise 1.85 s, swoop across his face 3.0 s, hover at his nose 3.75 s, drift down 4.9 s), timed from the pixel tracked in the draft; see sound/CUES.md.
+
+The editor's Ep03 and Ep03Clips34 are now one composition, Ep03 (shots 1-19 + end card), so the whole episode can be watched and edited in Studio. Two editor additions carry the old seam: a per-shot `out` point (shot 12 ends 5.58 s in = the old 1:28.5 cut) and a `fadeout` transition (12 -> 13: picture and every earlier sound fade out over 2.65 s, exponential; 1 s of silent black; the temple fades in over 0.5 s). final/build_full.sh renders the one composition and masters it. Checked against the two-part master: same 4075 frames, picture identical frame for frame, sound identical except the cues changed in shots 2-3.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

@@ -20,7 +20,7 @@ bed-dreamers-room: room tone + the breathing as one seamless loop, the bed under
     uv run --with numpy --with scipy --with pyloudnorm python video-studio/episodes/ep03/sound/make_ep03_room.py
 
 Writes the stems to stems/ (peak-normalised like export_stems.py; levels and timings live in the editor
-composition Ep03Clips34) and auditions/16-dreamers-room.wav, a rough mix of all five for listening alone.
+composition Ep03) and auditions/16-dreamers-room.wav, a rough mix of all five for listening alone.
 """
 
 from __future__ import annotations
@@ -179,7 +179,7 @@ def main():
     }
     for name, x in stems.items():
         save(name, x)
-    # rough audition mix on the shot's own clock (gains as in Ep03Clips34)
+    # rough audition mix on the shot's own clock (gains as in Ep03)
     mix = np.zeros((n(SHOT + 6.0), 2))
     for name, at, g in (("s18-room-tone.wav", 0.0, 0.5), ("s18-dreamers-breath.wav", 0.4, 0.45),
                         ("s18-lament.wav", 0.0, 0.6), ("s18-camera-servo.wav", 5.0, 0.5), ("s18-sub-swell.wav", 5.2, 0.6)):
@@ -218,7 +218,7 @@ def main():
     save("bed-dreamers-room.wav", e2.loop_seam(bed[: n(32.0)], 2.0), 0.5)
 
 
-# shot 17 cue sheet (same values as Ep03Clips34): file, seconds after shot 17 starts, gain
+# shot 17 cue sheet (same values as Ep03): file, seconds after shot 17 starts, gain
 LANE_CUES = (
     ("s17-crickets-drain.wav", 0.0, 0.35),
     ("s17-foreboding-pedal.wav", 0.0, 0.55),

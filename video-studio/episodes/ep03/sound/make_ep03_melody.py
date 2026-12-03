@@ -143,7 +143,7 @@ def chimes_audition():
 
 
 def stems():
-    """Melody B and the chimes as separate stems for the editor (composition Ep03Clips34), peak-normalised like
+    """Melody B and the chimes as separate stems for the editor (composition Ep03), peak-normalised like
     export_stems.py; levels are set in the composition. Night stem 0 = the start of shot 16 (after the fade)."""
     from export_stems import save
 

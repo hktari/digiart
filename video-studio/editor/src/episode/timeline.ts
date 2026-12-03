@@ -39,12 +39,17 @@ export const buildTimeline = (ep: Episode, seconds: number[]): Timeline => {
   const starts = [0];
   for (let i = 1; i < frames.length; i++) {
     starts.push(
-      starts[i - 1] + frames[i - 1] - transitionFrames[i - 1] + gapFrames[i - 1],
+      starts[i - 1] +
+        frames[i - 1] -
+        transitionFrames[i - 1] +
+        gapFrames[i - 1],
     );
   }
   const shotsEnd = starts[starts.length - 1] + frames[frames.length - 1];
   const contentEnd =
-    ep.endAt != null ? Math.min(shotsEnd, Math.round(ep.endAt * ep.fps)) : shotsEnd;
+    ep.endAt != null
+      ? Math.min(shotsEnd, Math.round(ep.endAt * ep.fps))
+      : shotsEnd;
   const total = contentEnd + Math.round((ep.tailBlack ?? 0) * ep.fps);
   return { frames, starts, transitionFrames, gapFrames, contentEnd, total };
 };
