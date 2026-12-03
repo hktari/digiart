@@ -107,6 +107,11 @@ export const Ep03: React.FC = () => (
               at: 1.35,
               gain: 0.45,
             },
+            {
+              file: "episodes/ep03/sound/stems/s03-birds-takeoff.wav",
+              at: 1,
+              gain: 0.45,
+            },
           ],
           next: {
             type: "fade" as const,
@@ -356,18 +361,19 @@ export const Ep03: React.FC = () => (
             seconds: 2.65,
             hold: 1,
             fadeIn: 0.5,
+            soundIn: 4,
           },
         },
         {
           id: "s13",
-          note: "Tac climbs the naga stair to the Sleeping Temple; wind, a thin dusk jungle and far birds (bed-temple-dusk) under 13-15, wind chimes from here through 15",
+          note: "Tac climbs the naga stair to the Sleeping Temple; wind, a thin dusk jungle and far birds (bed-temple-dusk) under 13-15, wind chimes from 2 s (after the wind has risen out of the black) through 15",
           video: "episodes/ep03/drafts/v2/silent/13.mp4",
           bed: "episodes/ep03/sound/stems/bed-temple-dusk.wav",
           bedGain: 0.5,
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s13-wind-chimes.wav",
-              at: 0.5,
+              at: 2,
               gain: 0.25,
             },
           ],

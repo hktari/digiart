@@ -231,6 +231,12 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
         const len = run.to - run.from;
         const inF = rampIn(run);
         const outF = rampOut(run);
+        // a bed that starts a new chapter (after a fadeout) rises slowly out of the silence
+        const prevNext = run.first > 0 ? shots[run.first - 1].next : null;
+        const soundInF =
+          prevNext?.type === "fadeout" && prevNext.soundIn
+            ? Math.round(prevNext.soundIn * fps)
+            : 0;
         return (
           <Sequence
             key={`bed-${run.first}`}
@@ -245,8 +251,10 @@ export const EpisodeComp: React.FC<EpisodeProps> = (ep) => {
               volume={(f) => {
                 const abs = run.from + f;
                 const ramp = Math.min(1, f / inF, (len - f) / outF);
+                const rise = soundInF ? clamp01(f / soundInF) ** 2 : 1;
                 return (
                   clamp01(ramp) *
+                  rise *
                   bedGainAt(run, abs) *
                   ep.bedTrim *
                   endFade(abs) *

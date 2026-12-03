@@ -297,6 +297,10 @@ Shot 2: four new cues for the pixel playing in front of Tac (rise 1.85 s, swoop 
 
 The editor's Ep03 and Ep03Clips34 are now one composition, Ep03 (shots 1-19 + end card), so the whole episode can be watched and edited in Studio. Two editor additions carry the old seam: a per-shot `out` point (shot 12 ends 5.58 s in = the old 1:28.5 cut) and a `fadeout` transition (12 -> 13: picture and every earlier sound fade out over 2.65 s, exponential; 1 s of silent black; the temple fades in over 0.5 s). final/build_full.sh renders the one composition and masters it. Checked against the two-part master: same 4075 frames, picture identical frame for frame, sound identical except the cues changed in shots 2-3.
 
+## 2026-12-03 — smooth rise out of the black at 1:30
+
+Per Boštjan, the bed jumped in at 1:30 (after the leopard's fade and the silent hold). Three changes: the `fadeout` transition got `soundIn` (12 -> 13: the temple's wind bed rises over 4 s on a squared curve, gentle at first); the wind chimes in 13 moved from 0.5 s to 2 s so the wind comes up first; and ep 3 is no longer mastered through the editor's master.sh, whose first dynamic loudnorm pass lifted quiet passages and squashed the designed fades (the rise came up ~16 dB too early). build_full.sh now masters with one fixed gain to -14 LUFS (+6.8 dB) and a peak limiter: -14.2 LUFS, -1.5 dBFS. 1:29.5 -> 1:33 now rises -79 -> -56 -> -45 -> -36 -> -32 -> -30 -> -26 -> -22 dB per half second. Side effect: quiet scenes everywhere now sit at their mixed level instead of being lifted.
+
 ## Spend
 
 | Date | Model | Runs | Cost |

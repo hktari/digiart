@@ -14,6 +14,9 @@ export const transitionSchema = z.object({
   seconds: z.number().min(0).max(5),
   hold: z.number().min(0).max(10).optional(),
   fadeIn: z.number().min(0).max(5).optional(),
+  // fadeout only: the next chapter's beds rise in over this many seconds (gentle start, squared curve) instead of
+  // the usual ramp, so the sound comes up out of the silence with the picture (unset = the usual ramp)
+  soundIn: z.number().min(0).max(10).optional(),
 });
 
 export const sfxSchema = z.object({
