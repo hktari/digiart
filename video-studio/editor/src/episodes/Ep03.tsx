@@ -28,10 +28,10 @@ export const Ep03: React.FC = () => (
       startFade: 0.6,
       endFade: 2.65,
       endAt: 88.5,
-      endFadeCurve: "exponential",
+      endFadeCurve: "exponential" as const,
       endFadeVideo: true,
-      tailBlack: 1.0,
-      bedCrossfade: 1.0,
+      tailBlack: 1,
+      bedCrossfade: 1,
       shots: [
         {
           id: "s01",
@@ -47,7 +47,7 @@ export const Ep03: React.FC = () => (
             },
           ],
           next: {
-            type: "fade",
+            type: "fade" as const,
             seconds: 0.5,
           },
         },
@@ -65,7 +65,7 @@ export const Ep03: React.FC = () => (
             },
             {
               file: "episodes/ep03/sound/stems/s02-pixel-swoop.wav",
-              at: 3.0,
+              at: 3,
               gain: 0.35,
             },
             {
@@ -80,12 +80,12 @@ export const Ep03: React.FC = () => (
             },
             {
               file: "episodes/ep03/sound/stems/s02-pixel-plip.wav",
-              at: 7.6,
+              at: 7.2,
               gain: 0.5,
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -98,17 +98,17 @@ export const Ep03: React.FC = () => (
           sfx: [
             {
               file: "episodes/ep03/sound/stems/s03-mosskin-grunt.wav",
-              at: 1.2,
+              at: 2,
               gain: 0.5,
             },
             {
               file: "episodes/ep03/sound/stems/s03-birds-takeoff.wav",
-              at: 1.55,
+              at: 1.35,
               gain: 0.45,
             },
           ],
           next: {
-            type: "fade",
+            type: "fade" as const,
             seconds: 0.5,
           },
         },
@@ -120,7 +120,7 @@ export const Ep03: React.FC = () => (
           bedGain: 0.35,
           sfx: [],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -138,7 +138,7 @@ export const Ep03: React.FC = () => (
             },
           ],
           next: {
-            type: "slide",
+            type: "slide" as const,
             seconds: 0.6,
           },
         },
@@ -150,7 +150,7 @@ export const Ep03: React.FC = () => (
           bedGain: 0.36,
           sfx: [],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -162,7 +162,7 @@ export const Ep03: React.FC = () => (
           bedGain: 0.36,
           sfx: [],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -181,7 +181,7 @@ export const Ep03: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s08-omen-double-bass.wav",
               at: 3.5,
-              gain: 1.0,
+              gain: 1,
             },
             {
               file: "episodes/ep03/sound/stems/s08-eyes-ignite.wav",
@@ -190,7 +190,7 @@ export const Ep03: React.FC = () => (
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -209,11 +209,11 @@ export const Ep03: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s09-bush-rustle.wav",
               at: 5.75,
-              gain: 1.0,
+              gain: 1,
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -229,21 +229,11 @@ export const Ep03: React.FC = () => (
               at: 0.5,
               gain: 0.9,
             },
-            // {
-            //   file: "episodes/ep03/sound/stems/s10-rustle-2.wav",
-            //   at: 1.6,
-            //   gain: 0.9
-            // },
             {
               file: "episodes/ep03/sound/stems/s10-rustle-3.wav",
               at: 2.4,
               gain: 0.9,
             },
-            // {
-            //   file: "episodes/ep03/sound/stems/s10-rustle-4.wav",
-            //   at: 3.9,
-            //   gain: 0.9,
-            // },
             {
               file: "episodes/ep03/sound/stems/s10-rustle-2.wav",
               at: 5.2,
@@ -257,11 +247,11 @@ export const Ep03: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s10-rustle-peak.wav",
               at: 6.23,
-              gain: 1.0,
+              gain: 1,
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -294,7 +284,7 @@ export const Ep03: React.FC = () => (
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },
@@ -318,11 +308,11 @@ export const Ep03: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s12-ominous-drum.wav",
               at: 2.99,
-              gain: 1.0,
+              gain: 1,
             },
           ],
           next: {
-            type: "whip",
+            type: "whip" as const,
             seconds: 0.35,
           },
         },
@@ -341,7 +331,7 @@ export const Ep03: React.FC = () => (
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar.wav",
               at: 0.3,
-              gain: 1.0,
+              gain: 1,
             },
             {
               file: "episodes/ep03/sound/stems/s12-leopard-roar-alt.wav",
@@ -360,7 +350,7 @@ export const Ep03: React.FC = () => (
             },
           ],
           next: {
-            type: "cut",
+            type: "cut" as const,
             seconds: 0,
           },
         },

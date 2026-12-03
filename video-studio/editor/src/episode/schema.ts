@@ -6,9 +6,14 @@ import { z } from "zod";
 
 export const transitionSchema = z.object({
   // fade = crossfade, fadeblack = dip to black, slide = ep 1's card slide (chapter changes only),
-  // whip = fast horizontal whip-pan blur (sells a camera turn)
-  type: z.enum(["cut", "fade", "fadeblack", "slide", "whip"]),
+  // whip = fast horizontal whip-pan blur (sells a camera turn),
+  // fadeout = a chapter ending inside the episode (ep 3, the leopard -> the temple): picture AND every sound of the
+  // shots so far fade out over `seconds` (exponential curve, steep then a long tail), `hold` seconds of silent
+  // black, then the next shot's picture fades in over `fadeIn` (its sound starts cold, beds ramp as usual)
+  type: z.enum(["cut", "fade", "fadeblack", "slide", "whip", "fadeout"]),
   seconds: z.number().min(0).max(5),
+  hold: z.number().min(0).max(10).optional(),
+  fadeIn: z.number().min(0).max(5).optional(),
 });
 
 export const sfxSchema = z.object({
@@ -33,6 +38,8 @@ export const shotSchema = z.object({
   // why the shot / transition is the way it is; shown in Studio, not rendered
   note: z.string(),
   video: z.string(),
+  // optional out point: end the shot this many seconds into its clip (null/unset = play the whole clip)
+  out: z.number().min(0).nullable().optional(),
   // ambient bed under this shot; consecutive shots with the same bed play as one continuous loop
   bed: z.string().nullable(),
   bedGain: z.number().min(0).max(2),
@@ -75,6 +82,8 @@ export type Timeline = {
   frames: number[];
   starts: number[];
   transitionFrames: number[];
+  // silent black after each shot (a fadeout transition's hold), frames
+  gapFrames: number[];
   // last frame with picture/sound (endAt, or the end of the last shot); total adds tailBlack
   contentEnd: number;
   total: number;
